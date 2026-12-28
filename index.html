@@ -14,6 +14,7 @@
   --navy: #0F1B2E; --navy-2: #1A2C48; --gold: #C8A96A; --gold-2: #A98A50; --gold-soft: #E2C58A;
   --accent: #0F1B2E; --accent2: #C8A96A; --track: #E8DFCE; --warn: #9A3A28; --base: 19px;
   --shadow: 0 1px 2px rgba(15,27,46,.05), 0 14px 34px -22px rgba(15,27,46,.38);
+  --hairline: rgba(15,27,46,.08); --label: #6B7587; --field-bg: rgba(15,27,46,.035); --field-bg-focus: rgba(15,27,46,.055); --field-ink: #16233A; --field-ph: #9AA3B4;
   --serif: "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", "Batang", "바탕", "AppleMyungjo", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
 }
@@ -24,6 +25,7 @@ body.dark {
   --navy: #0B1320; --navy-2: #142238; --gold: #D6B87A; --gold-2: #E2C58A; --gold-soft: #EBD3A0;
   --accent: #D6B87A; --accent2: #D6B87A; --track: #1F2F4A; --warn: #F2A695;
   --shadow: 0 1px 2px rgba(0,0,0,.35), 0 18px 38px -22px rgba(0,0,0,.8);
+  --hairline: rgba(255,255,255,.06); --label: #9AA7BA; --field-bg: rgba(255,255,255,.045); --field-bg-focus: rgba(255,255,255,.07); --field-ink: #F3EEE3; --field-ph: #6E7C92;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -77,29 +79,38 @@ body.dark .kicker { color: var(--gold); }
 .brand-note .note-title { margin: 4px 0 0; font-family: var(--serif); font-size: 1.06em; line-height: 1.4; color: #FFFFFF; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
 
 /* ── 카드 ── */
-.card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px; margin: 14px 0; box-shadow: var(--shadow); }
+.card { position: relative; background: var(--card); border: 1px solid var(--hairline); border-radius: 18px; padding: 22px 20px; margin: 14px 0; box-shadow: var(--shadow); }
+.card.form { padding: 26px 20px 24px; }
 .card.lifetime { border-color: var(--gold); }
-.card.cta { border-color: var(--gold); background: linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%); }
+.card.cta { border-color: var(--gold); background: var(--card); }
 .card .card { border: 0; box-shadow: none; background: transparent; padding: 0; margin: 16px 0 0; border-radius: 0; }
 .card > .card:first-child { margin-top: 0; }
+.card .card + .card { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--hairline); }
 .badge { display: inline-block; background: transparent; color: var(--gold-2); border: 1px solid var(--gold); border-radius: 6px; padding: 1px 10px; font-size: .76em; font-weight: 800; letter-spacing: .1em; margin: 0 0 8px; }
 body.dark .badge { color: var(--gold); }
 
-/* ── 입력 ── */
-label { display: block; font-weight: 700; margin: 14px 0 6px; font-size: .95em; color: var(--ink); }
+/* ── 입력 (초절제 borderless 필드 · 포커스 1px 웜 골드) ── */
+label { display: block; font-weight: 600; margin: 18px 0 8px; font-size: 13px; line-height: 1.45; letter-spacing: .03em; color: var(--label); }
 label.hidden-row { display: none; }
 label.hidden-row.show { display: block; }
-input, select { width: 100%; font: inherit; font-weight: 500; font-size: 1em; min-height: 58px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line-strong); background: #FFFFFF; color: #16233A; box-shadow: inset 0 1px 2px rgba(15,27,46,.04); -webkit-appearance: none; appearance: none; }
-input::placeholder { color: #9AA3B4; }
-input:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,169,106,.28); }
-body.dark input, body.dark select { background: #1B2C46; color: var(--ink); border-color: var(--line-strong); }
+label:first-child { margin-top: 0; }
+input, select { width: 100%; font: inherit; font-weight: 500; font-size: 1em; min-height: 54px; padding: 12px 16px; border: 0; border-radius: 12px; background-color: var(--field-bg); color: var(--field-ink); box-shadow: none; -webkit-appearance: none; appearance: none; transition: background-color .16s ease, box-shadow .16s ease; }
+select { padding-right: 44px; background-image: linear-gradient(45deg, transparent 50%, var(--label) 50%), linear-gradient(135deg, var(--label) 50%, transparent 50%); background-position: calc(100% - 24px) 50%, calc(100% - 19px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+input::placeholder { color: var(--field-ph); opacity: 1; }
+input:focus, select:focus { outline: none; background-color: var(--field-bg-focus); box-shadow: inset 0 0 0 1px var(--gold); }
+input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webkit-calendar-picker-indicator { opacity: .5; }
+body.dark input, body.dark select { background-color: var(--field-bg); color: var(--field-ink); }
+.person-label { font-family: var(--sans); font-size: .78em; font-weight: 800; letter-spacing: .1em; color: var(--gold-2); margin: 0 0 6px; }
+body.dark .person-label { color: var(--gold); }
 
 /* ── 버튼 ── */
-.btn { display: block; width: 100%; font: inherit; font-size: 1.02em; font-weight: 800; letter-spacing: .02em; min-height: 60px; padding: 12px 16px; margin: 12px 0 0; border-radius: 16px; border: 1px solid var(--accent); cursor: pointer; text-align: center; transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease; -webkit-tap-highlight-color: transparent; }
-.btn:active { transform: translateY(1px); opacity: .94; }
-.btn.primary { background: linear-gradient(180deg, #1C3050 0%, #0F1B2E 100%); color: #FBF8F1; border-color: #0F1B2E; box-shadow: 0 12px 24px -14px rgba(15,27,46,.75), inset 0 1px 0 rgba(255,255,255,.08); }
-body.dark .btn.primary { background: linear-gradient(180deg, #E4CA92 0%, #C8A96A 100%); color: #0F1B2E; border-color: #C8A96A; box-shadow: 0 12px 24px -14px rgba(0,0,0,.7); }
-.btn.accent { background: linear-gradient(180deg, #D6B87A 0%, #C8A96A 100%); color: #0F1B2E; border-color: #C8A96A; box-shadow: 0 10px 22px -14px rgba(140,110,55,.7); }
+.btn { display: block; width: 100%; font: inherit; font-size: 1em; font-weight: 700; letter-spacing: .02em; min-height: 56px; padding: 13px 16px; margin: 12px 0 0; border-radius: 12px; border: 1px solid var(--accent); cursor: pointer; text-align: center; transition: transform .12s ease, background-color .16s ease, opacity .16s ease; -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: translateY(1px); opacity: .88; }
+.btn.primary { background: #0F1B2E; color: #FFFFFF; border-color: #0F1B2E; box-shadow: none; margin-top: 22px; }
+body.dark .btn.primary { background: #EFE9DC; color: #0E1828; border-color: #EFE9DC; box-shadow: none; }
+@media (hover: hover) { .btn.primary:hover { opacity: .9; } }
+.btn.accent { background: #C8A96A; color: #0F1B2E; border-color: #C8A96A; box-shadow: none; }
+body.dark .btn.accent { background: #D2B478; color: #0E1828; border-color: #D2B478; }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); box-shadow: none; }
 .btn.danger { background: transparent; color: var(--warn); border-color: var(--warn); box-shadow: none; }
 .btn:focus-visible, .tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -1105,9 +1116,10 @@ body.dark .change { color: var(--gold); }
   // ───── 테마 화면 (입력 → 무료 결과) ─────
   function personFields(prefix, title) {
     var box = card('person');
-    box.appendChild(el('h3', '', title));
+    if (title) { box.appendChild(el('h3', 'person-label', title)); }
     var nickLabel = el('label', '', '이름 또는 별칭 (선택)');
     var nick = el('input'); nick.id = prefix + 'nick'; nick.maxLength = 12; nick.autocomplete = 'off';
+    nick.placeholder = '예: 홍길동 또는 비워두기';
     nickLabel.appendChild(nick);
     box.appendChild(nickLabel);
 
@@ -1205,11 +1217,11 @@ body.dark .change { color: var(--gold); }
     if (!DEMO && !isAll()) { root.appendChild(lifetimeBanner()); }
 
     var form = card('form');
-    var people = theme.themeId === 'theme3' ? [['a', '첫 번째 분'], ['b', '두 번째 분']] : [['a', '나']];
+    var people = theme.themeId === 'theme3' ? [['a', '나'], ['b', '상대방']] : [['a', '']];
     people.forEach(function (pp) { form.appendChild(personFields(tid + '-' + pp[0] + '-', pp[1])); });
     var err = el('p', 'err'); err.id = 'form-err';
     form.appendChild(err);
-    form.appendChild(button('무료로 보기', 'primary', function () { onFree(tid, people); }));
+    form.appendChild(button('무료로 보기 →', 'primary', function () { onFree(tid, people); }));
     root.appendChild(form);
 
     var n = notice(); if (n) { root.appendChild(n); }
