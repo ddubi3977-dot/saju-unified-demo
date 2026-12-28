@@ -168,6 +168,17 @@ body.dark .tabs { background: rgba(9, 16, 28, 0.94); border-top-color: rgba(214,
 .change { color: var(--gold-2); font-weight: 700; }
 body.dark .change { color: var(--gold); }
 
+/* ── 결과 화면 하단: 그로블 판매중 상세 리포트 연결 (딥 네이비 × 브러시드 골드) ── */
+.buy-cta { margin: 18px 0 0; padding: 16px 14px 14px; border-radius: 16px; border: 1px solid rgba(200,169,106,.62); background: linear-gradient(180deg, #0F1B2E 0%, #15253F 100%); box-shadow: 0 16px 34px -24px rgba(6,12,22,.75); }
+body.dark .buy-cta { border-color: rgba(214,184,122,.5); background: linear-gradient(180deg, #0B1526 0%, #101E35 100%); }
+.buy-title { margin: 0 0 10px; font-family: var(--serif); font-size: .78em; font-weight: 700; letter-spacing: .1em; color: var(--gold-soft); text-align: center; }
+.buy-link { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 12px 12px; border-radius: 12px; border: 1px solid #D6B87A; background: linear-gradient(180deg, #E4C88E 0%, #C8A96A 100%); color: #0F1B2E; font-family: var(--sans); font-size: .92em; font-weight: 800; letter-spacing: .01em; line-height: 1.4; text-align: center; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); transition: transform .12s ease, opacity .14s ease, filter .14s ease; -webkit-tap-highlight-color: transparent; }
+.buy-link:active { transform: translateY(1px); opacity: .9; }
+.buy-link:focus-visible { outline: 2px solid #E2C58A; outline-offset: 2px; }
+@media (hover: hover) { .buy-link:hover { filter: brightness(1.05); } }
+.buy-hint { margin: 9px 0 0; font-size: .72em; line-height: 1.55; color: #C6D0DF; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.buy-soon { margin: 18px 0 0; padding: 4px 0; font-size: .8em; font-weight: 600; letter-spacing: .02em; color: var(--soft); text-align: center; word-break: keep-all; }
+
 /* ── 결과 화면 하단: 다른 사주도 무료로 바로 보기 칩 ── */
 .next-themes { margin: 20px 0 0; padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, rgba(200,169,106,.09), rgba(200,169,106,.02)); }
 .next-title { margin: 0 0 10px; font-size: .82em; font-weight: 800; letter-spacing: .04em; color: var(--gold-2); }
@@ -1359,9 +1370,29 @@ body.dark .next-chip { background: rgba(214,184,122,.12); border-color: rgba(214
       cta.appendChild(button('올인원 평생 패스 · ' + won(product('saju_all_lifetime').price), 'ghost', function () { openSheet('saju_all_lifetime', s); }));
     }
     if (!DEMO) { root.appendChild(cta); }
+    if (DEMO) { root.appendChild(grobleBuyCta(s.tid)); }
     root.appendChild(otherThemeChips(s.tid));
     root.appendChild(disclaimer(theme.disclaimer));
     return root;
+  }
+
+  // 판매중인 그로블 상세 리포트 (1호·2호만 판매중, 3호는 초안이라 링크 없이 곧 오픈 예정 안내만)
+  var GROBLE_LINK = {
+    theme1: { href: 'https://www.groble.im/products/9t8VRh', label: '전체 상세 리포트 보러 가기 (4,900원) →' },
+    theme2: { href: 'https://www.groble.im/products/d38asY', label: '5060 큰 글씨 전체 리포트 (9,900원) →' }
+  };
+  function grobleBuyCta(tid) {
+    var g = GROBLE_LINK[tid];
+    if (!g) { return el('p', 'buy-soon', '상세 리포트 곧 오픈 예정'); }
+    var box = el('div', 'buy-cta');
+    box.appendChild(el('p', 'buy-title', '전체 리포트'));
+    var a = el('a', 'buy-link', g.label);
+    a.href = g.href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    box.appendChild(a);
+    box.appendChild(el('p', 'buy-hint', '그로블에서 결제 후 생년월일을 접수해 맞춤 제작·전달합니다.'));
+    return box;
   }
 
   // 결과 화면 하단: 현재 테마를 뺀 나머지 2개 테마로 바로 이동하는 칩
