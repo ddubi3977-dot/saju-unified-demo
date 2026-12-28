@@ -61,7 +61,7 @@ body.dark .kicker { color: var(--gold); }
 .hero-scrim { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 20px 20px 18px; background: linear-gradient(180deg, rgba(15,27,46,.34) 0%, rgba(15,27,46,0) 24%, rgba(15,27,46,.10) 44%, rgba(13,23,40,.72) 76%, rgba(9,16,30,.96) 100%); }
 .hero-text { width: 100%; }
 .hero-title { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 1.5em; line-height: 1.3; letter-spacing: .01em; color: #FFFFFF; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
-.hero-tag { margin: 6px 0 0; font-size: .84em; font-weight: 600; letter-spacing: .02em; color: var(--gold-soft); text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+.hero-tag { margin: 6px 0 0; font-size: .84em; font-weight: 600; line-height: 1.5; letter-spacing: .02em; color: var(--gold-soft); text-shadow: 0 1px 10px rgba(0,0,0,.5); word-break: keep-all; overflow-wrap: anywhere; }
 .hero.compact { aspect-ratio: 16 / 7; margin: 0 -16px 16px; }
 .hero.compact .hero-scrim { padding: 16px 18px 14px; background: linear-gradient(180deg, rgba(15,27,46,.28) 0%, rgba(15,27,46,0) 22%, rgba(13,23,40,.66) 70%, rgba(9,16,30,.95) 100%); }
 .hero.compact .hero-title { font-size: 1.18em; }
@@ -1177,9 +1177,9 @@ body.dark .change { color: var(--gold); }
 
   // ───── 프리미엄 스킨: 테마 히어로 ─────
   var HERO = {
-    theme1: { img: 'assets/theme1-work.jpg', title: '직장인 · 주식 습관 사주', tag: '흔들리는 멘탈, 숫자보다 먼저 기질을 읽습니다' },
-    theme2: { img: 'assets/theme2-5060.jpg', title: '5060 내 돈 지키는 사주', tag: '평생 가족 챙기다 놓친 내 노후의 리듬' },
-    theme3: { img: 'assets/theme3-couple.jpg', title: '부부 · 커플 돈·감정 궁합', tag: '싸우지 않고 함께 모으는 두 사람의 구조' }
+    theme1: { img: 'assets/theme1-work.jpg', title: '직장인 · 주식 습관 사주', tag: '물 타기 전에 생년월일부터. 이건 사주인가 매매일지인가' },
+    theme2: { img: 'assets/theme2-5060.jpg', title: '5060 내 돈 지키는 사주', tag: '자식 챙긴 만큼 내 노후도. 잔소리 대신 숫자로 보여드립니다' },
+    theme3: { img: 'assets/theme3-couple.jpg', title: '부부 · 커플 돈·감정 궁합', tag: '싸우려고 산 건 아닌데, 싸움 이유부터 딱 나옵니다' }
   };
   function hero(tid, compact) {
     var h = HERO[tid];
