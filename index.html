@@ -1376,10 +1376,11 @@ body.dark .next-chip { background: rgba(214,184,122,.12); border-color: rgba(214
     return root;
   }
 
-  // 판매중인 그로블 상세 리포트 (1호·2호만 판매중, 3호는 초안이라 링크 없이 곧 오픈 예정 안내만)
+  // 판매중인 그로블 상세 리포트 (1호·2호·3호 모두 판매중)
   var GROBLE_LINK = {
     theme1: { href: 'https://www.groble.im/products/9t8VRh', label: '전체 상세 리포트 보러 가기 (4,900원) →' },
-    theme2: { href: 'https://www.groble.im/products/d38asY', label: '5060 큰 글씨 전체 리포트 (9,900원) →' }
+    theme2: { href: 'https://www.groble.im/products/d38asY', label: '5060 큰 글씨 전체 리포트 (9,900원) →' },
+    theme3: { href: 'https://www.groble.im/products/gDMPTv', label: '우리 궁합 전체 리포트 보러 가기 (7,900원) →' }
   };
   function grobleBuyCta(tid) {
     var g = GROBLE_LINK[tid];
