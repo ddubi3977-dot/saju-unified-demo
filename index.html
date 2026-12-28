@@ -99,8 +99,8 @@ select { padding-right: 44px; background-image: linear-gradient(45deg, transpare
 input::placeholder { color: var(--field-ph); opacity: 1; }
 input:focus, select:focus { outline: none; background-color: var(--field-bg-focus); box-shadow: inset 0 0 0 1px var(--gold); }
 input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webkit-calendar-picker-indicator { opacity: .5; }
-input[type="date"]:invalid::-webkit-datetime-edit { color: var(--field-ph); }
-input[type="date"]:invalid:focus::-webkit-datetime-edit { color: var(--field-ink); }
+input[type="date"].is-empty::-webkit-datetime-edit { color: var(--field-ph); }
+input[type="date"].is-empty:focus::-webkit-datetime-edit { color: var(--field-ink); }
 body.dark input, body.dark select { background-color: var(--field-bg); color: var(--field-ink); }
 .person-label { font-family: var(--sans); font-size: .78em; font-weight: 800; letter-spacing: .1em; color: var(--gold-2); margin: 0 0 6px; }
 body.dark .person-label { color: var(--gold); }
@@ -1127,7 +1127,9 @@ body.dark .change { color: var(--gold); }
     box.appendChild(nickLabel);
 
     var birthLabel = el('label', '', '태어난 날짜 (양력)');
-    var birth = el('input'); birth.type = 'date'; birth.id = prefix + 'birth'; birth.min = '1900-01-01'; birth.max = '2100-12-31'; birth.required = true;
+    var birth = el('input'); birth.type = 'date'; birth.id = prefix + 'birth'; birth.min = '1900-01-01'; birth.max = '2100-12-31';
+    var syncBirth = function () { birth.classList.toggle('is-empty', !birth.value); };
+    birth.addEventListener('input', syncBirth); birth.addEventListener('change', syncBirth); syncBirth();
     birthLabel.appendChild(birth);
     box.appendChild(birthLabel);
 
