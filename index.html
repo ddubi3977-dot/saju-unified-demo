@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>사주 올인원 · 직장인·5060·부부 궁합</title>
+<link rel="icon" href="data:,">
+<style>:root {
+  --bg: #f7f1e3; --card: #fffdf6; --ink: #1c2b48; --soft: #3b4a68; --line: #d9cfb8;
+  --accent: #1f3a6b; --accent2: #8a5a2b; --track: #e7dfcb; --warn: #8b2e1a; --base: 19px;
+}
+body.dark {
+  --bg: #161b26; --card: #222a3a; --ink: #f1ecdf; --soft: #c9c2b0; --line: #3a4560;
+  --accent: #9ec1ff; --accent2: #e0b27a; --track: #2e3850; --warn: #ffb3a0;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: var(--base); line-height: 1.75; -webkit-text-size-adjust: 100%; }
+body { padding-top: env(safe-area-inset-top); padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+.top { padding: 14px 18px 6px; }
+.top h1 { margin: 0; font-size: 1.25em; color: var(--accent); }
+.wrap { max-width: 600px; margin: 0 auto; padding: 8px 16px 24px; }
+h2 { font-size: 1.35em; line-height: 1.45; margin: 6px 0 10px; }
+h3 { font-size: 1.12em; margin: 10px 0 8px; color: var(--accent); }
+h4 { font-size: 1em; margin: 0 0 6px; }
+p { margin: 6px 0; }
+.lead { color: var(--soft); }
+.hint { font-size: 0.9em; color: var(--soft); }
+.kicker { font-size: 0.85em; color: var(--soft); margin: 0 0 4px; }
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 16px; margin: 14px 0; }
+.card.lifetime { border-color: var(--accent2); }
+.card.cta { border-color: var(--accent2); background: color-mix(in srgb, var(--card) 85%, var(--accent2)); }
+.badge { display: inline-block; background: var(--accent2); color: #fff; border-radius: 99px; padding: 2px 12px; font-size: 0.85em; margin: 0 0 6px; }
+label { display: block; font-weight: 700; margin: 12px 0 6px; }
+label.hidden-row { display: none; }
+label.hidden-row.show { display: block; }
+input, select { width: 100%; font: inherit; font-size: 1em; min-height: 56px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: #1c2b48; }
+body.dark input, body.dark select { background: #2e3850; color: #f1ecdf; }
+.btn { display: block; width: 100%; font: inherit; font-size: 1.05em; font-weight: 800; min-height: 58px; padding: 10px 16px; margin: 12px 0 0; border-radius: 14px; border: 2px solid var(--accent); cursor: pointer; text-align: center; }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.accent { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.danger { background: transparent; color: var(--warn); border-color: var(--warn); }
+.btn:focus-visible, .tab:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+.err { color: var(--warn); font-weight: 700; min-height: 1.4em; margin: 8px 0 0; }
+.warn { color: var(--warn); font-weight: 700; }
+.notice { background: var(--card); border-left: 6px solid var(--accent2); border-radius: 12px; padding: 12px 14px; margin: 14px 0; font-weight: 700; }
+.devbar { background: var(--warn); color: #fff; text-align: center; font-weight: 800; padding: 8px; border-radius: 10px; margin-bottom: 10px; }
+.price { font-size: 1.5em; font-weight: 800; color: var(--accent2); margin: 4px 0 8px; }
+.ptable { width: 100%; border-collapse: collapse; text-align: center; margin: 10px 0; }
+.ptable th, .ptable td { border: 1.5px solid var(--line); padding: 8px 4px; }
+.ptable th { background: color-mix(in srgb, var(--card) 80%, var(--accent2)); font-weight: 700; }
+.ptable .gj { font-size: 1.25em; font-weight: 800; }
+.meter { margin: 14px 0; }
+.meter-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+.meter-top b { color: var(--accent); }
+.track { height: 16px; background: var(--track); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+.track > span { display: block; height: 100%; background: var(--accent2); border-radius: 99px; }
+.free-body { font-size: 1.02em; }
+.box { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+.seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.seg .btn { margin-top: 0; }
+.disclaimer { font-size: 0.85em; color: var(--soft); border-top: 1.5px dashed var(--line); padding-top: 12px; margin-top: 18px; }
+.version { font-size: 0.8em; color: var(--soft); text-align: center; }
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 1.5px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 40; }
+.tab { font: inherit; font-size: 0.82em; font-weight: 700; min-height: 56px; border: 0; background: transparent; color: var(--soft); border-radius: 12px; cursor: pointer; padding: 4px 2px; }
+.tab.on { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.sheet { position: fixed; inset: 0; background: rgba(20, 28, 44, 0.55); display: flex; align-items: flex-end; justify-content: center; z-index: 60; padding: 12px; }
+.sheet-box { background: var(--card); color: var(--ink); width: 100%; max-width: 520px; border-radius: 20px 20px 14px 14px; padding: 20px 18px calc(18px + env(safe-area-inset-bottom)); max-height: 92vh; overflow: auto; }
+.sheet-box ul { padding-left: 22px; }
+.sheet-box li { margin: 6px 0; }
+.say { color: var(--warn); }
+.change { color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="top"><h1>사주 올인원</h1></header>
+<main id="view" class="wrap"></main>
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-live="polite"></div>
+<nav id="tabs" class="tabs" aria-label="메뉴"></nav>
+<script>window.APP_CONFIG = {"mode":"demo","appVersion":"2.0.0-mvp","checkoutUrl":"","publicKey":"","rcApiKey":""};</script>
+<script>/*
+ * saju_engine.js — 전통 명리 만세력 계산 엔진 (순수 JavaScript, 외부 라이브러리 0)
+ *
+ * 입력: 양력 생년월일 + (선택) 정확한 시각(hour, minute) 또는 시진(shichen: 0=자 ~ 11=해)
+ * 출력: 년주·월주·일주·시주, 십성, 오행 개수(목화토금수), 절기 기준 월 정보
+ *
+ * 계산 규칙
+ *  - 기준 시각: 서울 표준시(UTC+9).
+ *  - 절기 판정: 태양 황경(천문 저정밀 공식, 오차 약 0.01도).
+ *    월은 절(節: 입춘 315°, 경칩 345°, 청명 15° …)에서 바뀌고, 년은 입춘(315°)에서 바뀐다.
+ *  - 시주: 정확한 시각을 입력하면 서울 표준시 -30분 진태양시 보정을 적용해 지지를 정한다.
+ *          시진만 고르면 그 시진의 지지를 그대로 쓰고, 년·월·일주는 시진 중앙 시각 기준.
+ *          시각을 모르면 시주는 null(모름)로 두고, 오행은 6글자 기준으로 센다.
+ *  - 일주: 양력 날짜 기준(야자시 방식: 23시 이후도 같은 날짜의 일주).
+ *
+ * 브라우저: <script src="saju_engine.js"><\/script> 후 window.SajuEngine 사용
+ * Node:    node saju_engine.js  → 내장 테스트 케이스 자동 검증
+ */
+(function (factory) {
+  var api = factory();
+  if (typeof module === 'object' && module && module.exports) {
+    module.exports = api;
+  }
+  if (typeof window !== 'undefined') {
+    window.SajuEngine = api;
+  }
+  if (typeof require === 'function' && typeof module === 'object' && module && require.main === module) {
+    var ok = api.runSelfTest(true);
+    if (!ok) { process.exitCode = 1; }
+  }
+})(function () {
+  'use strict';
+
+  var DAY_MS = 86400000;
+  var KST_MS = 9 * 3600000;
+  var SOLAR_CORRECTION_MIN = 30; // 서울 표준시 → 진태양시 보정(분)
+
+  var STEMS = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+  var STEM_HANJA = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var BRANCHES = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+  var BRANCH_HANJA = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  var ELEMENTS = ['목', '화', '토', '금', '수'];
+  var ELEMENT_HANJA = ['木', '火', '土', '金', '水'];
+  var STEM_EL = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];            // 천간 → 오행 인덱스
+  var STEM_YANG = [true, false, true, false, true, false, true, false, true, false];
+  var BRANCH_MAIN = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];  // 지지 본기(정기) 천간
+  var BRANCH_EL = BRANCH_MAIN.map(function (s) { return STEM_EL[s]; });
+
+  var SHICHEN_LABELS = [
+    '자시 (23:00~01:00)', '축시 (01:00~03:00)', '인시 (03:00~05:00)', '묘시 (05:00~07:00)',
+    '진시 (07:00~09:00)', '사시 (09:00~11:00)', '오시 (11:00~13:00)', '미시 (13:00~15:00)',
+    '신시 (15:00~17:00)', '유시 (17:00~19:00)', '술시 (19:00~21:00)', '해시 (21:00~23:00)'
+  ];
+
+  // 월 인덱스 0=寅월(입춘 시작) … 11=丑월(소한 시작)
+  var MONTH_TERM_NAMES = ['입춘', '경칩', '청명', '입하', '망종', '소서', '입추', '백로', '한로', '입동', '대설', '소한'];
+
+  // 24절기: [이름, 태양 황경(도)]
+  var TERMS_24 = [
+    ['소한', 285], ['대한', 300], ['입춘', 315], ['우수', 330], ['경칩', 345], ['춘분', 0],
+    ['청명', 15], ['곡우', 30], ['입하', 45], ['소만', 60], ['망종', 75], ['하지', 90],
+    ['소서', 105], ['대서', 120], ['입추', 135], ['처서', 150], ['백로', 165], ['추분', 180],
+    ['한로', 195], ['상강', 210], ['입동', 225], ['소설', 240], ['대설', 255], ['동지', 270]
+  ];
+
+  // ───────── 공통 유틸 ─────────
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function angDiff(a, b) { return mod(a - b + 540, 360) - 180; }
+  function isInt(v) {
+    return v !== null && v !== undefined && v !== '' && Number.isInteger(Number(v));
+  }
+  function round2(x) { return Math.round(x * 100) / 100; }
+
+  function fmtKst(ms) {
+    return new Date(ms + KST_MS).toISOString().slice(0, 16).replace('T', ' ');
+  }
+
+  // 그레고리력 날짜 → 율리우스 일수(정오 기준 정수)
+  function jdnOf(y, m, d) {
+    var a = Math.floor((14 - m) / 12);
+    var yy = y + 4800 - a;
+    var mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4)
+      - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  }
+
+  // ───────── 천문: 태양 황경 ─────────
+  // Meeus 'Astronomical Algorithms' 저정밀 식. ms = UTC 밀리초
+  function sunLongitude(ms) {
+    var jd = ms / DAY_MS + 2440587.5;
+    var T = (jd - 2451545.0) / 36525;
+    var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+    var M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
+    var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+      + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+      + 0.000289 * Math.sin(3 * M);
+    var omega = (125.04 - 1934.136 * T) * Math.PI / 180;
+    return mod(L0 + C - 0.00569 - 0.00478 * Math.sin(omega), 360);
+  }
+
+  // 황경 target에 도달하는 순간(UTC ms)을 이분법으로 찾는다. approxMs 주변 ±4일
+  function instantOfLongitude(target, approxMs) {
+    var lo = approxMs - 4 * DAY_MS;
+    var hi = approxMs + 4 * DAY_MS;
+    for (var i = 0; i < 45; i++) {
+      var mid = (lo + hi) / 2;
+      if (angDiff(sunLongitude(mid), target) < 0) { lo = mid; } else { hi = mid; }
+    }
+    return (lo + hi) / 2;
+  }
+
+  // 한 해의 24절기 시각(KST 문자열)
+  function getSolarTerms(year) {
+    var jan1 = Date.UTC(year, 0, 1) - KST_MS;
+    return TERMS_24.map(function (t) {
+      var approx = jan1 + mod(t[1] - 280.46, 360) / 0.9856 * DAY_MS;
+      var ms = instantOfLongitude(t[1], approx);
+      return { name: t[0], longitude: t[1], kst: fmtKst(ms) };
+    });
+  }
+
+  // ───────── 십성 ─────────
+  // dayStem: 일간(0~9), otherStem: 비교 천간(0~9)
+  function tenGod(dayStem, otherStem) {
+    var de = STEM_EL[dayStem];
+    var oe = STEM_EL[otherStem];
+    var same = STEM_YANG[dayStem] === STEM_YANG[otherStem];
+    if (de === oe) { return same ? '비견' : '겁재'; }
+    if ((de + 1) % 5 === oe) { return same ? '식신' : '상관'; }   // 내가 생하는 오행
+    if ((de + 2) % 5 === oe) { return same ? '편재' : '정재'; }   // 내가 극하는 오행
+    if ((oe + 2) % 5 === de) { return same ? '편관' : '정관'; }   // 나를 극하는 오행
+    return same ? '편인' : '정인';                                 // 나를 생하는 오행
+  }
+
+  function makePillar(stemIdx, branchIdx, dayStem, isDay) {
+    return {
+      ganji: STEMS[stemIdx] + BRANCHES[branchIdx],
+      hanja: STEM_HANJA[stemIdx] + BRANCH_HANJA[branchIdx],
+      stem: STEMS[stemIdx],
+      branch: BRANCHES[branchIdx],
+      stemElement: ELEMENTS[STEM_EL[stemIdx]],
+      branchElement: ELEMENTS[BRANCH_EL[branchIdx]],
+      stemTenGod: isDay ? '일간' : tenGod(dayStem, stemIdx),
+      branchTenGod: tenGod(dayStem, BRANCH_MAIN[branchIdx])
+    };
+  }
+
+  // ───────── 개인별 지수 (일간 기본값 + 원국 가중치, ±20 이내) ─────────
+  var GROUP_OF = {
+    '비견': '비겁', '겁재': '비겁', '식신': '식상', '상관': '식상',
+    '편재': '재성', '정재': '재성', '편관': '관성', '정관': '관성',
+    '편인': '인성', '정인': '인성'
+  };
+
+  // 일간을 뺀 나머지 글자(천간 3~2개 + 지지 4~3개)의 십성 묶음 개수
+  function groupCounts(result) {
+    var c = { 비겁: 0, 식상: 0, 재성: 0, 관성: 0, 인성: 0 };
+    var P = result.pillars;
+    var gods = [];
+    ['year', 'month', 'hour'].forEach(function (k) { if (P[k]) { gods.push(P[k].stemTenGod); } });
+    ['year', 'month', 'day', 'hour'].forEach(function (k) { if (P[k]) { gods.push(P[k].branchTenGod); } });
+    gods.forEach(function (g) { if (GROUP_OF[g]) { c[GROUP_OF[g]] += 1; } });
+    c.total = gods.length;
+    return c;
+  }
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  /**
+   * personalScores(result, base) → {fomo, quit, fomoDelta, quitDelta, groups}
+   *  - base: profiles.json의 기본 지수 (fomo_score, quit_score)
+   *  - 원국의 십성 묶음 개수와 오행 편중으로 가중치를 더하되, 증감은 ±20 이내로 제한
+   *  - 최종 점수는 15~98 범위로 클램프
+   */
+  function personalScores(result, base) {
+    var g = groupCounts(result);
+    var e = result.elements;
+    var n = result.elementTotal;
+    var xg = g.total / 5;          // 십성 묶음 평균
+    var xe = n / 5;                // 오행 평균 개수
+    var maxEl = Math.max(e.목, e.화, e.토, e.금, e.수);
+    var dom = maxEl - xe;          // 오행 편중 정도 (양수일수록 한쪽으로 쏠림)
+
+    var fomoDelta = 2.5 * (g.비겁 - xg) + 2.0 * (g.재성 - xg) + 1.5 * (e.화 - xe)
+      - 1.5 * (g.인성 - xg) + 1.2 * dom;
+    var quitDelta = 2.5 * (g.식상 - xg) + 2.0 * (g.관성 - xg) - 2.0 * (g.인성 - xg)
+      + 1.5 * (e.수 - xe) + 1.0 * dom;
+
+    fomoDelta = clamp(Math.round(fomoDelta), -20, 20);
+    quitDelta = clamp(Math.round(quitDelta), -20, 20);
+    return {
+      fomo: clamp(base.fomo_score + fomoDelta, 15, 98),
+      quit: clamp(base.quit_score + quitDelta, 15, 98),
+      fomoDelta: fomoDelta,
+      quitDelta: quitDelta,
+      groups: g,
+      elements: e
+    };
+  }
+
+  // ───────── 메인 계산 ─────────
+  function validateInput(y, mo, d) {
+    if (y < 1900 || y > 2100) { throw new Error('1900년~2100년 사이의 생년월일을 입력해 주세요.'); }
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+      throw new Error('존재하지 않는 날짜예요. 다시 확인해 주세요.');
+    }
+  }
+
+  /**
+   * calculate({year, month, day, hour?, minute?, shichen?})
+   *  - hour+minute: 정확한 시각 (진태양시 보정 적용)
+   *  - shichen: 0(자)~11(해). 정확한 시각이 있으면 무시됨
+   *  - 둘 다 없으면 시주 모름
+   */
+  function calculate(input) {
+    var y = Number(input.year);
+    var mo = Number(input.month);
+    var d = Number(input.day);
+    if (!isInt(y) || !isInt(mo) || !isInt(d)) { throw new Error('생년월일 값이 올바르지 않아요.'); }
+    validateInput(y, mo, d);
+
+    var hasExact = isInt(input.hour) && isInt(input.minute);
+    var hasShichen = !hasExact && isInt(input.shichen);
+    if (hasExact) {
+      if (Number(input.hour) < 0 || Number(input.hour) > 23 || Number(input.minute) < 0 || Number(input.minute) > 59) {
+        throw new Error('시각 값이 올바르지 않아요.');
+      }
+    }
+    if (hasShichen && (Number(input.shichen) < 0 || Number(input.shichen) > 11)) {
+      throw new Error('시진 값이 올바르지 않아요.');
+    }
+
+    // 1) 절기 판정용 순간(서울 표준시). 시각 모르면 정오, 시진만 알면 시진 중앙
+    var stdClockMin = hasExact ? Number(input.hour) * 60 + Number(input.minute)
+      : (hasShichen ? Number(input.shichen) * 120 : 720);
+    var instantMs = Date.UTC(y, mo - 1, d) + stdClockMin * 60000 - KST_MS;
+    var lon = sunLongitude(instantMs);
+
+    // 2) 년·월 (절기 기반)
+    var mIdx = Math.floor(mod(lon - 315, 360) / 30); // 0=寅(입춘) … 11=丑(소한)
+    // 입춘(황경 315°) 전이면 전년 간지. 1~2월이고 황경이 315° 미만인 경우가 여기에 해당
+    var yearY = y + ((mo <= 2 && lon < 315) ? -1 : 0);
+    var yStem = mod(yearY - 4, 10);
+    var yBranch = mod(yearY - 4, 12);
+    var mBranch = (2 + mIdx) % 12;
+    var mStem = (((yStem % 5) * 2 + 2) % 10 + mod(mBranch - 2, 12)) % 10;
+
+    // 3) 일주 (양력 날짜 기준; 60갑자 인덱스, 갑자=0)
+    // 23:30 이후 출생(정확한 시각 입력 시)은 다음 날 일주로 통일
+    var dayShifted = hasExact && stdClockMin >= 23 * 60 + 30;
+    var dayIdx = mod(jdnOf(y, mo, d) + (dayShifted ? 1 : 0) + 49, 60);
+    var dStem = dayIdx % 10;
+    var dBranch = dayIdx % 12;
+
+    // 4) 시주
+    var hBranch = null;
+    var hStem = null;
+    if (hasExact) {
+      var solarMin = stdClockMin - SOLAR_CORRECTION_MIN;     // 진태양시
+      hBranch = Math.floor(mod(solarMin + 60, 1440) / 120);  // 23:00 → 자(0)
+    } else if (hasShichen) {
+      hBranch = Number(input.shichen);
+    }
+    if (hBranch !== null) {
+      hStem = ((dStem % 5) * 2 + hBranch) % 10;              // 일간에 따른 시두법
+    }
+
+    // 5) 절입 정보 (천문 기준)
+    var monthTermLon = mod(315 + 30 * mIdx, 360);
+    var termStartMs = instantOfLongitude(monthTermLon,
+      instantMs - mod(lon - monthTermLon, 360) / 0.9856 * DAY_MS);
+
+    // 6) 오행 개수 (천간 + 지지 본기 기준)
+    var stemIdxs = [yStem, mStem, dStem];
+    var branchIdxs = [yBranch, mBranch, dBranch];
+    if (hStem !== null) { stemIdxs.push(hStem); branchIdxs.push(hBranch); }
+    var counts = { 목: 0, 화: 0, 토: 0, 금: 0, 수: 0 };
+    stemIdxs.forEach(function (s) { counts[ELEMENTS[STEM_EL[s]]] += 1; });
+    branchIdxs.forEach(function (b) { counts[ELEMENTS[BRANCH_EL[b]]] += 1; });
+
+    var dayMasterEl = STEM_EL[dStem];
+    return {
+      input: {
+        year: y, month: mo, day: d,
+        hour: hasExact ? Number(input.hour) : null,
+        minute: hasExact ? Number(input.minute) : null,
+        shichen: hasShichen ? Number(input.shichen) : null
+      },
+      dayShifted: dayShifted,
+      hourSource: hasExact ? 'exact' : (hasShichen ? 'shichen' : 'unknown'),
+      solarCorrectionMin: hasExact ? SOLAR_CORRECTION_MIN : 0,
+      solar: {
+        sunLongitude: round2(lon),
+        monthTerm: MONTH_TERM_NAMES[mIdx],
+        monthTermStartKst: fmtKst(termStartMs),
+        ganjiYear: yearY
+      },
+      dayMaster: {
+        stem: STEMS[dStem],
+        hanja: STEM_HANJA[dStem],
+        element: ELEMENTS[dayMasterEl],
+        elementHanja: ELEMENT_HANJA[dayMasterEl],
+        yang: STEM_YANG[dStem],
+        key: STEMS[dStem] + ELEMENTS[dayMasterEl]
+      },
+      pillars: {
+        year: makePillar(yStem, yBranch, dStem, false),
+        month: makePillar(mStem, mBranch, dStem, false),
+        day: makePillar(dStem, dBranch, dStem, true),
+        hour: hStem === null ? null : makePillar(hStem, hBranch, dStem, false)
+      },
+      elements: counts,
+      elementTotal: stemIdxs.length + branchIdxs.length
+    };
+  }
+
+  // ───────── 자체 테스트 ─────────
+  function runSelfTest(print) {
+    var cases = [
+      { input: { year: 1985, month: 4, day: 19 }, expect: '을축년 경진월 무자일', label: '1985-04-19' },
+      { input: { year: 2026, month: 12, day: 27 }, expect: '병오년 경자월 을해일', label: '2026-12-27' },
+      { input: { year: 1985, month: 2, day: 3 }, expect: '갑자년 정축월 계유일', label: '1985-02-03 (입춘 전)' },
+      { input: { year: 1985, month: 2, day: 5 }, expect: '을축년 무인월 을해일', label: '1985-02-05 (입춘 후)' },
+      // 추가 회귀 검사: 1월 초(子월이지만 입춘 전 → 전년 간지)
+      { input: { year: 2000, month: 1, day: 1 }, expect: '기묘년 병자월 무오일', label: '[추가] 2000-01-01 (1월 초)' },
+      // 23:30 규칙: 23:45 출생은 다음 날 일주, 시주는 자시
+      { input: { year: 1985, month: 4, day: 19, hour: 23, minute: 45 }, withHour: true,
+        expect: '을축년 경진월 기축일 갑자시', label: '[추가] 1985-04-19 23:45 (다음 날 일주)' },
+      // 23:30 전 출생은 당일 일주 유지 (00:10 → 시주 임자시)
+      { input: { year: 1985, month: 4, day: 19, hour: 0, minute: 10 }, withHour: true,
+        expect: '을축년 경진월 무자일 임자시', label: '[추가] 1985-04-19 00:10 (당일 일주 유지)' }
+    ];
+    var allOk = true;
+    var rows = cases.map(function (c) {
+      var r = calculate(c.input);
+      var got = r.pillars.year.ganji + '년 ' + r.pillars.month.ganji + '월 ' + r.pillars.day.ganji + '일';
+      if (c.withHour) { got += ' ' + r.pillars.hour.ganji + '시'; }
+      var ok = got === c.expect;
+      allOk = allOk && ok;
+      return { label: c.label, expect: c.expect, got: got, ok: ok };
+    });
+
+    // 절기 검사: 2026·1985 입춘이 2/3~2/5 사이, 24절기가 모두 나오는지
+    var terms2026 = getSolarTerms(2026);
+    var terms1985 = getSolarTerms(1985);
+    var ip2026 = terms2026.filter(function (t) { return t.name === '입춘'; })[0];
+    var ip1985 = terms1985.filter(function (t) { return t.name === '입춘'; })[0];
+    var termOk = terms2026.length === 24 && terms1985.length === 24 &&
+      /^2026-02-0[345] /.test(ip2026.kst) && /^1985-02-0[345] /.test(ip1985.kst);
+    allOk = allOk && termOk;
+
+    // 개인별 지수 검사: 기본값 ±20 이내, 15~98 범위
+    var rangeOk = true;
+    var base = { fomo_score: 50, quit_score: 50 };
+    for (var yy = 1950; yy <= 2050; yy += 1) {
+      for (var mm = 1; mm <= 12; mm += 3) {
+        var rr = calculate({ year: yy, month: mm, day: 15 });
+        var sc = personalScores(rr, base);
+        if (Math.abs(sc.fomoDelta) > 20 || Math.abs(sc.quitDelta) > 20 ||
+            sc.fomo < 15 || sc.fomo > 98 || sc.quit < 15 || sc.quit > 98) { rangeOk = false; }
+      }
+    }
+    allOk = allOk && rangeOk;
+
+    if (print) {
+      console.log('');
+      console.log('[사주 엔진 자체 테스트]');
+      console.log('----------------------------------------------------------------');
+      rows.forEach(function (r) {
+        console.log((r.ok ? 'PASS ' : 'FAIL ') + r.label);
+        console.log('       기대: ' + r.expect);
+        console.log('       계산: ' + r.got);
+      });
+      console.log('----------------------------------------------------------------');
+      console.log((rangeOk ? 'PASS ' : 'FAIL ') + '개인별 지수 범위 검사 (기본값 ±20, 15~98, 약 1,200개 날짜)');
+      console.log((termOk ? 'PASS ' : 'FAIL ') + '24절기 검사 (입춘 2026: ' + ip2026.kst + ' / 1985: ' + ip1985.kst + ')');
+      console.log('----------------------------------------------------------------');
+      console.log(allOk ? '결과: 전체 통과' : '결과: 실패 있음');
+      console.log('');
+    }
+    return allOk;
+  }
+
+  return {
+    calculate: calculate,
+    personalScores: personalScores,
+    getSolarTerms: getSolarTerms,
+    sunLongitude: sunLongitude,
+    tenGod: tenGod,
+    SHICHEN_LABELS: SHICHEN_LABELS,
+    STEMS: STEMS,
+    ELEMENTS: ELEMENTS,
+    runSelfTest: runSelfTest
+  };
+});
+</script>
+<script>/*
+ * 권한 토큰 검증 (웹 결제 경로, 서버리스)
+ * 서버(functions/confirm.js)가 결제 확인 후 Ed25519 서명 토큰을 발급합니다.
+ * 앱은 내장된 공개키로 서명만 검증합니다. 비밀키는 앱에 들어가지 않습니다.
+ *
+ * 토큰 형식: base64url(payloadJSON) + "." + base64url(signature)
+ * payload: { v:1, txId, productId, grants:[...], src:"web", iat }
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.SajuEntitlement = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  function b64urlToBytes(s) {
+    var b = s.replace(/-/g, '+').replace(/_/g, '/');
+    while (b.length % 4) { b += '='; }
+    var bin = (typeof atob === 'function') ? atob(b) : Buffer.from(b, 'base64').toString('binary');
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) { out[i] = bin.charCodeAt(i); }
+    return out;
+  }
+
+  function bytesToText(bytes) {
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  // 반환: 검증된 payload 또는 null (실패 시 이유는 던지지 않고 null)
+  function verifyToken(token, publicKeyB64Url, catalog) {
+    var subtle = (typeof crypto !== 'undefined' && crypto.subtle) ? crypto.subtle : null;
+    if (!subtle || !token || token.indexOf('.') < 1) { return Promise.resolve(null); }
+    var parts = token.split('.');
+    var payloadBytes, sigBytes, pubBytes;
+    try {
+      payloadBytes = b64urlToBytes(parts[0]);
+      sigBytes = b64urlToBytes(parts[1]);
+      pubBytes = b64urlToBytes(publicKeyB64Url);
+    } catch (e) { return Promise.resolve(null); }
+    return subtle.importKey('raw', pubBytes, { name: 'Ed25519' }, false, ['verify'])
+      .then(function (key) { return subtle.verify({ name: 'Ed25519' }, key, sigBytes, payloadBytes); })
+      .then(function (ok) {
+        if (!ok) { return null; }
+        var payload = JSON.parse(bytesToText(payloadBytes));
+        if (payload.v !== 1 || !payload.productId || !Array.isArray(payload.grants)) { return null; }
+        // 카탈로그에 없는 상품은 거부 (위조된 상품 ID 방지)
+        var known = catalog.products.some(function (p) { return p.id === payload.productId; });
+        return known ? payload : null;
+      })
+      .catch(function () { return null; });
+  }
+
+  return { verifyToken: verifyToken, b64urlToBytes: b64urlToBytes };
+});
+</script>
+<script>/*
+ * 결제 추상화 레이어 (purchaseService)
+ * 어댑터 3종:
+ *  - dev   : 개발·테스트용 Mock. 실제 결제 없음. 빌드(web/store)에서는 코드가 제거됩니다.
+ *  - web   : 웹 결제 (PG 결제창 → 서버리스 확인 → 서명 토큰 → 기기에서 검증)
+ *  - store : 앱 인앱결제 (Google Play / App Store). RevenueCat 연동 포인트.
+ *
+ * 앱 화면은 어댑터를 몰라도 되도록 purchase(productId), restore() 두 함수만 씁니다.
+ * 결과 형식: { ok:true, productId, txId, src } 또는 { ok:false, code, message }
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./entitlement.js'));
+  } else {
+    root.SajuPurchase = factory(root.SajuEntitlement);
+  }
+})(typeof self !== 'undefined' ? self : this, function (Ent) {
+  'use strict';
+
+  function fail(code, message) { return { ok: false, code: code, message: message }; }
+
+  // ───── dev: Mock (개발·테스트 전용) ─────
+  
+
+  // ───── web: PG 결제창 + 서버리스 확인 ─────
+  // 흐름: 앱 → checkoutUrl(서버리스 /checkout 이 PG 결제창 URL 발급) → 결제 완료 → 앱 복귀(#token=...)
+  //       → 기기에서 공개키로 서명 검증 → 권한 저장.
+  // 주의: 클라이언트에서 가격을 정하지 않습니다. 가격은 서버가 카탈로그에서 다시 읽습니다.
+  function WebAdapter(cfg) {
+    return {
+      name: 'web',
+      purchase: function (productId) {
+        if (!cfg.checkoutUrl) { return Promise.resolve(fail('NOT_CONFIGURED', '결제 서버 주소가 아직 설정되지 않았습니다.')); }
+        var back = location.origin + location.pathname;
+        var url = cfg.checkoutUrl + '?product=' + encodeURIComponent(productId) + '&return=' + encodeURIComponent(back);
+        location.href = url; // 결제 페이지로 이동. 돌아오면 init에서 토큰을 확인합니다.
+        return Promise.resolve({ ok: false, code: 'REDIRECTED', message: '결제 페이지로 이동합니다.' });
+      },
+      // 복귀 시 URL 해시의 토큰을 검증합니다. 성공하면 payload, 아니면 null.
+      consumeReturnToken: function (catalog) {
+        var m = /[#&]token=([^&]+)/.exec(location.hash || '');
+        if (!m) { return Promise.resolve(null); }
+        var token = decodeURIComponent(m[1]);
+        history.replaceState(null, '', location.pathname + location.search); // 토큰을 주소창에서 지웁니다
+        return Ent.verifyToken(token, cfg.publicKey, catalog);
+      },
+      // 이미 저장된 토큰은 앱 저장소에 있으므로 복원은 '재확인 요청' 안내만 합니다.
+      restore: function (ownedProductIds) {
+        return Promise.resolve({ ok: true, productIds: ownedProductIds.slice() });
+      }
+    };
+  }
+
+  // ───── store: 인앱결제 (RevenueCat 연동 포인트) ─────
+  // 실제 연결 전까지는 STORE_NOT_CONFIGURED를 돌려줍니다.
+  // RevenueCat Capacitor 플러그인: Purchases.configure / getOfferings / purchaseStoreProduct / restorePurchases
+  // 메서드명과 응답 구조는 SDK 버전마다 다를 수 있으니 연결 전에 공식 문서로 확인하세요.
+  function StoreAdapter(cfg) {
+    function plugin() {
+      return (typeof window !== 'undefined' && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Purchases) || null;
+    }
+    return {
+      name: 'store',
+      purchase: function (productId) {
+        var P = plugin();
+        if (!P || !cfg.rcApiKey) { return Promise.resolve(fail('STORE_NOT_CONFIGURED', '스토어 결제 설정이 끝나지 않았습니다.')); }
+        return P.getOfferings().then(function (offerings) {
+          // productId와 일치하는 스토어 상품을 찾아 구매합니다 (구조는 SDK 응답에 맞춰 조정)
+          var pkg = findStoreProduct(offerings, productId);
+          if (!pkg) { throw new Error('상품을 찾지 못했습니다: ' + productId); }
+          return P.purchaseStoreProduct({ product: pkg });
+        }).then(function (res) {
+          var tx = res && res.customerInfo && res.customerInfo.nonSubscriptionTransactions;
+          var hit = (tx || []).filter(function (t) { return t.productIdentifier === productId; })[0];
+          return hit ? { ok: true, productId: productId, txId: hit.transactionIdentifier, src: 'store' }
+                     : fail('NOT_CONFIRMED', '구매 확인이 되지 않았습니다.');
+        }).catch(function (e) {
+          return fail('STORE_ERROR', (e && e.message) || '결제가 완료되지 않았습니다.');
+        });
+      },
+      restore: function () {
+        var P = plugin();
+        if (!P || !cfg.rcApiKey) { return Promise.resolve(fail('STORE_NOT_CONFIGURED', '스토어 설정 전입니다.')); }
+        return P.restorePurchases().then(function (res) {
+          var tx = (res && res.customerInfo && res.customerInfo.nonSubscriptionTransactions) || [];
+          return { ok: true, productIds: tx.map(function (t) { return t.productIdentifier; }) };
+        }).catch(function (e) { return fail('STORE_ERROR', (e && e.message) || '복원 실패'); });
+      }
+    };
+  }
+
+  function findStoreProduct(offerings, productId) {
+    var cur = offerings && offerings.current;
+    var pkgs = (cur && cur.availablePackages) || [];
+    for (var i = 0; i < pkgs.length; i++) {
+      if (pkgs[i].product && pkgs[i].product.identifier === productId) { return pkgs[i].product; }
+    }
+    return null;
+  }
+
+  function create(cfg) {
+    if (cfg.mode === 'web') { return WebAdapter(cfg); }
+    if (cfg.mode === 'store') { return StoreAdapter(cfg); }
+    // 무료 웹 데모: 결제 기능 없음. 화면에 구매 버튼이 나오지 않으므로 호출되지 않습니다.
+    if (cfg.mode === 'demo') {
+      var none = function () { return Promise.resolve(fail('DEMO', '무료 데모에서는 구매할 수 없습니다.')); };
+      return { name: 'demo', purchase: none, restore: none };
+    }
+    throw new Error('알 수 없는 결제 모드: ' + cfg.mode);
+  }
+
+  return { create: create };
+});
+</script>
+<script>/*
+ * 올인원 앱 로직 (UMD: 브라우저는 window.SajuLogic, Node 테스트는 require)
+ * - 엔진(saju_engine.js)을 호출해 1인/2인 결과를 만듭니다.
+ * - 무료 화면과 유료 화면에 들어갈 데이터를 분리해서 만듭니다.
+ * - 접근 권한(단품/평생 패스)을 판단합니다.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./saju_engine.js'));
+  } else {
+    root.SajuLogic = factory(root.SajuEngine);
+  }
+})(typeof self !== 'undefined' ? self : this, function (Engine) {
+  'use strict';
+
+  var STEM_HAP = { '갑': '기', '기': '갑', '을': '경', '경': '을', '병': '신', '신': '병', '정': '임', '임': '정', '무': '계', '계': '무' };
+  // 상생: 목→화→토→금→수→목 / 상극: 목→토→수→화→금→목
+  var GEN = { '목': '화', '화': '토', '토': '금', '금': '수', '수': '목' };
+  var OVR = { '목': '토', '토': '수', '수': '화', '화': '금', '금': '목' };
+
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+  // 입력 정규화: {y,m,d, timeMode:'unknown'|'shichen'|'exact', shichen, hour, minute}
+  function toEngineInput(inp) {
+    var e = { year: inp.y, month: inp.m, day: inp.d };
+    if (inp.timeMode === 'exact') { e.hour = inp.hour; e.minute = inp.minute; }
+    else if (inp.timeMode === 'shichen' && inp.shichen !== undefined && inp.shichen !== null) { e.shichen = inp.shichen; }
+    return e;
+  }
+
+  function inputKey(theme, inputs) {
+    return theme + '|' + inputs.map(function (i) {
+      return [i.y, i.m, i.d, i.timeMode, i.shichen == null ? '' : i.shichen, i.hour == null ? '' : i.hour, i.minute == null ? '' : i.minute].join('-');
+    }).join('|');
+  }
+
+  function findProfile(theme, key) {
+    var list = theme.profiles;
+    for (var i = 0; i < list.length; i++) { if (list[i].key === key) { return list[i]; } }
+    return null;
+  }
+
+  // 1인 테마(theme1, theme2)
+  function calcSolo(theme, inp) {
+    var r = Engine.calculate(toEngineInput(inp));
+    var prof = findProfile(theme, r.dayMaster.key);
+    if (!prof) { throw new Error('유형 정보를 찾지 못했습니다.'); }
+    var sc = Engine.personalScores(r, { fomo_score: prof.base_a, quit_score: prof.base_b });
+    return { r: r, prof: prof, a: sc.fomo, b: sc.quit };
+  }
+
+  // 2인 궁합 관계 판정: 합 > 비화 > 상생 > 상극
+  function relationOf(stemA, elA, stemB, elB) {
+    if (STEM_HAP[stemA] === stemB) { return '합'; }
+    if (elA === elB) { return '비화'; }
+    if (GEN[elA] === elB || GEN[elB] === elA) { return '상생'; }
+    if (OVR[elA] === elB || OVR[elB] === elA) { return '상극'; }
+    return '비화';
+  }
+
+  var REL_MONEY = { '합': -6, '상생': -3, '비화': 0, '상극': 6 };
+  var REL_EMO = { '합': -6, '상생': -3, '비화': 0, '상극': 8 };
+
+  // 2인 테마(theme3): 각자 개인 점수의 평균에 관계 보정을 더합니다.
+  // 개인 점수: 기준값 50 고정 + 원국 오행·십성 보정 (엔진 personalScores)
+  function calcPerson(inp) {
+    var r = Engine.calculate(toEngineInput(inp));
+    var sc = Engine.personalScores(r, { fomo_score: 50, quit_score: 50 });
+    return { r: r, a: sc.fomo, b: sc.quit, el: r.elements };
+  }
+
+  var EL_ORDER = ['목', '화', '토', '금', '수'];
+
+  // 오행 보완 분석: 상대가 채워 주는 기운 / 둘 다 부족한 기운 / 한쪽 쏠림
+  function ohaengAnalysis(theme, elA, elB, nameA, nameB) {
+    var supply = [], shared = [], lean = [];
+    var m = theme.elementMeaning, care = theme.elementCare;
+    EL_ORDER.forEach(function (e) {
+      var a = elA[e] || 0, b = elB[e] || 0;
+      if (a === 0 && b >= 1) {
+        supply.push(nameA + '에게는 ' + e + ' 기운(' + m[e] + ')이 없는데, ' + nameB + '에게 ' + b + '개 있어요. ' +
+          nameB + ' 쪽에서 이 기운을 채워 주는 편이에요.');
+      } else if (b === 0 && a >= 1) {
+        supply.push(nameB + '에게는 ' + e + ' 기운(' + m[e] + ')이 없는데, ' + nameA + '에게 ' + a + '개 있어요. ' +
+          nameA + ' 쪽에서 이 기운을 채워 주는 편이에요.');
+      }
+      if (a + b <= 1) {
+        shared.push('두 분 모두 ' + e + ' 기운(' + m[e] + ')이 합쳐서 ' + (a + b) + '개뿐이에요. ' + care[e]);
+      }
+      if (a >= 3) { lean.push(nameA + '에게 ' + e + ' 기운이 ' + a + '개로 많이 쏠려 있어요. 이 힘(' + m[e] + ')이 지나치면 고집이나 조급함으로 나타날 수 있어요.'); }
+      if (b >= 3) { lean.push(nameB + '에게 ' + e + ' 기운이 ' + b + '개로 많이 쏠려 있어요. 이 힘(' + m[e] + ')이 지나치면 고집이나 조급함으로 나타날 수 있어요.'); }
+    });
+    var counts = nameA + ' ' + EL_ORDER.map(function (e) { return e + (elA[e] || 0); }).join(' ') +
+      ' / ' + nameB + ' ' + EL_ORDER.map(function (e) { return e + (elB[e] || 0); }).join(' ');
+    var lines = [counts];
+    if (supply.length) { lines = lines.concat(supply); }
+    if (shared.length) { lines = lines.concat(shared); }
+    if (lean.length) { lines = lines.concat(lean); }
+    if (!supply.length && !shared.length) { lines.push('두 분의 기운이 비교적 고르게 섞여 있어 한쪽에 치우친 부분은 적어요.'); }
+    return lines;
+  }
+
+  function calcCouple(theme, a, b) {
+    var A = calcPerson(a);
+    var B = calcPerson(b);
+    var rA = A.r, rB = B.r;
+    var rel = relationOf(rA.dayMaster.stem, rA.dayMaster.element, rB.dayMaster.stem, rB.dayMaster.element);
+    var avgA = (A.a + B.a) / 2, avgB = (A.b + B.b) / 2;
+    return {
+      rA: rA, rB: rB, rel: rel, elA: A.el, elB: B.el,
+      nameA: a.nick || '첫 번째 분', nameB: b.nick || '두 번째 분',
+      relInfo: theme.relations[rel],
+      a: clamp(Math.round(avgA + REL_MONEY[rel]), 15, 98),
+      b: clamp(Math.round(avgB + REL_EMO[rel]), 15, 98)
+    };
+  }
+
+  function pillarsOf(r) {
+    return ['year', 'month', 'day', 'hour'].map(function (k) {
+      var p = r.pillars[k];
+      return { label: { year: '년주', month: '월주', day: '일주', hour: '시주' }[k], ganji: p ? p.ganji : '미상', hanja: p ? p.hanja : '시간 모름' };
+    });
+  }
+
+  function hourNote(r) {
+    if (r.hourSource === 'unknown') { return '출생 시각을 모르셔서 시주를 뺀 여섯 글자로 계산했습니다.'; }
+    if (r.dayShifted) { return '23시 30분 이후 출생이라 다음 날 일주로 계산했습니다.'; }
+    return '';
+  }
+
+  // 무료 미리보기: 표지 + 지수 2개 + 1페이지 요약만
+  function freeView(theme, inputs) {
+    if (theme.themeId === 'theme3') {
+      var c = calcCouple(theme, inputs[0], inputs[1]);
+      return {
+        themeId: theme.themeId, title: theme.title,
+        headline: c.relInfo.label, pillarsA: pillarsOf(c.rA), pillarsB: pillarsOf(c.rB),
+        indices: [{ label: theme.labels.a, value: c.a }, { label: theme.labels.b, value: c.b }],
+        summary: [c.relInfo.summary], disclaimer: theme.disclaimer
+      };
+    }
+    var s = calcSolo(theme, inputs[0]);
+    return {
+      themeId: theme.themeId, title: theme.title,
+      headline: s.prof.nickname, pillarsA: pillarsOf(s.r), note: hourNote(s.r),
+      indices: [{ label: theme.labels.a, value: s.a }, { label: theme.labels.b, value: s.b }],
+      summary: s.prof.free.summary, disclaimer: theme.disclaimer
+    };
+  }
+
+  // 유료 전체 리포트: 6섹션
+  function fullView(theme, inputs) {
+    var free = freeView(theme, inputs);
+    if (theme.themeId === 'theme3') {
+      var c = calcCouple(theme, inputs[0], inputs[1]);
+      var info = c.relInfo;
+      var oh = ohaengAnalysis(theme, c.elA, c.elB, c.nameA, c.nameB);
+      var secs = [
+        { title: theme.sections[0], list: [info.summary, '관계 판정: ' + c.rel + ' (' + info.label + ')'].concat(oh) },
+        { title: theme.sections[1], list: info.money },
+        { title: theme.sections[2], list: info.emotion },
+        { title: theme.sections[3], list: info.conflict, items: theme.translations.map(function (t) {
+          return { title: '말투 번역 · ' + t.context, say: t.say, change: t.change };
+        }) },
+        { title: theme.sections[4], items: info.rules },
+        { title: theme.sections[5], items: info.quarters, list: info.checklist, listAfter: true }
+      ];
+      return { head: free, sections: secs };
+    }
+    var s = calcSolo(theme, inputs[0]);
+    var paid = s.prof.paid.map(function (p) {
+      var sec = { title: p.title };
+      if (p.text) { sec.text = p.text; }
+      if (p.list) { sec.list = p.list; }
+      if (p.items) { sec.items = p.items; }
+      return sec;
+    });
+    return { head: free, sections: paid };
+  }
+
+  // 접근 권한: 평생 패스 또는 해당 테마 단품
+  function hasAccess(catalog, grantedThemes, themeId) {
+    return grantedThemes.indexOf(themeId) !== -1;
+  }
+
+  function grantsFromProduct(catalog, productId) {
+    var p = catalog.products.filter(function (x) { return x.id === productId; })[0];
+    return p ? p.grants.slice() : [];
+  }
+
+  // 평생 패스 포함 전체 권한 목록을 만듭니다.
+  function themesGranted(catalog, productIds) {
+    var out = [];
+    productIds.forEach(function (pid) {
+      grantsFromProduct(catalog, pid).forEach(function (t) { if (out.indexOf(t) === -1) { out.push(t); } });
+    });
+    return out;
+  }
+
+  // 할인 앵커 문구 계산
+  function anchorText(catalog) {
+    var a = catalog.anchor;
+    return '단품 3종 합계 ' + a.singleSum.toLocaleString('ko-KR') + '원 → 평생 패스 ' +
+      catalog.products.filter(function (p) { return p.id === 'saju_all_lifetime'; })[0].price.toLocaleString('ko-KR') +
+      '원 (' + a.discountPercent + '% 할인)';
+  }
+
+  return {
+    toEngineInput: toEngineInput, inputKey: inputKey, calcSolo: calcSolo, calcCouple: calcCouple,
+    relationOf: relationOf, ohaengAnalysis: ohaengAnalysis, freeView: freeView, fullView: fullView, hasAccess: hasAccess,
+    themesGranted: themesGranted, anchorText: anchorText
+  };
+});
+</script>
+<script>/*
+ * 기기 로컬 저장소 (SajuStorage)
+ * - 웹: localStorage. 저장이 막힌 환경에서는 메모리 저장으로 대신합니다.
+ * - 앱(Capacitor): WebView의 localStorage를 그대로 씁니다.
+ *   출시 전 권장: @capacitor/preferences 로 바꾸면 iOS WebView의 저장 지움 위험을 줄일 수 있습니다.
+ *   그때도 스토어 '구매 복원'이 최종 복구 수단입니다.
+ *
+ * 저장 항목 (모두 기기 안에만 있음, 서버 전송 없음):
+ *   suapp:ents     구매 권한 목록 [{productId, txId, src, at}]
+ *   suapp:reports  테마별 저장 기록 {theme1:[{key, inputs, savedAt}], ...} (생년월일·시각 포함)
+ *   suapp:prefs    글자 크기, 다크 모드
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.SajuStorage = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var mem = {};
+  var ls = null;
+  try { ls = (typeof localStorage !== 'undefined') ? localStorage : null; } catch (e) { ls = null; }
+
+  function rawGet(k) {
+    if (ls) { try { return ls.getItem(k); } catch (e) { /* 메모리로 대체 */ } }
+    return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+  }
+  function rawSet(k, v) {
+    if (ls) { try { ls.setItem(k, v); return; } catch (e) { /* 메모리로 대체 */ } }
+    mem[k] = v;
+  }
+  function rawRemove(k) {
+    if (ls) { try { ls.removeItem(k); } catch (e) { /* 무시 */ } }
+    delete mem[k];
+  }
+
+  function get(key, fallback) {
+    var s = rawGet(key);
+    if (s === null || s === undefined) { return fallback; }
+    try { return JSON.parse(s); } catch (e) { return fallback; }
+  }
+  function set(key, value) { rawSet(key, JSON.stringify(value)); }
+
+  function getEnts() { return get('suapp:ents', []); }
+  function addEnt(ent) {
+    var list = getEnts();
+    if (!list.some(function (e) { return e.productId === ent.productId; })) { list.push(ent); }
+    set('suapp:ents', list);
+    return list;
+  }
+
+  function getReports(theme) { return (get('suapp:reports', {})[theme]) || []; }
+  function saveReport(theme, key, inputs, nick) {
+    var all = get('suapp:reports', {});
+    var list = all[theme] || [];
+    list = list.filter(function (r) { return r.key !== key; });
+    list.unshift({ key: key, inputs: inputs, nick: nick || '', savedAt: Date.now() });
+    all[theme] = list.slice(0, 30); // 테마당 최대 30건
+    set('suapp:reports', all);
+  }
+  // 저장 기록만 지웁니다. 구매 권한은 지우지 않습니다.
+  function clearReports() { rawRemove('suapp:reports'); }
+
+  function remove(key) { rawRemove(key); }
+
+  function getPrefs() { return get('suapp:prefs', { font: 'm', dark: false }); }
+  function setPrefs(p) { set('suapp:prefs', p); }
+
+  return {
+    get: get, set: set, remove: remove, getEnts: getEnts, addEnt: addEnt,
+    getReports: getReports, saveReport: saveReport, clearReports: clearReports,
+    getPrefs: getPrefs, setPrefs: setPrefs
+  };
+});
+</script>
+<script>window.__DATA__ = {"catalog":{"version":"2.0","products":[],"anchor":{}},"themes":[{"themeId":"theme1","title":"직장인·주식 습관 사주","shortTitle":"직장인·주식","labels":{"a":"뇌동매매 주의 지수","b":"퇴사 충동 지수"},"disclaimer":"본 리포트는 전통 명리학 기반 자기이해·생활 습관 점검용 콘텐츠이며, 투자 종목 추천·수익 보장·재무/법률/의료 자문이 아닙니다.","profiles":[{"key":"갑목","nickname":"큰 나무처럼 직진하다 꺾이기 전에 못 멈추는 타입","image":"큰 나무","base_a":55,"base_b":60,"free":{"summary":["한번 마음먹으면 끝까지 밀고 가는 뚝심이 있어요. 그 힘은 분명한 장점이에요.","다만 '언젠가 오르겠지'가 쌓이면 버티기가 전략이 아니라 습관이 되기 쉬워요.","기준 기간과 되돌아볼 날짜를 종이에 먼저 적어두면, 버티는 시간의 체력 소모가 확 줄어요."]},"paid":[{"title":"나의 반복 패턴 3가지","items":[{"title":"기준을 늘려 버티기","body":"정해 둔 손실 기준을 '조금만 더'라며 계속 늘리는 날이 잦아요. 예외 한 번이 원칙 전체를 무너뜨려요.","routine":"기준은 종이에 적고, 예외는 하루 뒤에만 허용하기"},{"title":"확신이 굳어지는 순간","body":"한 방향을 믿으면 반대 신호가 와도 확인을 뒤로 미뤄요. 확신이 점검을 대신하게 되는 구조예요.","routine":"확신이 들 때 반대 근거 세 가지를 먼저 적기"},{"title":"피곤한 밤의 결정","body":"야근 뒤 피곤한 상태에서 내린 결정을 다음 날 아침에도 그대로 따르는 편이에요.","routine":"중요한 결정은 낮 시간대에만 하기"}]},{"title":"나에게 맞는 직무 환경","text":"한 일을 끝까지 밀고 가는 기획·실무형 직무에서 존재감이 커요. 성과 기준이 흐린 조직에서는 소모가 커요."},{"title":"돈 흐름 규칙","text":"고정 지출을 먼저 빼고, 남는 돈으로 하는 시도에는 기간 상한(예: 6개월)을 정해 두세요."},{"title":"부업 적합도","text":"꾸준히 쌓이는 정기형 부업이 맞아요. 한 번에 크게 터지는 것보다 매달 비슷한 금액이 들어오는 구조가 편해요."},{"title":"2027 정미년 조언","text":"정미년에는 '버티는 기간의 상한선'을 미리 정하고, 그 날짜가 오면 다시 판단하는 루틴을 만들어 보세요."},{"title":"2027 분기별 루틴","items":[{"title":"1분기","body":"연초 고정 지출과 생활비 흐름을 먼저 점검하세요."},{"title":"2분기","body":"버티기로 정한 기간이 찼는지 다시 확인하세요."},{"title":"3분기","body":"야근이 길어지는 달에는 중요 결정을 미루세요."},{"title":"4분기","body":"올해 기준표를 내년 기준으로 갱신하세요."}]}]},{"key":"을목","nickname":"눈치 보며 휘청이다 타이밍을 놓치는 타입","image":"풀과 덩굴","base_a":62,"base_b":70,"free":{"summary":["유연하고 눈치가 빠른 게 당신의 무기예요. 사람 사이에서 특히 빛나는 편이죠.","그런데 주변 반응에 따라 계획이 자주 바뀌면, 어디에도 뿌리를 깊게 내리기 어려워요.","남들이 뭐라 해도 바꾸지 않을 '한 줄 원칙'을 정하는 것부터 시작해 보세요."]},"paid":[{"title":"나의 반복 패턴 3가지","items":[{"title":"주변 말에 흔들리는 계획","body":"옆 사람의 한마디에 계획이 바뀌는 날이 많아요. 정보는 쌓이는데 내 기준이 남지 않아요.","routine":"계획을 바꾸려면 '새 근거 한 가지'를 먼저 적기"},{"title":"정보 과다 수집","body":"보는 것만으로 안심이 되어 결정을 계속 미뤄요. 준비가 행동을 대신하는 패턴이에요.","routine":"정보 수집 시간에 상한(30분)을 두기"},{"title":"관계 속 즉흥 지출","body":"함께 있는 사람에게 맞추느라 계획에 없던 지출이 생겨요.","routine":"모임 전 예산 한도를 미리 정하기"}]},{"title":"나에게 맞는 직무 환경","text":"사람과 조율하는 역할에서 강하지만, 지시가 자주 바뀌는 환경에서는 피로가 빨리 쌓여요."},{"title":"돈 흐름 규칙","text":"수입을 한 곳에 몰지 말고, 생활비 계좌와 활동비 계좌를 나눠 흐름을 눈으로 보세요."},{"title":"부업 적합도","text":"사람을 만나며 조율하는 서비스형 부업(과외, 강의 보조, 콘텐츠 협업)이 잘 맞아요. 다만 일정 상한을 먼저 정해 두세요."},{"title":"2027 정미년 조언","text":"정미년에는 정보를 모으는 시간에 상한을 두세요. 보는 시간보다 결정하는 시간이 짧아야 흔들림이 줄어요."},{"title":"2027 분기별 루틴","items":[{"title":"1분기","body":"주변 의견을 듣는 창구를 두 곳으로 줄이세요."},{"title":"2분기","body":"계획이 바뀐 이유를 월말에 모아 정리하세요."},{"title":"3분기","body":"모임과 지출이 몰리는 시기에 예산 상한을 확인하세요."},{"title":"4분기","body":"한 해 동안 바뀐 계획 중 실제로 도움이 된 것만 남기세요."}]}]},{"key":"병화","nickname":"남들 뜨는 소리에 제일 먼저 불붙는 타입","image":"해","base_a":88,"base_b":74,"free":{"summary":["에너지가 넘치고 사람을 끌어당기는 힘이 커요. 시작 속도만큼은 주변이 따라오기 힘들어요.","문제는 뜨거운 얘기를 들으면 판단보다 몸이 먼저 움직인다는 거예요. 그게 뇌동의 출발점이에요.","열기를 식히는 장치 하나만 있어도 같은 열정이 훨씬 오래가요. 하루 한 템포 쉬고 결정해 보세요."]},"paid":[{"title":"나의 반복 패턴 3가지","items":[{"title":"뜨거운 소식에 즉시 반응","body":"화제가 되는 소식을 보면 판단보다 행동이 먼저 나와요. 뇌동의 출발점이에요.","routine":"뜨거운 소식은 24시간 뒤에 다시 보기"},{"title":"남들 따라잡기 압박","body":"주변이 먼저 움직이면 놓칠까 봐 서두르게 돼요. 조급함이 기준을 밀어내요.","routine":"'지금 안 하면 놓친다' 문장이 떠오르면 일단 멈추기"},{"title":"시작은 빠르고 마감은 흐림","body":"새로운 것을 시작하는 속도는 빠르지만 끝맺음 기준이 늦게 정해져요.","routine":"시작할 때 마감 날짜와 중단 기준을 함께 적기"}]},{"title":"나에게 맞는 직무 환경","text":"사람을 움직이고 분위기를 여는 역할에서 빛나요. 반복 업무만 있는 자리에서는 금방 지루해져요."},{"title":"돈 흐름 규칙","text":"수입이 생기면 바로 쓰지 말고 한 달 동안 두고 보는 규칙을 두세요. 열기가 식은 뒤 결정하면 실수가 줄어요."},{"title":"부업 적합도","text":"기획, 발표, 커뮤니티처럼 사람 반응이 바로 보이는 부업이 맞아요. 시작은 빠르게, 마감은 정해진 기간으로 잡으세요."},{"title":"2027 정미년 조언","text":"정미년에는 '뜨거운 소식을 들으면 24시간 뒤 다시 보기' 규칙을 달아 두면 후회할 일이 확 줄어요."},{"title":"2027 분기별 루틴","items":[{"title":"1분기","body":"연초 화제성 이벤트마다 24시간 대기 규칙을 적용하세요."},{"title":"2분기","body":"시작해 둔 일의 마감을 하나씩 정리하세요."},{"title":"3분기","body":"에너지가 높은 시기일수록 결정 횟수를 줄이세요."},{"title":"4분기","body":"올해 시작한 것 중 끝낸 것과 멈춘 것을 나눠 기록하세요."}]}]},{"key":"정화","nickname":"한 가지에 꽂히면 끝까지 파고드는 타입","image":"촛불과 등불","base_a":66,"base_b":68,"free":{"summary":["집중력과 관찰력이 깊어요. 한번 파고들면 남들이 놓친 디테일을 잡아내요.","그런데 그 깊이가 '이것만 맞으면 된다'는 올인 감정으로 바뀌면 부담이 커져요.","지금 생각이 틀렸다고 판단할 조건을 먼저 적어 두세요. 집중의 방향이 훨씬 또렷해져요."]},"paid":[{"title":"나의 반복 패턴 3가지","items":[{"title":"확신 후 몰아넣기","body":"확신이 생긴 뒤 한쪽에 시간과 돈을 몰아 넣어요. 확신이 강할수록 반대 근거가 잘 안 보여요.","routine":"한 곳에 쏠린 비율을 숫자로 적고 상한을 정하기"},{"title":"반대 근거 외면","body":"좋아하는 쪽의 자료만 깊게 보고, 불리한 자료는 건너뛰는 경향이 있어요.","routine":"결론 전에 반대 입장의 자료 한 개를 꼭 읽기"},{"title":"완벽한 이해 대기","body":"충분히 안다고 느낄 때까지 시작을 미뤄요. 이해의 기준이 계속 올라가요.","routine":"'70% 이해'에서 작은 실행을 먼저 해보기"}]},{"title":"나에게 맞는 직무 환경","text":"깊이 파고드는 분석·기술 직무에서 강점이 커요. 여러 사람과 빠르게 맞춰야 하는 자리에서는 답답함이 생겨요."},{"title":"돈 흐름 규칙","text":"집중하는 분야에 쓰는 돈과 생활비를 분리하고, 분야별 상한을 분기마다 다시 정하세요."},{"title":"부업 적합도","text":"전문 지식을 살리는 1:1 컨설팅, 자료 제작, 기술 글쓰기처럼 깊이로 승부하는 부업이 맞아요."},{"title":"2027 정미년 조언","text":"정미년에는 한 가지에 쏠린 시간과 돈의 비율을 숫자로 적고, 분기마다 한 번씩 다시 점검해 보세요."},{"title":"2027 분기별 루틴","items":[{"title":"1분기","body":"집중하는 분야의 시간·돈 비율을 숫자로 적으세요."},{"title":"2분기","body":"반대 입장 자료를 한 개씩 읽고 메모를 남기세요."},{"title":"3분기","body":"몰입이 길어지는 달에는 점검 날짜를 앞당기세요."},{"title":"4분기","body":"올해 집중의 결과를 기록하고, 내년 상한을 새로 정하세요."}]}]},{"key":"무토","nickname":"묵직하게 버티다 변화 앞에서 멈칫하는 타입","image":"큰 산","base_a":35,"base_b":42,"free":{"summary":["신뢰감이 크고 한 약속은 지키는 사람이에요. 주변이 기대는 이유가 여기 있어요.","다만 익숙한 방식을 붙들고 있으면 흐름이 바뀌어도 한참 뒤에야 알아차리기 쉬워요.","분기마다 '지금 내 방식이 아직 맞나?'를 한 번만 점검해도 충분히 달라져요."]},"paid":[{"title":"나의 반복 패턴 3가지","items":[{"title":"익숙함 고수","body":"익숙한 방식이 편해서 흐름이 바뀌어도 한참 뒤에야 알아차려요.","routine":"분기마다 '지금 방식이 아직 맞나?' 점검하기"},{"title":"움직이지 않는 비용","body":"가만히 있으면 손해가 없다고 믿지만, 현상 유지에도 비용이 들어요.","routine":"현상 유지 비용을 월 1회 숫자로 적기"},{"title":"신뢰 때문에 떠맡기","body":"주변의 기대에 응하느라 내 계획이 뒤로 밀려요.","routine":"새 일을 맡기 전 내 일정 칸을 먼저 확인하기"}]},{"title":"나에게 맞는 직무 환경","text":"책임감과 신뢰가 중요한 관리·운영 직무에 잘 맞아요. 빠른 변화가 잦은 조직에서는 적응 시간이 필요해요."},{"title":"돈 흐름 규칙","text":"안정적인 고정 수입을 기본으로 두고, 변화에 쓸 돈은 작은 단위로 나눠 두세요."},{"title":"부업 적합도","text":"기존 경력을 그대로 살리는 재택 자문이나 정기 점검형 관리 부업이 편하고 잘 맞아요."},{"title":"2027 정미년 조언","text":"정미년에는 '현재 방식을 유지하는 비용'을 한 번 계산해 보세요. 가만히 있는 데도 비용은 생겨요."},{"title":"2027 분기별 루틴","items":[{"title":"1분기","body":"지금 하는 방식 중 바꿔 볼 것 한 가지를 고르세요."},{"title":"2분기","body":"현상 유지 비용을 계산해 보세요."},{"title":"3분기","body":"주변 부탁이 몰릴 때 내 일정 칸을 먼저 확인하세요."},{"title":"4분기","body":"올해 점검 결과를 내년 기준표에 반영하세요."}]}]},{"key":"기토","nickname":"남 사정 다 품다가 내 계획은 뒷전인 타입","image":"논밭과 흙","base_a":48,"base_b":58,"free":{"summary":["사람을 품고 챙기는 힘이 커요. 주변에서 '같이 있으면 편하다'는 말을 자주 들을 거예요.","그런데 남을 챙기느라 내 시간과 돈의 우선순위 정하기를 자꾸 미루게 돼요.","이번 주에는 나를 위한 고정 시간 한 칸과 고정 지출 한 줄을 먼저 확보해 보세요."]},"paid":[{"title":"나의 반복 패턴 3가지","items":[{"title":"부탁을 거절하지 못함","body":"부탁을 받으면 바로 응하다 보니 계획 밖 지출이 늘어요. 돈보다 관계 때문에 새는 경우가 많아요.","routine":"부탁은 '내일 답하기' 규칙으로 하루 늦추기"},{"title":"내 시간 후순위","body":"남을 챙기느라 나를 위한 시간과 돈의 우선순위를 자꾸 미뤄요.","routine":"주간 고정 시간 한 칸을 달력에 먼저 잡기"},{"title":"모임 비용 떠안기","body":"분위기를 맞추려고 모임 비용을 더 내는 편이에요.","routine":"모임 전에 한도를 정하고, 그 안에서만 내기"}]},{"title":"나에게 맞는 직무 환경","text":"사람을 연결하고 챙기는 협업·고객 관리 직무에 강해요. 혼자 깊이 파는 업무에서는 에너지가 빨리 떨어져요."},{"title":"돈 흐름 규칙","text":"관계 지출을 따로 묶어 두는 항목을 만들고, 그 항목에 월 상한을 두세요."},{"title":"부업 적합도","text":"사람과 사람을 연결하는 중개형 부업, 커뮤니티 운영, 모임 기획이 맞아요. 보수 기준은 먼저 정해 두세요."},{"title":"2027 정미년 조언","text":"정미년에는 '부탁을 받으면 바로 답하지 않기' 규칙 하나만으로도 계획 밖 지출이 줄어들어요."},{"title":"2027 분기별 루틴","items":[{"title":"1분기","body":"관계 지출 항목을 따로 만들고 월 상한을 정하세요."},{"title":"2분기","body":"거절 문장을 두세 개 준비해 두세요."},{"title":"3분기","body":"명절과 연말 모임 전에 예산을 미리 짜세요."},{"title":"4분기","body":"한 해 관계 지출을 돌아보고 우선순위를 다시 정하세요."}]}]},{"key":"경금","nickname":"결단은 칼 같은데 후회도 칼같이 드는 타입","image":"큰 쇠와 칼","base_a":72,"base_b":80,"free":{"summary":["결단이 빠르고 실행력이 강해요. 망설이는 사람들 사이에서 단연 돋보이죠.","결정이 빠른 만큼 뒤돌아보는 속도도 빨라서, 후회가 감정적으로 크게 와요.","결정하고 3일 뒤에 '근거가 맞았나' 한 줄만 기록해 보세요. 결단이 훈련이 됩니다."]},"paid":[{"title":"나의 반복 패턴 3가지","items":[{"title":"결단은 빠르고 후회는 큼","body":"결정은 한 번에 내리지만, 나중에 감정적으로 크게 후회해요.","routine":"결정 후 3일 뒤 근거를 한 줄로 기록하기"},{"title":"되돌리기 감정 싸움","body":"결정을 바꾸고 싶은 순간에 감정이 먼저 움직여요.","routine":"되돌리기는 근거가 새로 생겼을 때만 하기"},{"title":"감정 정리 생략","body":"결정이 끝나면 다음 일로 넘어가서 결과를 돌아보지 않아요.","routine":"분기마다 결정 세 가지의 결과를 점검하기"}]},{"title":"나에게 맞는 직무 환경","text":"결단과 추진력이 필요한 리더·프로젝트 직무에서 빛나요. 느린 합의 구조에서는 답답함이 커요."},{"title":"돈 흐름 규칙","text":"큰 지출은 하룻밤 두고 결정하는 규칙을 두세요. 결정 속도를 조금 늦추는 것만으로 비용이 줄어요."},{"title":"부업 적합도","text":"행사 운영, 기간제 제작처럼 끝이 정해진 단기 프로젝트형 부업이 잘 맞아요. 끝이 분명한 일이 에너지를 살려 줘요."},{"title":"2027 정미년 조언","text":"정미년에는 큰 결정 전에 하룻밤 자고 다시 생각하는 규칙을 넣어 보세요. 칼날은 한 템포 쉴 때 더 정확해요."},{"title":"2027 분기별 루틴","items":[{"title":"1분기","body":"큰 결정 전에 하룻밤 두는 규칙을 적용하세요."},{"title":"2분기","body":"올해 결정 세 가지를 골라 결과를 기록하세요."},{"title":"3분기","body":"에너지가 높을 때 결정을 몰아서 하지 마세요."},{"title":"4분기","body":"후회가 컸던 결정의 패턴을 한 장으로 정리하세요."}]}]},{"key":"신금","nickname":"기준이 보석처럼 까다로워 남도 나도 피곤한 타입","image":"보석과 바늘","base_a":40,"base_b":66,"free":{"summary":["섬세하고 기준이 분명해요. 디테일을 놓치지 않아 실수가 적은 편이에요.","다만 기준이 너무 높으면 시작이 늦어지고, 좋은 기회를 '아직 부족해'라며 보내기 쉬워요.","기준을 '필수 3개'와 '있으면 좋은 것 2개'로 나눠 적어 보세요. 시작의 문이 열려요."]},"paid":[{"title":"나의 반복 패턴 3가지","items":[{"title":"완벽한 조건 대기","body":"조건이 완벽해질 때까지 기다리다 기회를 흘려보내요. 움직이지 않는 것도 판단이 늦은 결과예요.","routine":"필수 기준 3개만 충족하면 시작하기"},{"title":"기준 과잉 적용","body":"작은 일에도 큰일과 같은 기준을 들이대서 주변과 나 모두 피곤해져요.","routine":"일의 크기에 따라 기준 강도를 나누기"},{"title":"마감 밀기","body":"품질 기준 때문에 끝내는 날짜가 자꾸 밀려요.","routine":"품질 기준과 마감일을 함께 정하기"}]},{"title":"나에게 맞는 직무 환경","text":"정확성과 검수가 중요한 품질·법무·분석 직무에 잘 맞아요. 속도 경쟁이 심한 자리에서는 스트레스가 커요."},{"title":"돈 흐름 규칙","text":"지출 기준을 필수와 선택으로 나누고, 선택 항목에는 주간 상한을 두세요."},{"title":"부업 적합도","text":"품질과 정확도가 중요한 검수형 부업, 번역이나 교정, 디자인 리뷰 같은 일이 맞아요."},{"title":"2027 정미년 조언","text":"정미년에는 완벽주의의 마감 시간을 정하세요. 기준은 지키되, 끝내는 날짜를 먼저 정하는 게 좋아요."},{"title":"2027 분기별 루틴","items":[{"title":"1분기","body":"필수 기준과 선택 기준을 나눠 적으세요."},{"title":"2분기","body":"마감을 먼저 정하고 기준은 그 안에서 지키세요."},{"title":"3분기","body":"기회가 왔을 때 '완벽하지 않아도 시작' 원칙을 써 보세요."},{"title":"4분기","body":"올해 놓친 기회를 한 줄씩 적고 배울 점을 남기세요."}]}]},{"key":"임수","nickname":"생각은 바다처럼 넓은데 실행은 물 따라 흘러가는 타입","image":"큰 바다와 강","base_a":58,"base_b":85,"free":{"summary":["생각의 폭이 넓고 변화에 빨리 반응해요. 새로운 흐름을 읽는 감각이 있어요.","그 감각이 강할수록 '여기보다 다른 데가 더 나아 보인다'는 마음이 자주 들어요. 떠나고 싶은 충동이 커지는 이유예요.","이번 달에는 지금 떠나고 싶은 이유를 세 가지 적어 보세요. 충동과 판단이 나뉘기 시작해요."]},"paid":[{"title":"나의 반복 패턴 3가지","items":[{"title":"시작만 많고 끝은 적음","body":"여러 갈래로 시작하지만 끝맺음이 적어요. 시도 비용만 쌓여요.","routine":"시도는 한 번에 하나, 기간과 중단 기준을 먼저 쓰기"},{"title":"더 나은 곳 착시","body":"지금 자리보다 다른 곳이 더 나아 보이는 순간이 자주 와요.","routine":"떠나고 싶은 이유를 세 가지 적고 일주일 뒤 다시 보기"},{"title":"떠남의 충동 누적","body":"참았던 생각이 쌓였다가 한꺼번에 떠나고 싶어져요.","routine":"월 1회 '남은 이유와 떠날 이유' 목록 비교하기"}]},{"title":"나에게 맞는 직무 환경","text":"변화를 읽고 새 흐름을 만드는 기획·전략 직무에 잘 맞아요. 반복과 안정이 중요한 자리에서는 금방 흥미를 잃어요."},{"title":"돈 흐름 규칙","text":"퇴사나 이직을 고려한다면 생활비 몇 개월분이 있는지부터 숫자로 확인하는 것이 먼저예요."},{"title":"부업 적합도","text":"기획, 리서치, 온라인 소규모 실험형 부업이 맞아요. 실험 기간과 중단 기준을 미리 정해 두는 게 핵심이에요."},{"title":"2027 정미년 조언","text":"정미년에는 새로운 시도를 한 번에 하나만 허용해 보세요. 바다는 넓어도 흐름이 한 방향일 때 힘이 커요."},{"title":"2027 분기별 루틴","items":[{"title":"1분기","body":"떠나고 싶은 이유를 세 가지 적어 두세요."},{"title":"2분기","body":"시도 하나를 골라 기간과 중단 기준을 정하세요."},{"title":"3분기","body":"생활비 몇 개월분이 있는지 숫자로 확인하세요."},{"title":"4분기","body":"올해 시도의 결과를 정리하고, 내년 시도는 하나만 고르세요."}]}]},{"key":"계수","nickname":"조용히 모으는 힘은 있는데 퇴사 생각만 쌓이는 타입","image":"이슬과 빗물","base_a":52,"base_b":76,"free":{"summary":["조용하지만 꾸준하고, 주변 상황을 잘 흡수해서 판단하는 힘이 있어요.","참는 게 많아질수록 '언젠가는 나가야지'라는 생각이 조금씩 쌓여서, 어느 순간 한꺼번에 터지기 쉬워요.","오늘 불만을 적는 노트 한 권을 만들어 보세요. 쌓이는 걸 눈으로 보면 터지기 전에 조절할 수 있어요."]},"paid":[{"title":"나의 반복 패턴 3가지","items":[{"title":"참다가 한꺼번에 폭발","body":"불만을 참다가 어느 순간 한꺼번에 터지는 패턴이에요. 그 뒤에 후회가 따라와요.","routine":"불만을 매일 한 줄씩 기록해 쌓이는 양을 보기"},{"title":"스트레스 즉흥 지출","body":"스트레스를 쇼핑이나 즉흥 지출로 풀고, 나중에 생활비가 빠듯해져요.","routine":"스트레스가 올라오면 지출 전 24시간 기다리기"},{"title":"퇴사 생각의 누적","body":"'언젠가는 나가야지'라는 생각이 쌓여서 중요한 판단을 흐리게 해요.","routine":"퇴사 생각은 월 1회 한 번만 꺼내서 판단하기"}]},{"title":"나에게 맞는 직무 환경","text":"꾸준함과 조용한 관찰이 필요한 기록·분석·운영 직무에 잘 맞아요. 갑작스러운 변화가 잦은 자리에서는 피로가 커요."},{"title":"돈 흐름 규칙","text":"감정 지출을 막는 별도 통장을 두고, 불만이 쌓일 때 쓸 수 있는 금액을 정해 두세요."},{"title":"부업 적합도","text":"데이터 정리나 기록 대행, 정기 원고 작성처럼 꾸준히 쌓이는 정기형 부업이 맞아요."},{"title":"2027 정미년 조언","text":"정미년에는 퇴사 여부를 감정이 가장 센 날이 아니라, 컨디션이 평소 괜찮은 날에 결정하세요."},{"title":"2027 분기별 루틴","items":[{"title":"1분기","body":"불만 기록 노트를 만들고 매일 한 줄씩 적으세요."},{"title":"2분기","body":"즉흥 지출이 몰리는 요일을 찾아 미리 대비하세요."},{"title":"3분기","body":"퇴사 생각을 꺼내는 날짜를 정하고 그날만 판단하세요."},{"title":"4분기","body":"올해 쌓인 불만 중 해결된 것과 남은 것을 나눠 정리하세요."}]}]}]},{"themeId":"theme2","title":"5060 내 돈 지키는 사주","shortTitle":"5060","labels":{"a":"노후자금 지키기 주의 지수","b":"지인·가족 지출 흔들림 지수"},"disclaimer":"본 리포트는 전통 명리학 기반 자기이해·생활 습관 점검용 콘텐츠이며, 투자 종목 추천·수익 보장·재무/법률/의료 자문이 아닙니다.","profiles":[{"key":"갑목","nickname":"큰 나무처럼 가족 다 챙기다 내 노후 통장은 마지막에 보는 형","image":"큰 나무","base_a":58,"base_b":66,"free":{"summary":["자녀와 손주를 살피는 마음이 깊어서, 정작 나의 노후 자금 순서는 늘 뒤로 밀리기 쉽습니다."]},"paid":[{"title":"가장 먼저 살필 습관","text":"가족을 먼저 챙기는 습관. 자녀와 손주를 살피는 마음이 깊어서, 정작 나의 노후 자금 순서는 늘 뒤로 밀리기 쉽습니다."},{"title":"돈 지키는 3가지 원칙","items":[{"title":"나의 노후 몫을 먼저 떼기","body":"연금이나 월급이 들어오면 내 몫을 먼저 따로 떼어 두십시오. 남는 돈으로 가족을 돕는 순서가 오래 갑니다."},{"title":"보증은 한 번 더 생각하기","body":"가족의 부탁이라도 보증은 금액이 크고 책임이 깁니다. 서명 전에 조건을 함께 적어 보시고, 필요하면 전문가와 상의하십시오."},{"title":"반복 지출 목록 만들기","body":"자녀 용돈과 경조사처럼 되풀이되는 지출을 목록으로 적어 두면, 부탁이 왔을 때 기준이 생깁니다."}]},{"title":"가족과의 거리두기·소통","list":["자녀에게는 도움의 한도를 미리 말해 두면 서운함이 줄어듭니다.","손주 선물은 정해진 날에 정해진 금액으로 준비하시면 부담이 덜합니다.","배우자와 매달 한 번 가계를 함께 살피는 시간을 가져 보십시오."]},{"title":"2027~2028 생활 리듬","list":["2027 1분기: 새해 생활 리듬을 정하고, 가벼운 산책을 주 3회 시작해 보십시오.","2027 2분기: 가족 행사가 몰리니 충분히 쉬는 날을 미리 잡아 두십시오.","2027 3분기: 더위가 길어지면 낮잠보다 일정한 취침 시각을 지켜 보십시오.","2027 4분기: 한 해 지출을 돌아보고 다음 해 도움의 한도를 가족과 정하십시오.","2028 1분기: 연초 모임 일정을 줄이고 여유 있는 시간표를 짜 보십시오.","2028 2분기: 손주와 만나는 날을 정해 두면 마음의 부담이 줄어듭니다.","2028 3분기: 몸이 무겁게 느껴지면 휴식을 먼저 챙기고 약속을 조정하십시오.","2028 4분기: 노후 몫이 잘 지켜졌는지 한 번 점검하고 다음 해 계획을 세우십시오."]},{"title":"냉장고용 한 장 체크리스트","list":["노후 몫을 월급 받은 날 먼저 떼었나요","보증 부탁은 하루 뒤에 답했나요","가족과 가계 점검 시간을 가졌나요","하루 30분 산책을 했나요","잠자리 시각을 일정하게 지켰나요"]},{"title":"지수 해설과 주의 사항","text":"두 지수는 생활을 돌아보기 위한 참고 점수이며 측정값이나 예측값이 아닙니다. 건강 상태에 대한 판단이 아니므로, 몸에 이상이 느껴지면 병원에서 상담하십시오."}]},{"key":"을목","nickname":"덩굴처럼 주변 부탁을 두루 들어주다 정작 내 여유가 남지 않는 형","image":"풀과 덩굴","base_a":60,"base_b":64,"free":{"summary":["사람의 사정을 잘 헤아려서 여러 곳의 부탁을 함께 떠안기 쉽습니다. 어느새 내 생활비의 여유가 줄어 있을 수 있습니다."]},"paid":[{"title":"가장 먼저 살필 습관","text":"부탁을 두루 들어주는 습관. 사람의 사정을 잘 헤아려서 여러 곳의 부탁을 함께 떠안기 쉽습니다. 어느새 내 생활비의 여유가 줄어 있을 수 있습니다."},{"title":"돈 지키는 3가지 원칙","items":[{"title":"부탁에는 시간을 두기","body":"그 자리에서 답하지 않고 하루나 이틀 뒤에 답하는 것만으로도 충동적인 지출이 줄어듭니다."},{"title":"모임 예산을 미리 정하기","body":"모임이나 경조사에 쓸 금액을 연초에 정해 두시면, 분위기에 휩쓸려 더 내는 일이 줄어듭니다."},{"title":"소득과 생활비 계좌 나누기","body":"들어오는 돈과 생활비를 따로 두면, 부탁으로 흐트러진 흐름을 한눈에 확인하실 수 있습니다."}]},{"title":"가족과의 거리두기·소통","list":["가까운 사람에게는 거절보다 '이번엔 어렵고 다음에 돕겠다'처럼 말해 보십시오.","자녀와 손주에게는 함께할 활동을 정해 두면 돈보다 시간으로 마음을 전할 수 있습니다.","배우자와는 도움을 줄 때 서로 한마디씩 상의하는 약속을 만들어 두십시오."]},{"title":"2027~2028 생활 리듬","list":["2027 1분기: 연초 부탁이 몰리니 답하기 전 하루를 두는 습관을 시작하십시오.","2027 2분기: 봄 모임이 많으니 일정표에 쉬는 날을 함께 적으십시오.","2027 3분기: 여름철 피로가 쌓이면 약속 수를 줄이고 충분히 주무십시오.","2027 4분기: 연말 경조사 예산을 미리 정하고 나머지는 다음 해로 넘기십시오.","2028 1분기: 새해 계획은 적게 세우고, 실천 가능한 것부터 시작하십시오.","2028 2분기: 가볍게 걷는 모임을 만들어 몸과 마음을 함께 돌보십시오.","2028 3분기: 집안 일정이 겹치는 달에는 개인 시간을 먼저 확보하십시오.","2028 4분기: 한 해 도움 준 내역을 돌아보고 내 여유가 남았는지 살피십시오."]},{"title":"냉장고용 한 장 체크리스트","list":["부탁에 하루 뒤 답했나요","모임 예산을 지켰나요","생활비 계좌를 따로 두었나요","이번 주 쉬는 날을 정했나요","가족과 대화 시간을 가졌나요"]},{"title":"지수 해설과 주의 사항","text":"두 지수는 생활을 돌아보기 위한 참고 점수이며 측정값이나 예측값이 아닙니다. 건강 상태에 대한 판단이 아니므로, 몸에 이상이 느껴지면 병원에서 상담하십시오."}]},{"key":"병화","nickname":"모임 분위기를 먼저 살리다 경조사 지출이 늘 앞서는 형","image":"해","base_a":52,"base_b":74,"free":{"summary":["사람을 모으고 자리를 밝히는 힘이 커서, 모임과 경조사 비용이 자연스럽게 앞서기 쉽습니다."]},"paid":[{"title":"가장 먼저 살필 습관","text":"분위기를 먼저 여는 습관. 사람을 모으고 자리를 밝히는 힘이 커서, 모임과 경조사 비용이 자연스럽게 앞서기 쉽습니다."},{"title":"돈 지키는 3가지 원칙","items":[{"title":"경조사 예산 연초에 정하기","body":"한 해 경조사에 쓸 금액을 정해 두시면, 자리마다 고민하지 않고 기준대로 움직일 수 있습니다."},{"title":"큰 결정은 하룻밤 두기","body":"좋은 이야기를 들으면 바로 응하고 싶어지는 때가 있습니다. 금액이 큰 일은 하루를 두고 다시 보십시오."},{"title":"노후 몫 자동 적립 설정","body":"정해진 날 노후 몫이 따로 쌓이도록 해 두면, 모임 분위기에 흔들려도 기본 몫은 지켜집니다."}]},{"title":"가족과의 거리두기·소통","list":["자녀에게 모임 자리를 함께 준비하자고 제안하면, 돈보다 함께하는 즐거움을 나눌 수 있습니다.","손주와는 비용이 들지 않는 놀이 시간을 정해 두십시오.","배우자와는 모임 횟수를 함께 정하면 서로의 마음이 편해집니다."]},{"title":"2027~2028 생활 리듬","list":["2027 1분기: 연초 모임 일정을 한 번에 정리하고 예산을 적어 두십시오.","2027 2분기: 활동이 많은 시기이니 주 2일은 아무 약속도 잡지 않으십시오.","2027 3분기: 더운 날에는 낮 활동을 줄이고 밤에 일찍 쉬는 리듬을 지키십시오.","2027 4분기: 연말 모임 비용을 미리 계산해 두면 마음이 한결 가볍습니다.","2028 1분기: 새해 시작은 소박하게 잡고 한 달에 한 번만 큰 모임을 여십시오.","2028 2분기: 가족과 산책하는 날을 정하면 모임 피로를 덜 수 있습니다.","2028 3분기: 피로가 길게 느껴지면 약속을 미루고 충분히 쉬십시오.","2028 4분기: 한 해 모임 비용과 만족도를 함께 돌아보며 다음 해 기준을 정하십시오."]},{"title":"냉장고용 한 장 체크리스트","list":["경조사 예산을 적어 두었나요","큰 결정은 하루 뒤 확인했나요","노후 몫이 자동으로 쌓이나요","쉬는 날을 주 2일 정했나요","손주나 가족과 대화했나요"]},{"title":"지수 해설과 주의 사항","text":"두 지수는 생활을 돌아보기 위한 참고 점수이며 측정값이나 예측값이 아닙니다. 건강 상태에 대한 판단이 아니므로, 몸에 이상이 느껴지면 병원에서 상담하십시오."}]},{"key":"정화","nickname":"한 가지에 정성을 쏟다 자녀 뒷바라지가 끝나도 손을 놓지 못하는 형","image":"등불","base_a":48,"base_b":62,"free":{"summary":["마음을 기울이면 끝까지 챙기는 힘이 있습니다. 그 정성이 자녀 생활비나 교육비로 계속 이어져, 나의 준비가 뒤로 밀릴 수 있습니다."]},"paid":[{"title":"가장 먼저 살필 습관","text":"한 사람에게 정성을 쏟는 습관. 마음을 기울이면 끝까지 챙기는 힘이 있습니다. 그 정성이 자녀 생활비나 교육비로 계속 이어져, 나의 준비가 뒤로 밀릴 수 있습니다."},{"title":"돈 지키는 3가지 원칙","items":[{"title":"자녀 지원의 기간 정하기","body":"도움을 주는 기간과 금액을 미리 적어 두시면, 자녀도 나도 서로의 생활을 존중하며 살 수 있습니다."},{"title":"나의 생활비 기준 세우기","body":"지금 쓰는 생활비를 적어 보고, 그 기준을 넘지 않는 범위에서 도움을 드리십시오."},{"title":"보험과 연금 현황 한 번에 보기","body":"여러 곳에 흩어진 보험과 연금을 한 장에 모아 보시면, 빠진 것과 겹치는 것을 쉽게 찾을 수 있습니다."}]},{"title":"가족과의 거리두기·소통","list":["자녀에게는 '스스로 해보는 것'을 응원하는 말을 자주 건네 보십시오.","손주와는 정해진 날에 만나 함께 식사하는 것만으로도 충분합니다.","배우자와 나만의 시간을 한 주에 한 번씩 갖는 것을 권합니다."]},{"title":"2027~2028 생활 리듬","list":["2027 1분기: 연초에 자녀 지원 계획을 가족과 함께 적어 보십시오.","2027 2분기: 몸의 피로가 쌓이지 않도록 일주일에 하루는 쉬십시오.","2027 3분기: 밤에 생각이 많아지면 잠자리 시간을 일정하게 맞춰 보십시오.","2027 4분기: 한 해 지원 내역을 정리하고 내 생활비가 지켜졌는지 확인하십시오.","2028 1분기: 새해에는 나를 위한 취미 하나를 시작해 보십시오.","2028 2분기: 가벼운 산책이나 취미 모임으로 마음의 여유를 만드십시오.","2028 3분기: 집안 일이 몰리는 시기에는 도움을 나누어 맡기십시오.","2028 4분기: 나의 노후 준비 상태를 한 번 점검하고 다음 해를 계획하십시오."]},{"title":"냉장고용 한 장 체크리스트","list":["자녀 지원 기간을 적었나요","나의 생활비 기준을 지켰나요","보험과 연금을 한 장에 모았나요","일주일에 하루 쉬었나요","나만의 취미 시간이 있었나요"]},{"title":"지수 해설과 주의 사항","text":"두 지수는 생활을 돌아보기 위한 참고 점수이며 측정값이나 예측값이 아닙니다. 건강 상태에 대한 판단이 아니므로, 몸에 이상이 느껴지면 병원에서 상담하십시오."}]},{"key":"무토","nickname":"큰 산처럼 버티다 정작 새는 고정비를 놓치는 형","image":"큰 산","base_a":64,"base_b":44,"free":{"summary":["오랫동안 지켜 온 살림이라 익숙한 지출은 다시 보지 않게 됩니다. 매달 빠져나가는 고정비가 조용히 쌓이는 경우가 많습니다."]},"paid":[{"title":"가장 먼저 살필 습관","text":"익숙한 지출을 점검하지 않는 습관. 오랫동안 지켜 온 살림이라 익숙한 지출은 다시 보지 않게 됩니다. 매달 빠져나가는 고정비가 조용히 쌓이는 경우가 많습니다."},{"title":"돈 지키는 3가지 원칙","items":[{"title":"고정비 목록 한 장 만들기","body":"통신, 보험, 구독, 관리비처럼 매달 나가는 돈을 한 장에 적어 보십시오. 빠져나가는 항목이 한눈에 들어옵니다."},{"title":"자동이체는 석 달에 한 번 확인","body":"자동이체는 편리하지만 잊기 쉽습니다. 분기마다 한 번씩 내역을 보고 필요 없는 것은 정리하십시오."},{"title":"보험은 필요한 만큼만","body":"오래 든 보험이라도 지금 생활에 맞는지 점검해 보십시오. 가족과 상의하고 전문가의 설명을 들어 보시는 것이 좋습니다."}]},{"title":"가족과의 거리두기·소통","list":["자녀에게는 가계 점검을 함께하자고 말해 보십시오. 서로 이해하는 계기가 됩니다.","손주와는 함께 걷고 대화하는 시간을 늘려 보십시오.","배우자와는 지출 결정을 한쪽이 몰아 하지 않고 함께 확인하십시오."]},{"title":"2027~2028 생활 리듬","list":["2027 1분기: 새해 고정비 목록을 만들고 가족과 한 번 공유하십시오.","2027 2분기: 자동이체 내역을 확인하고 쓰지 않는 구독은 정리하십시오.","2027 3분기: 여름철에는 규칙적인 산책으로 활동량을 유지하십시오.","2027 4분기: 보험 내용을 다시 보고 겹치는 보장이 있는지 살펴보십시오.","2028 1분기: 연초 가계 점검을 다시 하고 지난해와 비교해 보십시오.","2028 2분기: 모임과 취미 시간을 정해 생활에 활력을 더하십시오.","2028 3분기: 무더위에는 낮 활동을 줄이고 충분히 주무십시오.","2028 4분기: 한 해 고정비 변화를 돌아보고 다음 해 목록을 새로 정리하십시오."]},{"title":"냉장고용 한 장 체크리스트","list":["고정비 목록을 적었나요","자동이체 내역을 확인했나요","쓰지 않는 구독을 정리했나요","하루 한 번 산책했나요","가족과 가계를 함께 살폈나요"]},{"title":"지수 해설과 주의 사항","text":"두 지수는 생활을 돌아보기 위한 참고 점수이며 측정값이나 예측값이 아닙니다. 건강 상태에 대한 판단이 아니므로, 몸에 이상이 느껴지면 병원에서 상담하십시오."}]},{"key":"기토","nickname":"논밭처럼 누구든 품다 보니 보증과 부탁을 거절하지 못하는 형","image":"논밭과 흙","base_a":46,"base_b":78,"free":{"summary":["사람을 넓게 품어 주는 마음이 커서, 보증이나 빌려주는 일을 부탁받으면 쉽게 응하게 됩니다."]},"paid":[{"title":"가장 먼저 살필 습관","text":"부탁을 거절하기 어려운 습관. 사람을 넓게 품어 주는 마음이 커서, 보증이나 빌려주는 일을 부탁받으면 쉽게 응하게 됩니다."},{"title":"돈 지키는 3가지 원칙","items":[{"title":"보증은 원칙으로 거절하기","body":"보증은 금액과 관계없이 책임이 큽니다. '가족과 상의한 뒤 답하겠다'는 말을 기본으로 삼으십시오."},{"title":"빌려줄 돈은 잃어도 되는 금액만","body":"돌려받지 못해도 생활에 지장이 없는 금액으로 정해 두십시오. 그 이상은 정중히 거절하셔도 괜찮습니다."},{"title":"나를 위한 고정 지출 먼저 잡기","body":"매달 나를 위한 생활비와 건강 관리비를 먼저 정해 두면, 부탁이 와도 기준이 흔들리지 않습니다."}]},{"title":"가족과의 거리두기·소통","list":["거절이 어려울 때는 '저도 형편을 알아보고 연락드리겠다'고 답해 보십시오.","자녀에게는 금전 도움보다 시간과 대화로 함께하는 방법을 권해 보십시오.","손주와는 놀이와 이야기 시간을 정해 두면 자연스럽게 가까워집니다."]},{"title":"2027~2028 생활 리듬","list":["2027 1분기: 새해에 보증과 대여 원칙을 정하고 가족과 공유하십시오.","2027 2분기: 가까운 사람의 부탁이 몰리는 시기이니 답하기 전 하루를 두십시오.","2027 3분기: 피로가 쌓이기 쉬우니 약속을 줄이고 충분히 쉬십시오.","2027 4분기: 한 해 도움 준 내역을 정리하고 내 생활비가 지켜졌는지 확인하십시오.","2028 1분기: 새해 계획에 나를 위한 시간을 먼저 적어 넣으십시오.","2028 2분기: 산책이나 취미 모임으로 마음의 짐을 덜어 내십시오.","2028 3분기: 집안 행사가 겹치면 개인 휴식 시간을 먼저 확보하십시오.","2028 4분기: 나의 노후 몫과 여유 자금을 점검하고 다음 해를 준비하십시오."]},{"title":"냉장고용 한 장 체크리스트","list":["보증 요청에 하루 뒤 답했나요","빌려줄 금액 한도를 지켰나요","나를 위한 생활비를 먼저 잡았나요","하루 한 번 산책했나요","가족과 대화 시간을 가졌나요"]},{"title":"지수 해설과 주의 사항","text":"두 지수는 생활을 돌아보기 위한 참고 점수이며 측정값이나 예측값이 아닙니다. 건강 상태에 대한 판단이 아니므로, 몸에 이상이 느껴지면 병원에서 상담하십시오."}]},{"key":"경금","nickname":"칼 같은 결단으로 정리는 잘하지만 한번 맺은 약속에 발목 잡히는 형","image":"큰 쇠와 칼","base_a":56,"base_b":58,"free":{"summary":["결정과 정리가 분명해서 한번 한 약속은 지키려 애씁니다. 그 약속이 지금의 생활과 맞지 않아도 그대로 이어지기 쉽습니다."]},"paid":[{"title":"가장 먼저 살필 습관","text":"맺은 약속을 끝까지 지키는 습관. 결정과 정리가 분명해서 한번 한 약속은 지키려 애씁니다. 그 약속이 지금의 생활과 맞지 않아도 그대로 이어지기 쉽습니다."},{"title":"돈 지키는 3가지 원칙","items":[{"title":"약속의 기간을 다시 보기","body":"한번 정한 지출이나 약속도 해마다 다시 보십시오. 생활이 바뀌었다면 조정하는 것이 책임 있는 선택입니다."},{"title":"큰 정리는 한 달 뒤 결정","body":"정리와 처분은 빠를수록 좋다고 느끼기 쉽습니다. 중요한 결정은 한 달 정도 두고 다시 판단하십시오."},{"title":"노후 현금흐름 표 만들기","body":"매달 들어오는 돈과 나가는 돈을 표로 적어 보시면, 결정의 근거가 분명해집니다."}]},{"title":"가족과의 거리두기·소통","list":["자녀와는 결정 사항을 미리 알려 주시면 서로 준비할 시간이 생깁니다.","손주에게는 정해진 날짜를 지키는 모습을 보여 주시면 좋은 본보기가 됩니다.","배우자와는 큰 결정을 할 때 하루 뒤 다시 이야기하는 약속을 두십시오."]},{"title":"2027~2028 생활 리듬","list":["2027 1분기: 새해에 지키고 있는 약속과 지출을 한 번 점검하십시오.","2027 2분기: 큰 결정은 한 달 뒤로 미루고, 그사이 가족과 상의하십시오.","2027 3분기: 무리한 일정을 줄이고 규칙적인 휴식 시간을 지키십시오.","2027 4분기: 한 해 결정 가운데 후회되는 것이 있는지 돌아보십시오.","2028 1분기: 새해 현금흐름 표를 만들고 매달 한 번 확인하십시오.","2028 2분기: 몸을 움직이는 활동을 늘리고 충분한 수면을 챙기십시오.","2028 3분기: 더위에는 일정 사이에 쉬는 시간을 넣어 두십시오.","2028 4분기: 맺은 약속의 기간을 다시 정하고 다음 해 기준을 세우십시오."]},{"title":"냉장고용 한 장 체크리스트","list":["지키는 약속을 다시 보았나요","큰 결정은 하루 이상 두었나요","현금흐름 표를 확인했나요","하루 한 번 몸을 움직였나요","가족과 결정 사항을 나누었나요"]},{"title":"지수 해설과 주의 사항","text":"두 지수는 생활을 돌아보기 위한 참고 점수이며 측정값이나 예측값이 아닙니다. 건강 상태에 대한 판단이 아니므로, 몸에 이상이 느껴지면 병원에서 상담하십시오."}]},{"key":"신금","nickname":"보석처럼 꼼꼼히 따지다 노후 준비 시기를 자꾸 미루는 형","image":"보석과 바늘","base_a":62,"base_b":48,"free":{"summary":["꼼꼼하게 조건을 따지다 보니, 준비를 시작할 가장 좋은 때를 기다리며 시기를 놓치기 쉽습니다."]},"paid":[{"title":"가장 먼저 살필 습관","text":"준비 시기를 미루는 습관. 꼼꼼하게 조건을 따지다 보니, 준비를 시작할 가장 좋은 때를 기다리며 시기를 놓치기 쉽습니다."},{"title":"돈 지키는 3가지 원칙","items":[{"title":"필수 기준 세 가지만 채우기","body":"모든 조건이 갖춰지기를 기다리지 마시고, 꼭 필요한 기준 세 가지가 맞으면 움직이십시오."},{"title":"노후 준비는 작게라도 시작","body":"적은 금액이라도 매달 노후 몫을 쌓기 시작하면, 시기를 기다리는 부담이 줄어듭니다."},{"title":"상담 일정 미리 잡기","body":"연금이나 보험은 전문가와 상의하면 정리가 빨라집니다. 시기를 정해 상담 일정을 잡아 두십시오."}]},{"title":"가족과의 거리두기·소통","list":["자녀에게는 준비 과정을 함께 보여 주시면 신뢰가 쌓입니다.","손주와는 세심하게 챙기는 선물보다 함께하는 시간을 권해 보십시오.","배우자와는 준비 시기를 함께 정하고 날짜를 적어 두십시오."]},{"title":"2027~2028 생활 리듬","list":["2027 1분기: 새해에 노후 준비 시작 날짜를 정하고 달력에 적어 두십시오.","2027 2분기: 상담 일정을 잡고 궁금한 점을 미리 정리하십시오.","2027 3분기: 생각이 길어질 때는 잠자리 시간을 일정하게 지켜 보십시오.","2027 4분기: 한 해 준비 상태를 돌아보고 부족한 부분을 적어 두십시오.","2028 1분기: 새해에는 준비 항목을 세 가지로 줄여 차례대로 실행하십시오.","2028 2분기: 가벼운 산책으로 몸과 마음의 긴장을 풀어 주십시오.","2028 3분기: 무더위에는 일정을 가볍게 하고 충분히 쉬십시오.","2028 4분기: 노후 준비 상태를 점검하고 다음 해 계획을 세우십시오."]},{"title":"냉장고용 한 장 체크리스트","list":["준비 시작 날짜를 정했나요","필수 기준 세 가지를 확인했나요","노후 몫을 적은 금액이라도 쌓았나요","상담 일정을 잡았나요","하루 한 번 산책했나요"]},{"title":"지수 해설과 주의 사항","text":"두 지수는 생활을 돌아보기 위한 참고 점수이며 측정값이나 예측값이 아닙니다. 건강 상태에 대한 판단이 아니므로, 몸에 이상이 느껴지면 병원에서 상담하십시오."}]},{"key":"임수","nickname":"큰 강처럼 넓게 보다 은퇴 후 생활 계획이 흐려지는 형","image":"큰 강과 바다","base_a":54,"base_b":60,"free":{"summary":["세상을 넓게 보는 눈이 있어서, 은퇴 후의 생활을 여러 방향으로 생각하다 실제 계획은 흐려지기 쉽습니다."]},"paid":[{"title":"가장 먼저 살필 습관","text":"넓게 보고 계획을 미루는 습관. 세상을 넓게 보는 눈이 있어서, 은퇴 후의 생활을 여러 방향으로 생각하다 실제 계획은 흐려지기 쉽습니다."},{"title":"돈 지키는 3가지 원칙","items":[{"title":"은퇴 후 월 생활비 숫자로 쓰기","body":"생각을 넓히기 전에 매달 필요한 생활비를 숫자로 적어 보십시오. 계획의 바닥이 분명해집니다."},{"title":"새로운 시도는 한 번에 하나","body":"배우고 싶은 것이 많아도 한 번에 하나만 정하십시오. 기간과 예산을 함께 정하면 부담이 줄어듭니다."},{"title":"은퇴 준비 점검 날 정하기","body":"해마다 같은 날 노후 계획을 함께 보는 날을 정해 두십시오. 흐려진 계획이 다시 잡힙니다."}]},{"title":"가족과의 거리두기·소통","list":["자녀에게는 은퇴 후 계획을 미리 공유하면 서로의 기대를 맞출 수 있습니다.","손주와는 여행이나 나들이 계획을 함께 세우는 것을 권해 보십시오.","배우자와는 은퇴 후 하루 일과를 함께 그려 보는 대화를 나눠 보십시오."]},{"title":"2027~2028 생활 리듬","list":["2027 1분기: 새해에 은퇴 후 월 생활비를 숫자로 적어 보십시오.","2027 2분기: 배우고 싶은 것 하나를 골라 기간을 정하십시오.","2027 3분기: 여행이나 나들이는 무리 없는 일정으로 짜고 충분히 쉬십시오.","2027 4분기: 한 해 계획 가운데 실천한 것과 미룬 것을 나누어 보십시오.","2028 1분기: 새해 점검 날을 정하고 가족과 함께 계획을 다시 보십시오.","2028 2분기: 규칙적인 산책과 취미로 생활 리듬을 잡아 보십시오.","2028 3분기: 더위에는 활동을 줄이고 일정한 취침 시각을 지키십시오.","2028 4분기: 은퇴 후 생활 계획을 정리하고 다음 해 목표를 하나만 고르십시오."]},{"title":"냉장고용 한 장 체크리스트","list":["월 생활비를 숫자로 적었나요","새 시도는 하나만 정했나요","계획 점검 날을 정했나요","하루 한 번 산책했나요","가족과 계획을 나누었나요"]},{"title":"지수 해설과 주의 사항","text":"두 지수는 생활을 돌아보기 위한 참고 점수이며 측정값이나 예측값이 아닙니다. 건강 상태에 대한 판단이 아니므로, 몸에 이상이 느껴지면 병원에서 상담하십시오."}]},{"key":"계수","nickname":"이슬처럼 조용히 모으다 작은 지출이 쌓여 흔들리는 형","image":"이슬과 빗물","base_a":50,"base_b":70,"free":{"summary":["조용히 모으는 힘이 있지만, 소소한 지출은 눈에 잘 띄지 않아 한 해가 지나면 적지 않게 쌓이곤 합니다."]},"paid":[{"title":"가장 먼저 살필 습관","text":"작은 지출이 쌓이는 습관. 조용히 모으는 힘이 있지만, 소소한 지출은 눈에 잘 띄지 않아 한 해가 지나면 적지 않게 쌓이곤 합니다."},{"title":"돈 지키는 3가지 원칙","items":[{"title":"소소한 지출 한 달 기록","body":"한 달 동안 작은 지출을 모두 적어 보십시오. 어디서 새는지 눈으로 보이면 조절이 쉬워집니다."},{"title":"감정이 흔들릴 땐 하루 기다리기","body":"마음이 어수선한 날에는 큰 지출을 하지 않도록 하루를 두십시오. 판단이 훨씬 차분해집니다."},{"title":"경조사와 선물 한도 정하기","body":"마음을 전하는 자리에도 한도가 있으면 부담이 없습니다. 연초에 한 해 예산을 정해 두십시오."}]},{"title":"가족과의 거리두기·소통","list":["자녀와는 작은 용돈보다 함께하는 식사 시간을 정해 보십시오.","손주에게는 금액보다 이야기와 편지로 마음을 전해 보십시오.","배우자와는 소소한 지출을 주 1회 함께 점검하는 시간을 가져 보십시오."]},{"title":"2027~2028 생활 리듬","list":["2027 1분기: 새해 소소한 지출 기록을 시작하고 한 달 뒤 함께 돌아보십시오.","2027 2분기: 기분이 가라앉는 날에는 약속을 줄이고 산책으로 기분을 가다듬으십시오.","2027 3분기: 더위에 외출이 줄면 집에서 할 수 있는 활동을 준비하십시오.","2027 4분기: 연말 선물과 경조사 예산을 미리 정해 두십시오.","2028 1분기: 새해에 지출 한도를 다시 정하고 가족과 공유하십시오.","2028 2분기: 가볍게 걷는 모임을 찾아 생활에 활력을 더하십시오.","2028 3분기: 잠이 얕아지면 취침 전 한 시간은 조용히 보내십시오.","2028 4분기: 한 해 지출 기록을 돌아보고 다음 해 한도를 조정하십시오."]},{"title":"냉장고용 한 장 체크리스트","list":["한 달 지출을 기록했나요","감정이 흔들릴 때 하루 기다렸나요","경조사 예산을 지켰나요","하루 한 번 산책했나요","가족과 식사 시간을 가졌나요"]},{"title":"지수 해설과 주의 사항","text":"두 지수는 생활을 돌아보기 위한 참고 점수이며 측정값이나 예측값이 아닙니다. 건강 상태에 대한 판단이 아니므로, 몸에 이상이 느껴지면 병원에서 상담하십시오."}]}]},{"themeId":"theme3","title":"부부·커플 돈·감정 궁합","shortTitle":"부부·커플","labels":{"a":"돈 궁합 주의 지수","b":"감정 흔들림 지수"},"disclaimer":"본 리포트는 전통 명리학 기반 자기이해·관계 점검용 콘텐츠이며, 투자 종목 추천·수익 보장·재무/법률/의료 자문이 아닙니다. 관계의 결과를 예측하거나 단정하지 않습니다.","elementMeaning":{"목":"새로 시작하고 밀고 나가는 힘","화":"마음을 표현하고 나누는 힘","토":"쌓고 지키고 중심을 잡는 힘","금":"정리하고 끊고 결정하는 힘","수":"흐름을 읽고 유연하게 조정하는 힘"},"elementCare":{"목":"새 일이나 큰 구매를 벌이기 전에 두 사람이 함께 계획표를 한 장 만드세요.","화":"고마움과 서운함을 말로 표현하는 시간을 주 1회 따로 정하세요.","토":"저축과 생활비를 자동이체로 고정해서 두 사람 모두 의식하지 않아도 쌓이게 하세요.","금":"지출 한도를 숫자로 정하고, 넘을 때는 결정하기 전에 상대와 먼저 상의하세요.","수":"큰 결정은 하루를 두고 다시 보는 습관을 함께 만드세요."},"relations":{"합":{"label":"일간이 서로 끌어당기는 합(合)","summary":"두 사람의 기운이 서로 끌어당기는 짝이에요. 함께 있을 때 편안함이 먼저 느껴지고, 역할이 자연스럽게 나뉘는 관계입니다. 다만 편하다는 이유로 중요한 결정을 한쪽이 알아서 해 버리는 패턴이 생기기 쉬워요.","money":["명절에 고향 왕복 교통비와 용돈을 한 사람이 알아서 정해 버리는 일이 생기기 쉬워요. 명절 예산을 가을에 미리 숫자로 적어 두면 '왜 나한테 말도 없이'라는 말이 줄어요.","대출을 같이 받을 때 상대가 편하다는 이유로 '그냥 알아서 해'로 넘기는 경우가 많아요. 금리, 상환 기간, 월 상환액 세 가지는 두 사람이 같이 확인하고 서명하세요.","경조사 기준이 흐리면 축의금과 조의금이 조금씩 커져요. 가까운 사이는 얼마, 먼 사이는 얼마처럼 금액표를 미리 정해 두면 자리마다 고민하지 않아도 돼요.","소비 기준을 하나로 맞추세요. 예를 들어 한 달 외식, 취미, 구독을 합쳐 30만원으로 정하고, 넘으면 다음 달에 같이 줄이는 방식이에요. 한쪽만 줄이면 억울함이 쌓여요.","서로 신뢰가 높아서 통장 확인을 생략하기 쉬워요. 월 1회 10분, 같이 잔액을 보는 시간을 달력에 고정해 두면 신뢰를 해치지 않으면서 확인할 수 있어요."],"emotion":["말하지 않아도 통하는 편이라 서운함을 눈치로만 넘기다가 어느 날 크게 터지기 쉬워요. 서운한 일은 당일이나 다음 날 짧게 한 문장으로 말하세요.","피곤한 날에는 상대의 말을 '그 뜻이 아니었는데'라고 멋대로 읽어 버리는 일이 있어요. '지금 어떤 마음이야?'라는 확인 질문을 습관으로 두세요.","함께하는 시간이 줄면 서로 빈자리를 느끼지만, 말보다 행동으로 표현하는 편이라 상대가 모를 때가 많아요. 주 1회 둘만의 시간을 먼저 달력에 적으세요.","익숙해질수록 고마움을 잊기 쉬워요. 하루 한 가지, 상대 덕분에 편했던 일을 말로 전하는 습관이 가장 효과가 커요.","상대 가족 얘기에 예민해지기 쉬워요. 가족 일은 먼저 '나는 당신 편이야'를 말한 뒤에 의견을 나누면 대화가 훨씬 부드러워요."],"conflict":["'당연히 알 줄 알았다'는 기대가 어긋날 때 가장 크게 싸워요. 예를 들어 명절 음식 준비를 말없이 한쪽이 떠맡을 때가 그래요.","피로가 쌓인 밤에 사소한 말이 큰 싸움으로 번져요. 결론은 다음 날 아침에 내리기로 미리 정해 두세요.","돈 얘기가 나오면 '왜 그렇게 써?'로 시작해서 감정 싸움이 돼요. 사실(얼마를, 무엇에)만 먼저 나누고 평가는 나중에 하세요.","싸움 뒤 '그냥 넘어가자'로 끝내면 같은 주제가 몇 달 뒤 다시 터져요. 반복되는 주제를 적어 두고 한 달에 한 번 풀어 보세요.","화해의 방식이 달라서 한쪽은 대화를, 한쪽은 혼자 있는 시간을 원해요. '30분 쉬고 다시 얘기하자'를 미리 합의해 두세요."],"rules":[{"title":"생활비 통장 쪼개기","body":"월 실수령액의 60%는 공동 생활비 통장, 각자 15%씩 개인 용돈 통장, 나머지 10%는 비상금 통장에 자동이체로 넣으세요."},{"title":"숙려 기간","body":"10만원 이상 지출은 하루, 50만원 이상은 3일 뒤에 결정하세요. 긴급 지출은 당일 문자로 알리는 것으로 대신합니다."},{"title":"월 1회 재무 점검","body":"매달 첫째 주 토요일 20분, 통장 잔액, 고정비, 다음 달 큰 지출을 같이 확인하고 메모를 남기세요."}],"quarters":[{"title":"2027 1분기 (1~3월)","body":"새해 생활비 통장을 함께 만들고, 설 명절 예산을 숫자로 정하세요. 상대가 편한 대로 맡기지 말고 역할표를 한 장 만드세요."},{"title":"2027 2분기 (4~6월)","body":"대출, 보험처럼 오래 가는 약정을 같이 점검하세요. 가족 행사 일정을 미리 나누고, 한쪽에만 부담이 쏠리지 않았는지 확인하세요."},{"title":"2027 3분기 (7~9월)","body":"휴가와 여행 예산을 정하고, 피로가 쌓이는 주에는 각자 쉬는 날을 두세요. 여름 지출이 늘어나는 달에는 소비 기준을 한 번 더 확인하세요."},{"title":"2027 4분기 (10~12월)","body":"추석과 연말 경조사 예산을 확정하세요. 내년 함께 할 목표를 한 가지만 골라 같이 적어 두세요."}],"checklist":["이번 달 공동 지출을 함께 확인했다","서운했던 일을 한 문장으로 말했다","큰 지출은 하루 이상 두고 결정했다","각자 쓰는 돈의 한도를 정했다","주 1회 둘만의 시간을 가졌다","고마웠던 일을 한 가지씩 말했다"]},"상생":{"label":"한쪽이 다른 쪽을 자연스럽게 채우는 상생(相生)","summary":"한 사람의 기운이 다른 사람을 자연스럽게 돕는 관계예요. 한쪽이 기대고 한쪽이 채워 주는 흐름이 보이고, 함께 있으면 서로 부족한 부분이 메워지는 느낌이 큽니다. 도움이 당연해지는 순간 고마움이 줄어드는 것이 이 관계의 숙제예요.","money":["채워 주는 쪽과 기대는 쪽이 정해지기 쉬워요. 명절 용돈이나 경조사 부담을 한쪽이 계속 맡고 있다면, 분담 비율을 숫자로 정해서 공정한지 확인하세요.","보증이나 대출 보증은 특히 조심하세요. 상생 관계에서는 도와주려는 마음 때문에 금액과 책임을 가볍게 보기 쉬워요. 보증은 원칙적으로 두 사람이 함께 검토한 뒤에만 답하세요.","기대는 쪽의 자립 계획을 함께 세우면 오래 편안해요. 예를 들어 6개월 뒤에는 생활비의 30%를 직접 부담한다는 식으로 시기를 정해 두세요.","경조사 금액은 도움을 채워 주는 쪽이 혼자 정하지 말고 함께 금액표를 만드세요. 주는 사람의 체면과 받는 사람의 부담이 모두 줄어듭니다.","소비 기준은 '내 돈 vs 우리 돈'을 나누는 것부터 시작하세요. 개인 용돈 한도를 정하면 도와줘야 하는 상황에서도 마음이 덜 흔들려요."],"emotion":["서로를 격려하는 말이 많아서 관계가 따뜻하게 유지돼요. 힘든 날 먼저 다가가 채워 주는 쪽이 있어서 위로가 자연스럽게 오가요.","도움이 계속되면 기대는 쪽은 미안함이, 채워 주는 쪽은 서운함이 쌓여요. 한 달에 한 번 '요즘 고마웠던 일'과 '버거웠던 일'을 번갈아 말해 보세요.","상대의 부족한 부분을 자꾸 고쳐 주려는 마음이 생기기 쉬워요. 고쳐 주기 전에 '지금 조언이 필요해, 아니면 들어만 줄까?'를 먼저 물어보세요.","기대는 쪽이 자존심 때문에 힘든 얘기를 숨기기 쉬워요. 작은 부탁을 먼저 해 보는 습관이 두 사람 모두에게 편안함을 줘요.","기념일이나 생일처럼 상대에게 기대는 날에 실망이 생기기 쉬워요. 큰 선물보다 '같이 한 식사 한 번'을 정해 두면 서운함이 줄어요."],"conflict":["한쪽이 계속 희생한다고 느끼면 말없이 거리가 생겨요. 예를 들어 주말 집안일이 한쪽에만 몰리는 달이 반복될 때요.","'내가 더 해 준다'는 마음이 들 때 그 마음을 감추지 말고 그대로 말하세요. 참다가 꺼낸 말은 비난이 되기 쉬워요.","도움을 줄 때 돈과 감정이 섞여서 싸움이 커져요. 돈 문제는 금액과 날짜만 말하고, 감정은 따로 얘기하세요.","도움 기간이 끝나지 않는 것이 갈등의 씨앗이에요. 시작일과 종료일을 적어 두면 '언제까지'라는 질문에 답할 수 있어요.","기대는 쪽이 고마움을 표현하는 방식이 서툴면 채워 주는 쪽은 무시당한다고 느껴요. '덕분에 이게 편해졌어'처럼 구체적으로 말해 주세요."],"rules":[{"title":"도움 분담 비율","body":"공동 지출은 소득 비율대로 나누세요. 예를 들어 소득이 6:4이면 생활비도 6:4로 나누고, 분기마다 한 번 다시 확인합니다."},{"title":"보증 숙려 원칙","body":"보증이나 대출 연대는 어떤 경우에도 당일 답하지 않습니다. 최소 3일 뒤 두 사람이 함께 조건을 읽고 결정하세요."},{"title":"자립 일정표","body":"기대는 쪽의 자립 목표를 6개월 단위로 적고, 생활비 부담 비율을 10%씩 올려 가세요. 달성한 달에는 작은 축하를 함께 하세요."}],"quarters":[{"title":"2027 1분기 (1~3월)","body":"도움 분담 비율을 처음 숫자로 정하세요. 설 명절 용돈과 경조사 예산을 채워 주는 쪽이 혼자 정하지 않게 함께 적으세요."},{"title":"2027 2분기 (4~6월)","body":"기대는 쪽의 자립 일정표를 점검하고 첫 번째 목표 달성 여부를 확인하세요. 보증이나 대출 요청이 들어오면 숙려 원칙을 그대로 적용하세요."},{"title":"2027 3분기 (7~9월)","body":"여름 휴가와 가족 행사 비용이 몰리는 시기예요. 한쪽에 부담이 쏠리지 않도록 지출 분담표를 다시 보고, 서로 쉬는 날을 따로 정하세요."},{"title":"2027 4분기 (10~12월)","body":"추석과 연말 정산 시기에 한 해 도움 내역을 같이 돌아보세요. 내년에는 도움 기간과 한도를 처음부터 적어 두고 시작하세요."}],"checklist":["역할 분담표를 함께 보았다","도움의 한도와 기간을 확인했다","받은 도움에 구체적으로 고마움을 말했다","상대의 피로를 먼저 물어봤다","공동 지출 내역을 나눴다","주 1회 함께 쉬는 시간을 가졌다"]},"비화":{"label":"같은 기운을 나눠 가진 비화(比和)","summary":"같은 기운을 나눠 가진 짝이라 취향과 생활 리듬이 비슷해요. 함께 있으면 안정감이 크고 말이 잘 통하지만, 둘 다 같은 방향으로 밀면 멈출 사람이 없어지는 관계입니다. 비슷한 만큼 서로의 빈틈을 알아채기 어렵다는 점도 기억하세요.","money":["돈을 쓰는 방식도 비슷해서 좋은 곳에 함께 쓰기 쉬워요. 대신 둘 다 같은 물건이나 여행에 과하게 쓰는 순간을 조심하세요.","주말 나들이, 외식, 여행처럼 즐거운 지출이 한꺼번에 늘어나기 쉬워요. 여행 예산을 연초에 정하고 달마다 나눠 쓰는 방식이 좋아요.","큰 구매나 목돈 결정을 같이 할 때 둘 다 좋다고 느껴서 확인을 건너뛰기 쉬워요. 두 사람 중 한 명은 반대 근거를 일부러 찾는 역할을 맡으세요.","각자 용돈 한도를 정해 두면 상대에게 말하지 않고 쓰는 돈이 줄어요. 금액은 같을 필요 없이 소득 비율에 맞추면 공정해요.","경조사와 선물은 비슷한 기준을 공유하기 때문에 크게 다투지 않아요. 다만 기준을 정하지 않으면 둘 다 너그러워져서 금액이 계속 늘어요. 연 1회 예산을 같이 정하세요."],"emotion":["감정 표현이 비슷해서 금방 공감하지만, 둘 다 지칠 때는 서로를 돌볼 여유가 없어요. 지친 날에는 누가 먼저 쉬고 누가 챙길지 미리 정해 두세요.","같은 고민을 같이 되새기다 걱정이 더 커지는 일이 있어요. 걱정을 나눈 뒤에는 '오늘 할 일 한 가지'를 정해서 끝내세요.","취향이 같아서 서로의 새로운 면을 발견하기 어려워요. 한 달에 한 번, 상대가 고른 활동을 따라 해 보는 날을 만들어 보세요.","감정이 좋을 때는 말이 잘 통하지만, 감정이 나쁠 때도 같은 방식으로 반응해서 싸움이 금방 커져요. 한쪽이 목소리를 낮추는 신호를 정해 두세요.","각자 쉬는 시간을 존중해 주면 오히려 애정이 깊어져요. 주말 하루는 각자 보내는 날로 정하는 것을 권해요."],"conflict":["비슷한 고집이 부딪히면 양보하지 않는 싸움이 길어져요. 예를 들어 휴가지를 고를 때 둘 다 자기 안이 맞다고 믿는 상황이 그래요.","의견이 갈리면 둘 중 하나를 고르려다 시간을 다 써요. 제3의 선택지를 하나 더 찾는 규칙을 정해 두세요.","둘 다 피곤할 때 작은 말투에 민감해져요. 피곤한 날에는 결정을 미루고, 말끝을 짧게 하지 않도록 서로 주의하세요.","싸움이 끝나도 어느 쪽이 '이겼다'고 느끼면 다음 싸움의 씨앗이 돼요. 결론은 두 사람이 같이 적은 한 문장으로 마무리하세요.","서로의 실수를 빨리 알아채서 지적이 빠른 편이에요. 지적하기 전에 칭찬 한 가지를 먼저 말하는 규칙이 효과적이에요."],"rules":[{"title":"각자 용돈 한도","body":"월 실수령액의 10%를 각자 개인 용돈으로 정하고, 이 안에서는 상대에게 묻지 않고 씁니다. 넘는 금액은 하루 기다린 뒤 상의하세요."},{"title":"큰 지출 이틀 숙려","body":"30만원 이상 지출은 이틀 뒤에 결정하세요. 같은 물건을 두 번 생각해도 그대로 원하면 그때 사도 늦지 않아요."},{"title":"여행·경조사 연간 예산","body":"연초에 여행 예산을 소득의 5%, 경조사 예산을 3%로 정하고, 분기마다 쓴 만큼 점검합니다."}],"quarters":[{"title":"2027 1분기 (1~3월)","body":"새해 여행 계획과 연간 예산을 같이 정하세요. 둘 다 좋다고 느끼는 계획이라도 반대 근거를 한 가지씩 찾아 보세요."},{"title":"2027 2분기 (4~6월)","body":"봄 나들이와 모임이 많아지는 시기예요. 주말 하루는 각자 쉬는 날로 정해서 피로가 함께 쌓이지 않게 하세요."},{"title":"2027 3분기 (7~9월)","body":"휴가철에는 의견 차이가 커지기 쉬워요. 제3의 선택지 규칙을 적용해 휴가지를 정하고, 지출 한도를 미리 맞춰 두세요."},{"title":"2027 4분기 (10~12월)","body":"연말 모임과 선물 예산이 몰려요. 연간 예산을 돌아보고, 2028년에는 같이 할 새로운 활동을 하나 고르세요."}],"checklist":["각자 용돈 한도를 지켰다","큰 지출은 이틀 뒤에 결정했다","쉬는 시간을 서로 존중했다","의견 차이를 제3안으로 풀어 봤다","오늘 기분을 한 문장으로 나눴다","지적 전에 칭찬을 먼저 했다"]},"상극":{"label":"기운이 서로 맞서는 상극(相剋)","summary":"기운이 서로 맞서는 관계예요. 생각과 속도가 달라 부딪히기 쉽고, 한 사람이 좋다고 하는 것을 다른 사람이 불안해하는 장면이 자주 나와요. 하지만 서로 다른 장점을 채워 줄 수 있어서, 규칙을 잘 세우면 가장 든든한 역할 분담이 되기도 합니다.","money":["한 사람은 아끼고 한 사람은 쓰는 식으로 돈 감각이 달라 자주 부딪혀요. 예를 들어 마트 장보기 한 번에도 '싸다'와 '비싸다'가 다르게 보여요.","대출이나 목돈 결정에서 한 사람은 빨리 움직이고 싶어 하고, 한 사람은 계속 확인하려고 해요. 금리, 상환 기간, 비상금 확보 세 가지를 체크리스트로 같이 보세요.","명절과 경조사 때 친정이나 시댁 기준이 달라 갈등이 생기기 쉬워요. 지원 금액을 두 사람이 먼저 맞춘 뒤 가족에게 알리는 순서를 지키세요.","소비 기준은 '내 돈 vs 우리 돈'을 나누면 덜 부딪혀요. 각자 쓰는 돈은 자유롭게, 함께 쓰는 돈은 합의한 기준을 따르는 방식이에요.","한 사람이 돈을 맡고 한 사람이 감시하는 구조가 되면 관계가 금방 지쳐요. 돈을 맡은 사람과 확인하는 사람을 바꿔 가며 맡는 것도 방법이에요."],"emotion":["감정 표현 방식이 달라서 상대의 마음을 늦게 알아차리는 경우가 많아요. 한 사람은 말로, 한 사람은 행동으로 표현하기 때문이에요.","감정이 올라오면 한 사람은 빨리 말하고 싶고, 한 사람은 시간을 갖고 싶어 해요. '지금은 말하기 어려워, 두 시간 뒤에 얘기하자'를 미리 합의해 두세요.","서로의 약점을 가장 잘 알기 때문에, 감정이 나쁠 때 그 약점을 건드리기 쉬워요. 싸울 때는 상대 과거 얘기를 꺼내지 않는 규칙을 정하세요.","차이가 크다는 것을 인정하면 오히려 편해져요. '우리는 원래 다른 사람이다'라는 말이 상대를 이해하는 출발점이 돼요.","기대치가 높을수록 실망도 커요. 이번 주에 바라는 것 한 가지를 구체적으로 적어서 서로에게 보여 주세요."],"conflict":["한 번 부딪히면 이기고 지는 싸움으로 번지기 쉬워요. 이기기보다 맞추는 것을 목표로 하세요. 예를 들어 여행지나 가전 구매에서 한 번 이긴 쪽이 계속 주도하면 관계가 무너져요.","감정이 올라온 날에는 결정을 미루고, 다음 날 이야기하세요. 이 규칙을 지키기만 해도 큰 싸움의 절반은 줄어요.","반복되는 주제를 적어 두고 함께 풀어 보세요. 같은 주제가 세 번 이상 나오면 제3자나 상담을 한 번 받아 보는 것도 좋아요.","상대 말끝을 잡아 따지면 대화가 금방 끝나요. '네 말은 이런 뜻이지?'라고 되짚어 주는 것만으로도 싸움의 온도가 낮아져요.","싸움 뒤 누가 먼저 사과할지 눈치를 보다 늦어지는 경우가 많아요. 먼저 말을 거는 사람을 미리 정해 두면 냉전이 길어지지 않아요."],"rules":[{"title":"돈 나누기 3통장","body":"공동 생활비 통장 60%, 각자 용돈 통장 각 15%, 공동 비상금 통장 10%로 나누고, 각 통장의 용도를 한 줄로 적어 두세요."},{"title":"감정 숙려 규칙","body":"감정이 올라왔을 때 결정은 두 시간 또는 다음 날로 미룹니다. 10만원 이상 지출도 같은 규칙으로 하루를 두고 결정하세요."},{"title":"분기 협상 날","body":"분기마다 한 번, 돈과 생활 규칙을 바꿀 날을 정해 둡니다. 그 밖의 날에는 규칙을 바꾸지 않아요."}],"quarters":[{"title":"2027 1분기 (1~3월)","body":"돈 나누기 3통장을 처음 만드세요. 설 명절 지원 금액은 두 사람이 먼저 맞춘 뒤 가족에게 알리세요."},{"title":"2027 2분기 (4~6월)","body":"첫 분기 협상 날을 열어 규칙을 점검하세요. 감정 숙려 규칙이 잘 지켜졌는지 서로 한 가지씩 말해 보세요."},{"title":"2027 3분기 (7~9월)","body":"휴가철에 의견 차이가 가장 커지기 쉬워요. 휴가지와 예산은 미리 정하고, 결정이 어려우면 숙려 규칙을 쓰세요."},{"title":"2027 4분기 (10~12월)","body":"연말 정산과 경조사가 몰려요. 한 해 싸움 주제를 다시 적어 보고, 2028년에 풀 주제 세 가지를 고르세요."}],"checklist":["각자 쓰는 돈을 구분했다","감정이 올라온 날 결정을 미뤘다","반복 주제를 하나 적었다","상대 말을 끝까지 들었다","이기기보다 맞추려고 했다","주 1회 대화 시간을 가졌다"]}},"translations":[{"context":"명절·경조사 비용","say":"당신 집은 항상 돈 얘기부터 하더라.","change":"이번 명절 용돈 예산을 얼마로 잡을까? 당신 생각도 듣고 싶어."},{"context":"카드·소비 기준","say":"또 카드 긁었어? 돈 관리 좀 제대로 해.","change":"이번 달 카드 사용이 예산을 넘었네. 어떤 지출이 제일 컸는지 같이 보자."},{"context":"보증·대출 부탁","say":"또 형 부탁 들어줬지? 우리 돈인데 왜 말도 안 했어?","change":"형 부탁 얘기 들었어. 우리 생활비에 영향이 있는지 같이 계산해 보고, 답은 이틀 뒤에 하자."}],"sections":["두 사람의 원국과 오행 보완","돈 궁합: 역할과 지출 나누기","감정 궁합: 대화 방식","갈등 패턴과 싸움 말투 번역표","함께 정할 돈 규칙 3가지","2027년 분기별 리듬과 체크리스트"]}]};</script>
+<script>/*
+ * 화면 로직 (앱 본체). 데이터·계산·결제는 다른 모듈을 씁니다.
+ * 결제 완료 즉시 전체 리포트가 열리고, 기기에 저장되어 다시 열 때 재결제가 없습니다.
+ */
+(function () {
+  'use strict';
+
+  var CFG = window.APP_CONFIG;
+  var DATA = window.__DATA__;           // { catalog, themes:[theme1, theme2, theme3] }
+  var LOGIC = window.SajuLogic;
+  var STORE = window.SajuStorage;
+  var PURCHASE = window.SajuPurchase.create(CFG);
+  var CAT = DATA.catalog;
+  var DEMO = CFG.mode === 'demo'; // 무료 웹 데모: 구매 유도·가격·구매 메뉴 없음
+  var THEMES = {};
+  DATA.themes.forEach(function (t) { THEMES[t.themeId] = t; });
+  var TAB_ORDER = ['theme1', 'theme2', 'theme3', 'settings'];
+  var TAB_LABEL = { theme1: '직장인·주식', theme2: '5060', theme3: '부부·커플', settings: '설정' };
+
+  var state = { tab: 'theme1', screen: null, ents: [], prefs: STORE.getPrefs(), notice: '' };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text !== undefined && text !== null) { n.textContent = text; }
+    return n;
+  }
+  function won(n) { return n.toLocaleString('ko-KR') + '원'; }
+  function product(id) { return CAT.products.filter(function (p) { return p.id === id; })[0]; }
+  function owned() { return LOGIC.themesGranted(CAT, state.ents.map(function (e) { return e.productId; })); }
+  function hasAccess(tid) { return LOGIC.hasAccess(CAT, owned(), tid); }
+  function isAll() { return ['theme1', 'theme2', 'theme3'].every(hasAccess); }
+
+  function applyPrefs() {
+    var sizes = { s: '17px', m: '19px', l: '22px', xl: '26px' };
+    document.documentElement.style.setProperty('--base', sizes[state.prefs.font] || '19px');
+    document.body.classList.toggle('dark', !!state.prefs.dark);
+  }
+
+  function setNotice(msg) { state.notice = msg || ''; }
+
+  // ───── 공통 UI ─────
+  function card(cls) { return el('section', 'card' + (cls ? ' ' + cls : '')); }
+
+  function bar(label, value) {
+    var wrap = el('div', 'meter');
+    var top = el('div', 'meter-top');
+    top.appendChild(el('span', '', label));
+    top.appendChild(el('b', '', value + ' / 100'));
+    wrap.appendChild(top);
+    var track = el('div', 'track');
+    var fill = el('span');
+    fill.style.width = value + '%';
+    track.appendChild(fill);
+    wrap.appendChild(track);
+    return wrap;
+  }
+
+  function pillarTable(list) {
+    var t = el('table', 'ptable');
+    var h = el('tr'), g = el('tr'), k = el('tr');
+    list.forEach(function (p) {
+      h.appendChild(el('th', '', p.label));
+      g.appendChild(el('td', 'gj', p.ganji));
+      k.appendChild(el('td', '', p.hanja));
+    });
+    [h, g, k].forEach(function (r) { t.appendChild(r); });
+    return t;
+  }
+
+  function disclaimer(text) { return el('p', 'disclaimer', text); }
+
+  function button(text, cls, fn) {
+    var b = el('button', 'btn ' + (cls || 'primary'), text);
+    b.type = 'button';
+    b.addEventListener('click', fn);
+    return b;
+  }
+
+  function notice() {
+    if (!state.notice) { return null; }
+    var n = el('div', 'notice', state.notice);
+    n.setAttribute('role', 'status');
+    return n;
+  }
+
+  // ───── 테마 화면 (입력 → 무료 결과) ─────
+  function personFields(prefix, title) {
+    var box = card('person');
+    box.appendChild(el('h3', '', title));
+    var nickLabel = el('label', '', '이름 또는 별칭 (선택)');
+    var nick = el('input'); nick.id = prefix + 'nick'; nick.maxLength = 12; nick.autocomplete = 'off';
+    nickLabel.appendChild(nick);
+    box.appendChild(nickLabel);
+
+    var birthLabel = el('label', '', '태어난 날짜 (양력)');
+    var birth = el('input'); birth.type = 'date'; birth.id = prefix + 'birth'; birth.min = '1900-01-01'; birth.max = '2100-12-31';
+    birthLabel.appendChild(birth);
+    box.appendChild(birthLabel);
+
+    var modeLabel = el('label', '', '출생 시간');
+    var mode = el('select'); mode.id = prefix + 'mode';
+    [['unknown', '모름'], ['shichen', '시간대 선택'], ['exact', '정확한 시각']].forEach(function (o) {
+      var op = el('option', '', o[1]); op.value = o[0]; mode.appendChild(op);
+    });
+    modeLabel.appendChild(mode);
+    box.appendChild(modeLabel);
+
+    var shichenLabel = el('label', 'hidden-row', '시간대');
+    var sc = el('select'); sc.id = prefix + 'shichen';
+    window.SajuEngine.SHICHEN_LABELS.forEach(function (lb, i) {
+      var op = el('option', '', lb); op.value = String(i); sc.appendChild(op);
+    });
+    shichenLabel.appendChild(sc);
+    box.appendChild(shichenLabel);
+
+    var exactLabel = el('label', 'hidden-row', '정확한 출생 시각 (아시는 경우)');
+    var ex = el('input'); ex.type = 'time'; ex.id = prefix + 'exact';
+    exactLabel.appendChild(ex);
+    box.appendChild(exactLabel);
+
+    mode.addEventListener('change', function () {
+      shichenLabel.classList.toggle('show', mode.value === 'shichen');
+      exactLabel.classList.toggle('show', mode.value === 'exact');
+    });
+    return box;
+  }
+
+  function readPerson(prefix) {
+    var birth = $('#' + prefix + 'birth').value;
+    if (!birth) { return { error: '태어난 날짜를 입력해 주세요.' }; }
+    var p = birth.split('-');
+    var inp = { nick: $('#' + prefix + 'nick').value.trim(), y: +p[0], m: +p[1], d: +p[2], timeMode: $('#' + prefix + 'mode').value };
+    if (inp.timeMode === 'shichen') { inp.shichen = +$('#' + prefix + 'shichen').value; }
+    if (inp.timeMode === 'exact') {
+      var t = $('#' + prefix + 'exact').value;
+      if (!t) { return { error: '정확한 출생 시각을 넣거나, 시간 모름을 골라 주세요.' }; }
+      var hm = t.split(':'); inp.hour = +hm[0]; inp.minute = +hm[1];
+    }
+    return { inp: inp };
+  }
+
+  function renderTheme(tid) {
+    var theme = THEMES[tid];
+    var root = el('div', 'screen');
+    root.appendChild(el('h2', '', theme.title));
+    var intro = el('p', 'lead', theme.themeId === 'theme3'
+      ? '두 분의 생년월일을 넣으면 돈·감정 궁합을 무료로 먼저 보실 수 있어요.'
+      : '생년월일을 넣으면 핵심 지수 2개와 요약을 무료로 바로 보실 수 있어요.');
+    root.appendChild(intro);
+
+    // 평생 패스 안내 (앵커링)
+    if (!DEMO && !isAll()) { root.appendChild(lifetimeBanner()); }
+
+    var form = card('form');
+    var people = theme.themeId === 'theme3' ? [['a', '첫 번째 분'], ['b', '두 번째 분']] : [['a', '나']];
+    people.forEach(function (pp) { form.appendChild(personFields(tid + '-' + pp[0] + '-', pp[1])); });
+    var err = el('p', 'err'); err.id = 'form-err';
+    form.appendChild(err);
+    form.appendChild(button('무료로 보기', 'primary', function () { onFree(tid, people); }));
+    root.appendChild(form);
+
+    var n = notice(); if (n) { root.appendChild(n); }
+
+    var saved = STORE.getReports(tid);
+    if (!DEMO && saved.length) {
+      var sb = card('saved');
+      sb.appendChild(el('h3', '', '저장된 리포트'));
+      sb.appendChild(el('p', 'hint', '한 번 연 리포트는 기기에 저장되어 다시 결제하지 않고 볼 수 있어요.'));
+      saved.forEach(function (r) {
+        var label = (r.nick ? r.nick + ' · ' : '') + r.inputs.map(function (i) { return i.y + '.' + i.m + '.' + i.d; }).join(' / ');
+        sb.appendChild(button(label + ' 다시 보기', 'ghost', function () { openSaved(tid, r); }));
+      });
+      root.appendChild(sb);
+    }
+
+    root.appendChild(disclaimer(theme.disclaimer));
+    return root;
+  }
+
+  function lifetimeBanner() {
+    var lp = product('saju_all_lifetime');
+    var b = card('lifetime');
+    b.appendChild(el('p', 'badge', '가장 많이 고르는 선택'));
+    b.appendChild(el('h3', '', '올인원 평생 패스 · ' + won(lp.price)));
+    b.appendChild(el('p', '', LOGIC.anchorText(CAT)));
+    b.appendChild(el('p', 'hint', '3종 리포트를 모두 한 번 결제로 열 수 있고, 앞으로 나오는 리포트도 같이 받아요.'));
+    b.appendChild(button('평생 패스 구매하기', 'accent', function () { openSheet('saju_all_lifetime'); }));
+    return b;
+  }
+
+  function onFree(tid, people) {
+    var errEl = $('#form-err');
+    errEl.textContent = '';
+    var inputs = [];
+    for (var i = 0; i < people.length; i++) {
+      var r = readPerson(tid + '-' + people[i][0] + '-');
+      if (r.error) { errEl.textContent = r.error; return; }
+      inputs.push(r.inp);
+    }
+    var theme = THEMES[tid];
+    try {
+      state.screen = { kind: 'free', tid: tid, inputs: inputs, free: LOGIC.freeView(theme, inputs) };
+    } catch (e) { errEl.textContent = e.message; return; }
+    render();
+  }
+
+  function renderFree(s) {
+    var theme = THEMES[s.tid];
+    var root = el('div', 'screen');
+    root.appendChild(button('← 입력으로 돌아가기', 'ghost', function () { state.screen = null; render(); }));
+    var c = card('result');
+    c.appendChild(el('p', 'kicker', '무료 미리보기'));
+    c.appendChild(el('h2', '', s.free.headline));
+    c.appendChild(pillarTable(s.free.pillarsA));
+    if (s.free.pillarsB) { c.appendChild(el('p', 'hint', '두 번째 분: ' + s.free.pillarsB.map(function (p) { return p.ganji; }).join(' · '))); }
+    if (s.free.note) { c.appendChild(el('p', 'hint', s.free.note)); }
+    s.free.indices.forEach(function (ix) { c.appendChild(bar(ix.label, ix.value)); });
+    root.appendChild(c);
+
+    var sum = card('summary');
+    sum.appendChild(el('h3', '', '1쪽 요약'));
+    s.free.summary.forEach(function (t) { sum.appendChild(el('p', 'free-body', t)); });
+    root.appendChild(sum);
+
+    var cta = card('cta');
+    if (DEMO) { /* 데모: 구매 영역을 만들지 않음 */ }
+    else if (hasAccess(s.tid)) {
+      cta.appendChild(el('p', '', '이미 잠금이 풀린 테마예요. 전체 리포트를 바로 볼 수 있어요.'));
+      cta.appendChild(button('전체 리포트 보기', 'accent', function () { openFull(s.tid, s.inputs); }));
+    } else {
+      var single = product(theme.productId);
+      cta.appendChild(el('p', '', '전체 6쪽 리포트는 결제 즉시 열리고, 기기에 저장되어 다시 결제하지 않아도 돼요.'));
+      cta.appendChild(button('전체 리포트 열기 · ' + won(single.price), 'accent', function () { openSheet(theme.productId, s); }));
+      cta.appendChild(button('올인원 평생 패스 · ' + won(product('saju_all_lifetime').price), 'ghost', function () { openSheet('saju_all_lifetime', s); }));
+    }
+    if (!DEMO) { root.appendChild(cta); }
+    root.appendChild(disclaimer(theme.disclaimer));
+    return root;
+  }
+
+  function openSaved(tid, rec) {
+    if (hasAccess(tid)) { openFull(tid, rec.inputs); return; }
+    state.screen = { kind: 'free', tid: tid, inputs: rec.inputs, free: LOGIC.freeView(THEMES[tid], rec.inputs) };
+    render();
+  }
+
+  function openFull(tid, inputs) {
+    var theme = THEMES[tid];
+    var full = LOGIC.fullView(theme, inputs);
+    state.screen = { kind: 'full', tid: tid, inputs: inputs, full: full };
+    render();
+  }
+
+  function renderFull(s) {
+    var theme = THEMES[s.tid];
+    var root = el('div', 'screen');
+    root.appendChild(button('← 목록으로', 'ghost', function () { state.screen = null; render(); }));
+    var head = card('result');
+    head.appendChild(el('p', 'kicker', theme.title + ' · 전체 리포트'));
+    head.appendChild(el('h2', '', s.full.head.headline));
+    head.appendChild(pillarTable(s.full.head.pillarsA));
+    s.full.head.indices.forEach(function (ix) { head.appendChild(bar(ix.label, ix.value)); });
+    root.appendChild(head);
+
+    s.full.sections.forEach(function (sec, i) {
+      var c = card('section');
+      c.appendChild(el('p', 'kicker', (i + 1) + '쪽'));
+      c.appendChild(el('h3', '', sec.title));
+      if (sec.text) { c.appendChild(el('p', '', sec.text)); }
+      var renderList = function () { if (sec.list) { var ul = el('ul'); sec.list.forEach(function (t) { ul.appendChild(el('li', '', t)); }); c.appendChild(ul); } };
+      if (!sec.listAfter) { renderList(); }
+      if (sec.items) {
+        sec.items.forEach(function (it) {
+          var b = el('div', 'box');
+          b.appendChild(el('h4', '', it.title));
+          if (it.body) { b.appendChild(el('p', '', it.body)); }
+          if (it.say) { b.appendChild(el('p', 'say', '싸움 말투: ' + it.say)); }
+          if (it.change) { b.appendChild(el('p', 'change', '이렇게 바꾸면: ' + it.change)); }
+          if (it.routine) { b.appendChild(el('p', 'hint', '실천: ' + it.routine)); }
+          c.appendChild(b);
+        });
+      }
+      if (sec.listAfter) { renderList(); }
+      root.appendChild(c);
+    });
+    root.appendChild(disclaimer(theme.disclaimer));
+    return root;
+  }
+
+  // ───── 구매 시트 ─────
+  function openSheet(productId, returnTo) {
+    var p = product(productId);
+    var sheet = $('#sheet');
+    sheet.textContent = '';
+    var box = el('div', 'sheet-box');
+    box.appendChild(el('h3', '', p.name));
+    box.appendChild(el('p', 'price', won(p.price)));
+    var list = el('ul');
+    p.grants.forEach(function (g) { list.appendChild(el('li', '', THEMES[g].title + ' 전체 리포트 열기')); });
+    list.appendChild(el('li', '', '한 번 결제하면 계속 보관되고, 구매 복원으로 다시 찾을 수 있어요.'));
+    box.appendChild(list);
+    if (CFG.mode === 'dev') {
+      box.appendChild(el('p', 'warn', '[개발 모드] 실제 결제가 아닙니다. 화면 확인용 테스트 버튼입니다.'));
+    }
+    var msg = el('p', 'err'); msg.id = 'sheet-err';
+    box.appendChild(msg);
+    box.appendChild(button(CFG.mode === 'dev' ? '구매하기' : '구매하기', 'accent', function () { buy(productId, returnTo); }));
+    box.appendChild(button('취소', 'ghost', closeSheet));
+    sheet.appendChild(box);
+    sheet.hidden = false;
+    box.querySelector('button').focus();
+  }
+  function closeSheet() { $('#sheet').hidden = true; }
+
+  function buy(productId, returnTo) {
+    $('#sheet-err').textContent = '결제를 진행하고 있어요...';
+    // 웹 결제는 페이지를 떠나므로, 복귀 후 바로 열 수 있게 입력을 임시 저장합니다
+    if (returnTo && returnTo.inputs) { STORE.set('suapp:pending', { tid: returnTo.tid, inputs: returnTo.inputs }); }
+    PURCHASE.purchase(productId).then(function (res) {
+      if (res.code === 'REDIRECTED') { return; } // 웹 결제창으로 이동 중
+      if (!res.ok) { $('#sheet-err').textContent = res.message || '결제가 완료되지 않았어요.'; return; }
+      grant(res.productId, res.txId, res.src);
+      closeSheet();
+      // 결제 직후 바로 리포트를 엽니다
+      if (returnTo && returnTo.inputs) {
+        var inputs = returnTo.inputs;
+        var tid = returnTo.tid || CAT.products.filter(function (x) { return x.id === productId; })[0].grants[0];
+        STORE.saveReport(tid, LOGIC.inputKey(tid, inputs), inputs, (inputs[0] && inputs[0].nick) || '');
+        openFull(tid, inputs);
+      } else {
+        state.notice = '구매가 완료됐어요. 이제 이 테마의 전체 리포트를 바로 열 수 있어요.';
+        render();
+      }
+    });
+  }
+
+  function grant(productId, txId, src) {
+    STORE.addEnt({ productId: productId, txId: txId, src: src, at: Date.now() });
+    state.ents = STORE.getEnts();
+  }
+
+  // 복귀 후 대기 중이던 리포트를 바로 엽니다
+  function openPending() {
+    var p = STORE.get('suapp:pending', null);
+    if (!p || !hasAccess(p.tid)) { return false; }
+    STORE.remove('suapp:pending');
+    STORE.saveReport(p.tid, LOGIC.inputKey(p.tid, p.inputs), p.inputs, (p.inputs[0] && p.inputs[0].nick) || '');
+    openFull(p.tid, p.inputs);
+    return true;
+  }
+
+  // 웹 결제 복귀: #token=... 검증 후 권한 저장
+  function consumeWebReturn() {
+    if (!PURCHASE.consumeReturnToken) { return Promise.resolve(); }
+    return PURCHASE.consumeReturnToken(CAT).then(function (payload) {
+      if (!payload) { return; }
+      grant(payload.productId, payload.txId, 'web');
+      state.notice = '결제가 확인됐어요. 잠금이 풀렸습니다.';
+      openPending();
+    });
+  }
+
+  // ───── 설정 ─────
+  function renderSettings() {
+    var root = el('div', 'screen');
+    root.appendChild(el('h2', '', '설정'));
+    var sn = notice(); if (sn) { root.appendChild(sn); }
+
+    var fc = card('settings');
+    fc.appendChild(el('h3', '', '글자 크기'));
+    var row = el('div', 'seg');
+    [['m', '보통'], ['l', '크게'], ['xl', '아주 크게']].forEach(function (f) {
+      var b = button(f[1], state.prefs.font === f[0] ? 'accent' : 'ghost', function () {
+        state.prefs.font = f[0]; STORE.setPrefs(state.prefs); applyPrefs(); render();
+      });
+      row.appendChild(b);
+    });
+    fc.appendChild(row);
+
+    fc.appendChild(el('h3', '', '화면 모드'));
+    fc.appendChild(button(state.prefs.dark ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기', 'ghost', function () {
+      state.prefs.dark = !state.prefs.dark; STORE.setPrefs(state.prefs); applyPrefs(); render();
+    }));
+    root.appendChild(fc);
+
+    var pc = card('settings');
+    pc.appendChild(el('h3', '', '구매 내역'));
+    var ownedNames = owned().map(function (t) { return THEMES[t].title; });
+    pc.appendChild(el('p', '', ownedNames.length ? '잠금 해제된 테마: ' + ownedNames.join(', ') : '아직 잠금 해제한 테마가 없어요.'));
+    pc.appendChild(button('구매 복원', 'ghost', restore));
+    var rmsg = el('p', 'hint'); rmsg.id = 'restore-msg'; pc.appendChild(rmsg);
+    if (!DEMO) { root.appendChild(pc); }
+
+    var dc = card('settings');
+    dc.appendChild(el('h3', '', '내 기록 관리'));
+    dc.appendChild(el('p', 'hint', '생년월일·출생 시각이 기록된 저장 리포트를 지웁니다. 구매 내역은 지워지지 않아요.'));
+    dc.appendChild(button('저장된 리포트 기록 지우기', 'danger', function () {
+      if (confirm('저장된 리포트 기록을 지울까요? 구매 내역은 그대로 남습니다.')) { STORE.clearReports(); state.notice = '저장 기록을 지웠어요.'; render(); }
+    }));
+    if (!DEMO) { root.appendChild(dc); }
+
+    var legal = card('settings');
+    legal.appendChild(el('h3', '', '개인정보 처리방침 (요약)'));
+    [
+      '입력하신 생년월일과 출생 시각은 이 기기 안에서만 계산하고 저장합니다. 앱 서버로 보내지 않습니다.',
+      '광고 식별자나 추적 도구를 쓰지 않습니다.',
+      '기록은 설정의 "저장 기록 지우기"로 언제든 지울 수 있고, 앱을 지우면 함께 사라집니다.'
+    ].forEach(function (t) { legal.appendChild(el('p', 'hint', '· ' + t)); });
+    if (!DEMO) { legal.appendChild(el('p', 'hint', '· 결제는 앱스토어 또는 구글 플레이가 처리하며, 카드 정보는 앱이 받지 않습니다.')); }
+    legal.appendChild(el('p', 'hint', '전체 방침 주소: (출시 전 실제 URL로 교체)'));
+    root.appendChild(legal);
+
+    root.appendChild(disclaimer('이 앱의 내용은 전통 명리학 기반 자기이해·생활 습관 점검용 오락·참고 콘텐츠입니다. 투자 종목 추천, 수익 보장, 재무·법률·의료 자문이 아닙니다.'));
+    root.appendChild(el('p', 'version', '버전 ' + CFG.appVersion + ' · ' + ({ dev: '개발 모드', web: '웹', store: '앱', demo: '무료 웹 데모' }[CFG.mode])));
+    return root;
+  }
+
+  function restore() {
+    var msg = $('#restore-msg');
+    msg.textContent = '구매 내역을 확인하고 있어요...';
+    PURCHASE.restore(state.ents.map(function (e) { return e.productId; })).then(function (res) {
+      if (!res.ok) { msg.textContent = res.message || '복원할 수 없어요.'; return; }
+      (res.productIds || []).forEach(function (pid) {
+        if (!state.ents.some(function (e) { return e.productId === pid; })) { grant(pid, 'restore', 'restore'); }
+      });
+      state.notice = '구매 내역을 확인했어요.';
+      render();
+    });
+  }
+
+  // ───── 화면 전환 ─────
+  function renderTabs() {
+    var nav = $('#tabs');
+    nav.textContent = '';
+    TAB_ORDER.forEach(function (t) {
+      var b = el('button', 'tab' + (state.tab === t ? ' on' : ''), TAB_LABEL[t]);
+      b.type = 'button';
+      b.setAttribute('aria-current', state.tab === t ? 'page' : 'false');
+      b.addEventListener('click', function () { state.tab = t; state.screen = null; render(); window.scrollTo(0, 0); });
+      nav.appendChild(b);
+    });
+  }
+
+  function render() {
+    applyPrefs();
+    var view = $('#view');
+    view.textContent = '';
+    var body;
+    if (state.screen && state.screen.kind === 'free') { body = renderFree(state.screen); }
+    else if (state.screen && state.screen.kind === 'full') { body = renderFull(state.screen); }
+    else if (state.tab === 'settings') { body = renderSettings(); }
+    else { body = renderTheme(state.tab); }
+    view.appendChild(body);
+    if (CFG.mode === 'dev') { view.insertBefore(el('div', 'devbar', '개발 모드 · 실제 결제 아님'), view.firstChild); }
+    renderTabs();
+    setNotice('');
+    window.scrollTo(0, 0);
+  }
+
+  function init() {
+    state.ents = STORE.getEnts();
+    $('#sheet').addEventListener('click', function (e) { if (e.target === this) { closeSheet(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSheet(); } });
+    consumeWebReturn().then(function () {
+      applyPrefs();
+      if (state.notice && STORE.get('suapp:pending', null) && openPending()) { return; }
+      render();
+    });
+  }
+
+  // 테스트에서 상태를 확인하도록 노출 (앱 동작에는 영향 없음)
+  window.__APP = { state: state, render: render, grantForTest: grant };
+
+  init();
+})();
+</script>
+</body>
+</html>
