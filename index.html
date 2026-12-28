@@ -99,6 +99,8 @@ select { padding-right: 44px; background-image: linear-gradient(45deg, transpare
 input::placeholder { color: var(--field-ph); opacity: 1; }
 input:focus, select:focus { outline: none; background-color: var(--field-bg-focus); box-shadow: inset 0 0 0 1px var(--gold); }
 input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webkit-calendar-picker-indicator { opacity: .5; }
+input[type="date"]:invalid::-webkit-datetime-edit { color: var(--field-ph); }
+input[type="date"]:invalid:focus::-webkit-datetime-edit { color: var(--field-ink); }
 body.dark input, body.dark select { background-color: var(--field-bg); color: var(--field-ink); }
 .person-label { font-family: var(--sans); font-size: .78em; font-weight: 800; letter-spacing: .1em; color: var(--gold-2); margin: 0 0 6px; }
 body.dark .person-label { color: var(--gold); }
@@ -106,7 +108,7 @@ body.dark .person-label { color: var(--gold); }
 /* ── 버튼 ── */
 .btn { display: block; width: 100%; font: inherit; font-size: 1em; font-weight: 700; letter-spacing: .02em; min-height: 56px; padding: 13px 16px; margin: 12px 0 0; border-radius: 12px; border: 1px solid var(--accent); cursor: pointer; text-align: center; transition: transform .12s ease, background-color .16s ease, opacity .16s ease; -webkit-tap-highlight-color: transparent; }
 .btn:active { transform: translateY(1px); opacity: .88; }
-.btn.primary { background: #0F1B2E; color: #FFFFFF; border-color: #0F1B2E; box-shadow: none; margin-top: 22px; }
+.btn.primary { background: #0F1B2E; color: #FFFFFF; border-color: #0F1B2E; box-shadow: none; margin-top: 24px; }
 body.dark .btn.primary { background: #EFE9DC; color: #0E1828; border-color: #EFE9DC; box-shadow: none; }
 @media (hover: hover) { .btn.primary:hover { opacity: .9; } }
 .btn.accent { background: #C8A96A; color: #0F1B2E; border-color: #C8A96A; box-shadow: none; }
@@ -115,6 +117,7 @@ body.dark .btn.accent { background: #D2B478; color: #0E1828; border-color: #D2B4
 .btn.danger { background: transparent; color: var(--warn); border-color: var(--warn); box-shadow: none; }
 .btn:focus-visible, .tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .err { color: var(--warn); font-weight: 700; min-height: 1.4em; margin: 8px 0 0; font-size: .9em; }
+.err:empty { min-height: 0; margin: 0; }
 .warn { color: var(--warn); font-weight: 700; }
 .notice { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 14px; padding: 12px 14px; margin: 14px 0; font-weight: 700; box-shadow: var(--shadow); }
 .devbar { background: var(--warn); color: #fff; text-align: center; font-weight: 800; padding: 8px; border-radius: 10px; margin-bottom: 10px; }
@@ -1124,7 +1127,7 @@ body.dark .change { color: var(--gold); }
     box.appendChild(nickLabel);
 
     var birthLabel = el('label', '', '태어난 날짜 (양력)');
-    var birth = el('input'); birth.type = 'date'; birth.id = prefix + 'birth'; birth.min = '1900-01-01'; birth.max = '2100-12-31';
+    var birth = el('input'); birth.type = 'date'; birth.id = prefix + 'birth'; birth.min = '1900-01-01'; birth.max = '2100-12-31'; birth.required = true;
     birthLabel.appendChild(birth);
     box.appendChild(birthLabel);
 
