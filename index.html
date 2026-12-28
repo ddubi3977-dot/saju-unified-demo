@@ -1048,7 +1048,7 @@ body.dark .change { color: var(--gold); }
   var THEMES = {};
   DATA.themes.forEach(function (t) { THEMES[t.themeId] = t; });
   var TAB_ORDER = ['theme1', 'theme2', 'theme3', 'settings'];
-  var TAB_LABEL = { theme1: '직장인·주식', theme2: '5060', theme3: '부부·커플', settings: '설정' };
+  var TAB_LABEL = { theme1: '내 돈·주식', theme2: '노후 지킴', theme3: '우리 궁합', settings: '설정' };
 
   var state = { tab: 'theme1', screen: null, ents: [], prefs: STORE.getPrefs(), notice: '' };
 
@@ -1219,7 +1219,7 @@ body.dark .change { color: var(--gold); }
     root.appendChild(hero(tid));
     root.appendChild(el('h2', 'sr-only', theme.title));
     var intro = el('p', 'lead', theme.themeId === 'theme3'
-      ? '두 분의 생년월일을 넣으면 돈·감정 궁합을 무료로 먼저 보실 수 있어요.'
+      ? '두 사람 생년월일로 돈·감정 궁합을 바로 봅니다.'
       : '생년월일만 넣으면 지수 2개와 요약을 바로 봅니다.');
     root.appendChild(intro);
 
