@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>이용약관 · 돈사주, 어?사주</title>
+<meta name="description" content="돈사주, 어?사주 이용약관 — 전통 명리학 기반 자기이해·생활 습관 점검용 콘텐츠이며 투자 종목 추천·수익 보장·재무·세무·법률·의료 자문이 아닙니다. 인앱 결제 및 스토어 환불 정책 안내.">
+<meta name="theme-color" content="#0F1B2E">
+<meta property="og:title" content="이용약관 · 돈사주, 어?사주">
+<meta property="og:description" content="돈사주, 어?사주 이용약관 — 전통 명리학 기반 자기이해·생활 습관 점검용 콘텐츠이며 투자 종목 추천·수익 보장·재무·세무·법률·의료 자문이 아닙니다. 인앱 결제 및 스토어 환불 정책 안내.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/jpeg" href="assets/app-icon.jpg">
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('donsaju-legal-theme'); } catch (e) {}
+  var systemDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (saved === 'dark' || (!saved && systemDark)) { root.classList.add('dark'); }
+  else if (saved === 'light') { root.classList.add('light'); }
+})();
+</script>
+<style>
+:root {
+  --bg: #F3EEE4; --bg-glow: #ECE3D2; --card: #FAF7F2; --card-2: #F1EADD;
+  --ink: #16233A; --soft: #4E5A70; --line: #E2D8C6; --line-strong: #CDBFA6;
+  --navy: #0F1B2E; --navy-2: #1A2C48; --gold: #C8A96A; --gold-2: #A98A50;
+  --gold-ink: #74561F; --gold-soft: #E2C58A;
+  --link: #1B3558; --chip-bg: rgba(200,169,106,.15); --tint: rgba(200,169,106,.10);
+  --shadow: 0 1px 2px rgba(15,27,46,.05), 0 18px 44px -28px rgba(15,27,46,.42);
+  --serif: "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", "Batang", "바탕", "AppleMyungjo", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+:root.dark {
+  --bg: #0B1320; --bg-glow: #14233A; --card: #142238; --card-2: #182944;
+  --ink: #F3EEE3; --soft: #AEB9CB; --line: #243553; --line-strong: #34496C;
+  --navy: #0B1320; --navy-2: #142238; --gold: #D6B87A; --gold-2: #E2C58A;
+  --gold-ink: #D6B87A; --gold-soft: #EBD3A0;
+  --link: #E2C58A; --chip-bg: rgba(214,184,122,.15); --tint: rgba(214,184,122,.08);
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 20px 44px -26px rgba(0,0,0,.85);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: #0B1320; --bg-glow: #14233A; --card: #142238; --card-2: #182944;
+    --ink: #F3EEE3; --soft: #AEB9CB; --line: #243553; --line-strong: #34496C;
+    --navy: #0B1320; --navy-2: #142238; --gold: #D6B87A; --gold-2: #E2C58A;
+    --gold-ink: #D6B87A; --gold-soft: #EBD3A0;
+    --link: #E2C58A; --chip-bg: rgba(214,184,122,.15); --tint: rgba(214,184,122,.08);
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 20px 44px -26px rgba(0,0,0,.85);
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; min-height: 100vh;
+  background: radial-gradient(900px 420px at 50% -140px, var(--bg-glow), transparent 70%), var(--bg);
+  color: var(--ink); font-family: var(--sans);
+  font-size: clamp(16px, 4.25vw, 17.5px); line-height: 1.78;
+  word-break: keep-all; overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--link); text-decoration: underline; text-decoration-color: rgba(200,169,106,.75); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.skip { position: absolute; left: 8px; top: -80px; z-index: 60; padding: 8px 13px; border-radius: 9px; background: var(--gold); color: #0F1B2E; font-weight: 800; font-size: .86rem; text-decoration: none; }
+.skip:focus { top: 8px; }
+
+/* ── 브랜드 바 + 문서 탭 ── */
+.top { position: relative; z-index: 30; padding: calc(10px + env(safe-area-inset-top)) 16px 0; background: linear-gradient(180deg, #0E1A2C 0%, #0F1B2E 55%, #13233B 100%); border-bottom: 1px solid rgba(200,169,106,.38); box-shadow: 0 10px 30px -18px rgba(6,12,22,.8); }
+.top-inner { max-width: 760px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; }
+.brand-link { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+.emblem { width: 42px; height: 42px; flex: none; display: block; border-radius: 12px; object-fit: cover; border: 1px solid rgba(200,169,106,.55); box-shadow: 0 0 0 3px rgba(200,169,106,.10), 0 6px 16px -8px rgba(0,0,0,.7); }
+.brand-text { min-width: 0; display: flex; flex-direction: column; }
+.brand-name { font-family: var(--serif); font-weight: 700; font-size: 1.1rem; line-height: 1.25; letter-spacing: .04em; color: #FBF8F1; white-space: nowrap; }
+.brand-sub { font-size: 11.5px; line-height: 1.5; font-weight: 600; letter-spacing: .02em; color: var(--gold-soft); opacity: .95; }
+.theme-btn { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px; border: 1px solid rgba(200,169,106,.55); background: rgba(255,255,255,.04); color: #F3E6C8; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .02em; line-height: 1; cursor: pointer; white-space: nowrap; }
+.theme-btn:hover { background: rgba(200,169,106,.16); }
+.theme-icon { font-size: 13px; line-height: 1; }
+.doc-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin: 0 auto; }
+.doc-nav a { display: block; text-align: center; padding: 11px 3px 10px; font-size: clamp(11.5px, 3.05vw, 13px); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; color: #B9C2D2; text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+.doc-nav a:hover { color: #FFFFFF; }
+.doc-nav a[aria-current="page"] { color: #F7E8C8; border-bottom-color: var(--gold); }
+.doc-nav a:focus-visible { outline-color: var(--gold-soft); }
+@media (min-width: 720px) {
+  .top { position: sticky; top: 0; }
+  .brand-name { font-size: 1.2rem; }
+}
+
+/* ── 본문 ── */
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 44px; }
+.doc { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 24px 18px 28px; }
+@media (min-width: 640px) {
+  .wrap { padding: 28px 20px 56px; }
+  .doc { padding: 40px 44px 44px; border-radius: 24px; }
+}
+@media (min-width: 720px) {
+  section { scroll-margin-top: 116px; }
+}
+.doc-head { margin-bottom: 6px; }
+.kicker { margin: 0 0 8px; font-size: .72rem; font-weight: 800; letter-spacing: .16em; color: var(--gold-ink); }
+h1 { margin: 0 0 10px; font-family: var(--serif); font-weight: 700; font-size: clamp(1.68rem, 6.1vw, 2.12rem); line-height: 1.3; letter-spacing: .01em; color: var(--ink); }
+.doc-lead { margin: 0 0 16px; color: var(--soft); font-size: .95rem; line-height: 1.68; }
+.meta { display: grid; gap: 1px; margin: 14px 0 0; padding: 0; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.meta > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 9px 13px; background: var(--card-2); }
+.meta dt { flex: 0 0 72px; color: var(--soft); font-size: .76rem; font-weight: 700; letter-spacing: .03em; }
+.meta dd { flex: 1 1 150px; margin: 0; font-size: .86rem; font-weight: 600; line-height: 1.55; }
+.meta dd a { font-weight: 700; }
+.code { font-family: var(--mono); font-size: .86em; background: var(--chip-bg); border: 1px solid rgba(200,169,106,.35); border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 16px 0 0; }
+.fact { padding: 11px 6px 10px; text-align: center; background: var(--tint); border: 1px solid var(--line); border-radius: 13px; }
+.fact strong { display: block; font-size: .82rem; font-weight: 800; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+.fact span { display: block; margin-top: 2px; font-size: .69rem; line-height: 1.45; color: var(--soft); word-break: keep-all; }
+
+.callout { position: relative; margin: 16px 0 4px; padding: 13px 15px 13px 17px; background: var(--tint); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; font-size: .93rem; line-height: 1.72; }
+.callout p { margin: 0; }
+.callout p + p { margin-top: 6px; }
+.callout strong { font-weight: 800; }
+.callout .callout-title { display: block; margin-bottom: 3px; font-size: .74rem; font-weight: 800; letter-spacing: .12em; color: var(--gold-ink); }
+
+.toc { margin: 16px 0 0; padding: 12px 14px 11px; background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; }
+.toc-title { margin: 0 0 5px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; color: var(--gold-ink); }
+.toc ol { counter-reset: toc; display: grid; grid-template-columns: 1fr 1fr; gap: 1px 16px; margin: 0; padding: 0; list-style: none; }
+.toc li { counter-increment: toc; margin: 0; font-size: .82rem; line-height: 1.6; }
+.toc a { display: flex; align-items: baseline; gap: 6px; padding: 1px 0; color: var(--ink); text-decoration: none; font-weight: 600; }
+.toc a::before { content: counter(toc, decimal-leading-zero); flex: none; font-size: .7rem; font-weight: 800; color: var(--gold-ink); }
+.toc a:hover { color: var(--gold-ink); text-decoration: underline; text-decoration-color: rgba(200,169,106,.7); }
+@media (max-width: 430px) { .toc ol { grid-template-columns: 1fr; } }
+
+section { margin-top: 28px; }
+section + section h2, .doc > section:not(:first-of-type) h2 { border-top: 1px solid var(--line); padding-top: 20px; }
+.doc-head + section { margin-top: 24px; }
+.doc-head + section h2 { border-top: 0; padding-top: 0; }
+h2 { display: flex; align-items: baseline; gap: 9px; margin: 0 0 9px; font-family: var(--serif); font-weight: 700; font-size: 1.2rem; line-height: 1.45; letter-spacing: .005em; color: var(--ink); }
+h2 .num { flex: none; transform: translateY(-2px); padding: 2px 7px; border-radius: 7px; background: var(--chip-bg); border: 1px solid rgba(200,169,106,.4); font-family: var(--sans); font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: var(--gold-ink); }
+h3 { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 6px; font-size: .99rem; font-weight: 800; line-height: 1.55; color: var(--ink); }
+h3::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); transform: translateY(-2px); }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 5px 0; }
+li::marker { color: var(--gold-2); font-weight: 700; }
+strong { font-weight: 800; }
+em { font-style: normal; font-weight: 700; color: var(--gold-ink); }
+.small { font-size: .84rem; color: var(--soft); line-height: 1.65; }
+.note { margin: 8px 0 0; font-size: .82rem; color: var(--soft); line-height: 1.65; }
+
+.steps { counter-reset: step; display: grid; gap: 8px; margin: 11px 0; padding: 0; list-style: none; }
+.steps li { counter-increment: step; position: relative; margin: 0; padding: 11px 13px 11px 43px; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; font-size: .94rem; line-height: 1.7; }
+.steps li::before { content: counter(step); position: absolute; left: 12px; top: 11px; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--gold); color: #0F1B2E; font-size: .74rem; font-weight: 800; line-height: 1; }
+.steps li strong { display: block; margin-bottom: 1px; }
+
+.table-wrap { margin: 12px 0; border: 1px solid var(--line); border-radius: 13px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: .83rem; line-height: 1.6; }
+th, td { padding: 9px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); word-break: keep-all; overflow-wrap: anywhere; }
+th { background: var(--card-2); font-size: .76rem; font-weight: 800; letter-spacing: .02em; color: var(--soft); }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+td:first-child { font-weight: 700; }
+.col-item { width: 30%; }
+.col-where { width: 30%; }
+.col-what { width: 40%; }
+@media (max-width: 430px) {
+  table { font-size: .79rem; }
+  th, td { padding: 8px 8px; }
+  .col-item { width: 29%; }
+  .col-where { width: 28%; }
+  .col-what { width: 43%; }
+}
+
+.faq { display: grid; gap: 8px; margin: 12px 0; }
+details { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 0 13px; }
+summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; cursor: pointer; font-size: .94rem; font-weight: 800; line-height: 1.55; color: var(--ink); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--chip-bg); border: 1px solid rgba(200,169,106,.45); color: var(--gold-ink); font-size: 1rem; font-weight: 700; line-height: 1; }
+details[open] summary::after { content: "–"; }
+.faq-a { padding: 11px 0 13px; border-top: 1px dashed var(--line-strong); font-size: .92rem; line-height: 1.72; }
+.faq-a p { margin: 0 0 6px; }
+.faq-a p:last-child { margin-bottom: 0; }
+.faq-a a { font-weight: 700; }
+
+.contact { display: grid; gap: 6px; margin: 15px 0 2px; padding: 16px 17px; border-radius: 16px; background: linear-gradient(135deg, #0F1B2E 0%, #1A2C48 100%); border: 1px solid rgba(200,169,106,.5); box-shadow: var(--shadow); color: #FBF8F1; }
+:root.dark .contact { background: linear-gradient(135deg, #0D1728 0%, #16263F 100%); }
+@media (prefers-color-scheme: dark) { :root:not(.light) .contact { background: linear-gradient(135deg, #0D1728 0%, #16263F 100%); } }
+.contact .label { margin: 0; font-size: .69rem; font-weight: 800; letter-spacing: .16em; color: var(--gold-soft); }
+.contact .mail { display: inline-block; font-size: clamp(.98rem, 4.4vw, 1.14rem); font-weight: 800; line-height: 1.4; color: #FFF8E8; text-decoration: underline; text-decoration-color: rgba(200,169,106,.85); text-decoration-thickness: 1.5px; text-underline-offset: 4px; word-break: break-all; }
+.contact .mail:hover { text-decoration-color: #FFF8E8; }
+.contact p { margin: 0; font-size: .83rem; line-height: 1.6; color: #C9D2E1; }
+.contact p strong { color: #F3E6C8; }
+
+.doc-end { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: .84rem; font-weight: 600; color: var(--soft); text-align: center; }
+
+.doc-links { display: grid; gap: 10px; margin: 18px 0 0; }
+.back-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 16px; border-radius: 14px; background: var(--navy); border: 1px solid rgba(200,169,106,.45); box-shadow: var(--shadow); color: #F7E8C8; font-size: .94rem; font-weight: 800; text-align: center; text-decoration: none; line-height: 1.45; }
+.back-btn:hover { background: var(--navy-2); }
+.quick-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: .87rem; font-weight: 700; }
+.quick-links a { color: var(--link); text-decoration: none; border-bottom: 1px solid rgba(200,169,106,.65); padding-bottom: 1px; }
+.quick-links a:hover { border-bottom-color: currentColor; }
+.site-foot { margin: 20px 0 0; text-align: center; font-size: .79rem; line-height: 1.7; color: var(--soft); }
+.site-foot p { margin: 2px 0; }
+.site-foot a { color: var(--link); font-weight: 700; }
+.site-foot .copy { margin-top: 6px; opacity: .85; }
+
+@media (max-width: 360px) {
+  .doc { padding: 22px 14px 24px; }
+  .brand-sub { font-size: 10.5px; }
+  .fact strong { font-size: .76rem; }
+  .fact span { font-size: .65rem; }
+}
+@media print {
+  .top, .doc-links, .skip, .toc, .theme-btn { display: none !important; }
+  body { background: #FFFFFF; color: #000000; font-size: 10.5pt; line-height: 1.65; }
+  .wrap { max-width: none; padding: 0; }
+  .doc { padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #FFFFFF; }
+  .callout, .facts, .fact, .meta > div, .steps li, details, .toc { background: #FFFFFF; }
+  a { color: #000000; }
+  section { margin-top: 18px; }
+  section + section h2 { padding-top: 12px; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <a class="brand-link" href="./" aria-label="돈사주, 어?사주 데모 홈으로 이동">
+        <img class="emblem" src="assets/app-icon.jpg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">돈사주, 어?사주</span>
+          <span class="brand-sub">제이와이파파랩 (JY Papa Lab) · 법적 안내</span>
+        </span>
+      </a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="어두운 화면으로 바꾸기" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">어둡게</span>
+      </button>
+    </div>
+  </div>
+  <nav class="doc-nav" aria-label="법적 안내 문서">
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html" aria-current="page">이용약관</a>
+      <a href="support.html">고객지원</a>
+  </nav>
+</header>
+<main class="wrap" id="main">
+<article class="doc">
+  <header class="doc-head">
+    <p class="kicker">LEGAL · TERMS OF SERVICE</p>
+    <h1>이용약관</h1>
+    <p class="doc-lead"><strong>돈사주, 어?사주</strong> 서비스의 이용 조건과 면책 사항을 안내합니다. 이 약관은 앱과 무료 데모 웹 페이지에 함께 적용됩니다.</p>
+    <dl class="meta">
+      <div><dt>서비스</dt><dd>돈사주, 어?사주</dd></div>
+      <div><dt>패키지 ID</dt><dd><span class="code">com.jypapalab.saju</span></dd></div>
+      <div><dt>운영자</dt><dd>제이와이파파랩 (JY Papa Lab)</dd></div>
+      <div><dt>시행일</dt><dd>2026년 12월 28일</dd></div>
+      <div><dt>문의</dt><dd><a href="mailto:ddubi3977@gmail.com">ddubi3977@gmail.com</a></dd></div>
+    </dl>
+    <div class="facts" role="list" aria-label="핵심 요약">
+      <div class="fact" role="listitem"><strong>오락·참고</strong><span>명리학 기반 자기이해</span></div>
+      <div class="fact" role="listitem"><strong>투자 자문 아님</strong><span>종목 추천·수익 보장 없음</span></div>
+      <div class="fact" role="listitem"><strong>스토어 결제</strong><span>Google Play · App Store</span></div>
+    </div>
+    <div class="callout">
+      <span class="callout-title">먼저 꼭 확인해 주세요</span>
+      <p>본 서비스는 <strong>투자 종목 추천, 수익 보장, 재무·세무·법률·의료 자문이 아닙니다.</strong> 전통 명리학 기반의 자기이해·생활 습관 점검용 오락·참고 콘텐츠이며, 모든 의사결정의 책임은 이용자 본인에게 있습니다.</p>
+    </div>
+    <nav class="toc" aria-label="목차">
+      <p class="toc-title">조문 목차</p>
+      <ol>
+        <li><a href="#t1">목적</a></li>
+        <li><a href="#t2">정의</a></li>
+        <li><a href="#t3">서비스의 내용</a></li>
+        <li><a href="#t4">이용 계약 및 이용</a></li>
+        <li><a href="#t5">면책 및 주의사항</a></li>
+        <li><a href="#t6">인앱 결제 및 환불</a></li>
+        <li><a href="#t7">지식재산권</a></li>
+        <li><a href="#t8">이용자의 의무</a></li>
+        <li><a href="#t9">개인정보의 보호</a></li>
+        <li><a href="#t10">서비스의 변경 및 중단</a></li>
+        <li><a href="#t11">책임의 제한</a></li>
+        <li><a href="#t12">준거법 및 분쟁 해결</a></li>
+        <li><a href="#t13">문의</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <section id="t1">
+    <h2><span class="num">제1조</span>목적</h2>
+    <p>이 약관은 제이와이파파랩(이하 “운영자”)이 제공하는 모바일 앱 <strong>돈사주, 어?사주</strong>(패키지 ID <span class="code">com.jypapalab.saju</span>, 이하 “서비스”)의 이용 조건과 절차, 운영자와 이용자의 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</p>
+  </section>
+
+  <section id="t2">
+    <h2><span class="num">제2조</span>정의</h2>
+    <ol>
+      <li><strong>“서비스”</strong>란 운영자가 제공하는 앱 및 이에 딸린 웹 페이지(무료 데모, 법적 안내 페이지 포함)를 말합니다.</li>
+      <li><strong>“이용자”</strong>란 서비스를 설치하거나 이용하는 사람을 말합니다.</li>
+      <li><strong>“콘텐츠”</strong>란 서비스가 제공하는 사주 리포트, 지수, 요약 문구, 이미지, 디자인 등 일체의 정보와 자료를 말합니다.</li>
+      <li><strong>“유료 콘텐츠”</strong>란 인앱 결제로 열람 권한을 얻어 이용하는 콘텐츠를 말합니다.</li>
+      <li><strong>“인앱 결제”</strong>란 Google Play 또는 Apple App Store를 통해 이루어지는 결제를 말합니다.</li>
+    </ol>
+  </section>
+
+  <section id="t3">
+    <h2><span class="num">제3조</span>서비스의 내용</h2>
+    <ol>
+      <li>서비스는 전통 명리학(사주)에 기반한 <strong>자기이해·생활 습관 점검용 디지털 콘텐츠</strong>로, 다음 세 가지 주제를 제공합니다.
+        <ul>
+          <li><strong>내 돈·주식</strong> — 직장인·주식 습관 사주</li>
+          <li><strong>노후 지킴</strong> — 5060 내 돈 지키는 사주</li>
+          <li><strong>우리 궁합</strong> — 부부·커플 돈·감정 궁합</li>
+        </ul>
+      </li>
+      <li>서비스는 무료 미리보기(지수·요약 등 일부)와 유료 전체 리포트로 구성됩니다. 유료 콘텐츠는 한 번 결제하면 계속 열람할 수 있는 비소모성 상품입니다.</li>
+      <li>사주 계산은 이용자 기기에서 이루어지며, 결과는 오락적 자기성찰과 생활 점검을 위한 참고 정보입니다.</li>
+    </ol>
+  </section>
+
+  <section id="t4">
+    <h2><span class="num">제4조</span>이용 계약 및 이용</h2>
+    <ol>
+      <li>이용자는 앱을 설치하고 이 약관에 동의함으로써 서비스를 이용할 수 있습니다. 별도의 회원가입 절차는 없습니다.</li>
+      <li>이용자는 자신의 기기와 스토어 계정을 통해 서비스를 이용하며, 계정 관리 책임은 이용자에게 있습니다.</li>
+      <li>미성년자가 서비스를 이용하거나 유료 콘텐츠를 결제하는 경우, 법정대리인의 동의 등 관련 법령이 정한 절차를 따라야 합니다.</li>
+      <li>이용자는 이 약관과 함께 <a href="privacy.html">개인정보처리방침</a>을 확인하고 이에 동의합니다.</li>
+    </ol>
+  </section>
+
+  <section id="t5">
+    <h2><span class="num">제5조</span>면책 및 주의사항</h2>
+    <div class="callout">
+      <p>서비스의 콘텐츠는 <strong>전통 명리학의 상징·해석 체계를 바탕으로 한 오락·참고 콘텐츠</strong>이며, <strong>투자 종목 추천, 수익 보장, 재무·세무·법률·의료 자문이 아닙니다.</strong></p>
+    </div>
+    <ol>
+      <li>서비스의 콘텐츠는 과학적 인과관계나 미래의 사실을 보장하지 않으며, 자기이해와 생활 습관 점검을 위한 참고 자료로만 제공됩니다.</li>
+      <li>서비스는 <strong>투자 종목 추천, 투자 수익 보장, 재무·세무·법률·의료·심리 상담 등의 전문 자문이 아닙니다.</strong> 콘텐츠를 근거로 한 투자, 소비, 사업, 건강 등 모든 의사결정과 그 결과에 대한 책임은 이용자 본인에게 있습니다.</li>
+      <li>운영자는 이용자의 투자 손실, 매매 결과, 제3자와의 분쟁 등 서비스 이용과 관련하여 발생한 결과에 대해 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다.</li>
+      <li>콘텐츠에 표시되는 지수는 생활 점검을 위한 참고 점수이며, 예측값이나 평가 등급이 아닙니다.</li>
+      <li>이용자는 중요한 결정을 내리기 전에 해당 분야 전문가의 조언을 구할 것을 권장합니다.</li>
+    </ol>
+  </section>
+
+  <section id="t6">
+    <h2><span class="num">제6조</span>인앱 결제 및 환불</h2>
+    <ol>
+      <li>유료 콘텐츠는 <strong>Google Play(Android) 또는 Apple App Store(iOS)의 인앱 결제</strong>로 구매할 수 있으며, 가격·결제 수단·결제 절차는 각 스토어의 표시와 정책을 따릅니다.</li>
+      <li>결제가 완료되면 해당 콘텐츠의 열람 권한이 부여되고, 구매 내역은 이용자의 스토어 계정에 기록됩니다. 운영자는 카드번호 등 결제 수단 정보를 수집·보관하지 않습니다.</li>
+      <li><strong>환불(청약철회 포함)은 결제가 이루어진 스토어의 환불 정책과 절차에 따릅니다.</strong> 운영자는 스토어 결제를 직접 취소하거나 환불할 권한이 없습니다.
+        <ul>
+          <li><strong>Google Play</strong> — Play 스토어 &gt; 결제 및 구독(또는 주문 내역)에서 환불 요청. 자세한 내용은 <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Google Play 환불 정책 안내</a>를 확인해 주세요.</li>
+          <li><strong>Apple App Store</strong> — <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>에서 최근 구매 내역을 선택해 환불을 요청.</li>
+        </ul>
+      </li>
+      <li>구매한 콘텐츠는 기기를 바꾸거나 앱을 재설치한 경우에도 같은 스토어 계정으로 앱 내 ‘구매 복원’을 통해 권한을 복원할 수 있습니다.</li>
+      <li>스토어 환불이 거절되었거나 결제에 문제가 있는 경우 <a href="#t13">제13조</a>의 문의처로 연락해 주시면 확인을 돕겠습니다. 다만 최종 환불 결정은 각 스토어의 정책과 권한에 따릅니다.</li>
+      <li>앱 데이터를 삭제하더라도 스토어 계정의 구매 기록과 권한은 유지됩니다.</li>
+    </ol>
+  </section>
+
+  <section id="t7">
+    <h2><span class="num">제7조</span>지식재산권</h2>
+    <ol>
+      <li>서비스와 콘텐츠(텍스트, 사주 해석, 지수, 디자인, 이미지, 화면 구성 등)에 관한 저작권 및 지식재산권은 운영자에게 귀속됩니다.</li>
+      <li>이용자는 서비스를 개인적·비상업적 목적으로만 이용할 수 있습니다.</li>
+      <li>이용자는 운영자의 사전 서면 동의 없이 콘텐츠를 복제, 배포, 전송, 수정, 2차적 저작물 작성, 재판매하거나 상업적으로 이용할 수 없습니다.</li>
+      <li>서비스 화면의 캡처·공유는 개인적 범위에서 가능하나, 콘텐츠 전체를 추출하거나 재배포하는 행위는 금지됩니다.</li>
+    </ol>
+  </section>
+
+  <section id="t8">
+    <h2><span class="num">제8조</span>이용자의 의무</h2>
+    <ol>
+      <li>이용자는 관련 법령, 이 약관 및 각 스토어의 이용 약관을 준수해야 합니다.</li>
+      <li>이용자는 서비스를 역설계·디컴파일하거나, 자동화 수단으로 콘텐츠를 대량 수집·복제하거나, 서비스의 정상 운영을 방해하는 행위를 해서는 안 됩니다.</li>
+      <li>이용자는 서비스의 취약점을 발견한 경우 운영자에게 알려야 하며, 이를 악용해서는 안 됩니다.</li>
+      <li>이용자가 위 의무를 위반하여 운영자 또는 제3자에게 손해가 발생한 경우, 이용자는 그 손해를 배상할 책임이 있습니다.</li>
+    </ol>
+  </section>
+
+  <section id="t9">
+    <h2><span class="num">제9조</span>개인정보의 보호</h2>
+    <ol>
+      <li>운영자는 이용자의 개인정보를 관련 법령과 운영자의 개인정보처리방침에 따라 보호합니다.</li>
+      <li>사주 계산에 입력한 정보는 이용자 기기 안에서만 처리됩니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 따릅니다.</li>
+    </ol>
+  </section>
+
+  <section id="t10">
+    <h2><span class="num">제10조</span>서비스의 변경 및 중단</h2>
+    <ol>
+      <li>운영자는 서비스의 내용, 구성, 기능을 필요에 따라 변경하거나 추가할 수 있습니다.</li>
+      <li>운영자는 다음의 경우 서비스의 전부 또는 일부를 일시적·영구적으로 중단할 수 있습니다.
+        <ul>
+          <li>시스템 점검, 기기·운영체제·스토어 정책의 변경</li>
+          <li>천재지변, 통신 장애 등 운영자의 통제를 벗어난 사유</li>
+          <li>운영상·기술상 필요한 경우</li>
+        </ul>
+      </li>
+      <li>서비스의 변경·중단으로 이용자에게 중요한 영향이 있는 경우, 운영자는 앱 내 공지나 본 웹 페이지를 통해 사전에 안내하도록 노력합니다. 다만 긴급하거나 불가피한 경우에는 사후에 안내할 수 있습니다.</li>
+      <li>이미 구매한 유료 콘텐츠의 열람 권한은 서비스가 유지되는 동안 보존되도록 노력합니다.</li>
+    </ol>
+  </section>
+
+  <section id="t11">
+    <h2><span class="num">제11조</span>책임의 제한</h2>
+    <ol>
+      <li>서비스는 “있는 그대로” 제공되며, 운영자는 서비스의 무중단·무오류를 보장하지 않습니다. 기기 환경, 통신 상태, 운영체제 업데이트, 스토어 정책 변경 등 운영자의 통제를 벗어난 사유로 발생한 이용 장애에 대해 책임을 지지 않습니다.</li>
+      <li>운영자는 이용자가 서비스의 콘텐츠를 신뢰하여 내린 결정과 그 결과에 대해 <a href="#t5">제5조</a>에 따라 책임을 지지 않습니다.</li>
+      <li>운영자의 고의 또는 중과실에 의한 손해와 관련 소비자 보호 법령상 제한할 수 없는 책임은 본 조항에 의해 배제되지 않습니다.</li>
+    </ol>
+  </section>
+
+  <section id="t12">
+    <h2><span class="num">제12조</span>준거법 및 분쟁 해결</h2>
+    <ol>
+      <li>이 약관은 대한민국 법률에 따라 규율되고 해석됩니다.</li>
+      <li>서비스 이용과 관련하여 운영자와 이용자 사이에 분쟁이 발생한 경우, 양 당사자는 성실하게 협의하여 해결하도록 노력합니다.</li>
+      <li>협의가 이루어지지 않아 소송이 제기되는 경우, 관련 법령이 정한 관할 법원에 제기합니다.</li>
+      <li>이용자는 소비자분쟁해결기준 등 관련 법령에 따른 권리를 행사할 수 있습니다.</li>
+    </ol>
+  </section>
+
+  <section id="t13">
+    <h2><span class="num">제13조</span>문의</h2>
+    <div class="contact">
+      <p class="label">TERMS CONTACT</p>
+      <a class="mail" href="mailto:ddubi3977@gmail.com">ddubi3977@gmail.com</a>
+      <p><strong>운영자</strong> · 제이와이파파랩 (JY Papa Lab)</p>
+      <p>응답 기준: 영업일 2~3일 이내</p>
+    </div>
+    <p>문의 시 앱 이름(<strong>돈사주, 어?사주</strong>), 사용 기기(Android/iOS), 문의 내용을 함께 적어 주시면 확인이 빠릅니다.</p>
+  </section>
+
+  <p class="doc-end"><strong>부칙</strong> — 이 약관은 2026년 12월 28일부터 시행합니다. (제정 2026년 12월 28일)</p>
+</article>
+
+<nav class="doc-links" aria-label="관련 문서 및 이동">
+  <a class="back-btn" href="./">← 돈사주, 어?사주 데모로 돌아가기</a>
+  <div class="quick-links">
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="support.html">고객지원 · 데이터 삭제 안내</a>
+  </div>
+</nav>
+
+<footer class="site-foot">
+  <p>운영자: 제이와이파파랩 (JY Papa Lab)</p>
+  <p>문의: <a href="mailto:ddubi3977@gmail.com">ddubi3977@gmail.com</a></p>
+  <p class="copy">© 2026 JY Papa Lab. 돈사주, 어?사주</p>
+</footer>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) { return; }
+  var root = document.documentElement;
+  var icon = btn.querySelector('.theme-icon');
+  var label = btn.querySelector('.theme-label');
+  function sync() {
+    var dark = root.classList.contains('dark');
+    if (icon) { icon.textContent = dark ? '☀' : '☾'; }
+    if (label) { label.textContent = dark ? '밝게' : '어둡게'; }
+    btn.setAttribute('aria-label', dark ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  sync();
+  btn.addEventListener('click', function () {
+    var dark = !root.classList.contains('dark');
+    root.classList.toggle('dark', dark);
+    root.classList.toggle('light', !dark);
+    try { localStorage.setItem('donsaju-legal-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

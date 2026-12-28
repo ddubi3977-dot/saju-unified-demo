@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>고객지원 · 데이터 삭제 안내 · 돈사주, 어?사주</title>
+<meta name="description" content="돈사주, 어?사주 고객지원 및 데이터 삭제 안내 — 문의 이메일, 앱 데이터·앱 삭제로 즉시 삭제, 인앱 결제 구매 복원과 스토어 환불 방법, 자주 묻는 질문.">
+<meta name="theme-color" content="#0F1B2E">
+<meta property="og:title" content="고객지원 · 데이터 삭제 안내 · 돈사주, 어?사주">
+<meta property="og:description" content="돈사주, 어?사주 고객지원 및 데이터 삭제 안내 — 문의 이메일, 앱 데이터·앱 삭제로 즉시 삭제, 인앱 결제 구매 복원과 스토어 환불 방법, 자주 묻는 질문.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/jpeg" href="assets/app-icon.jpg">
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('donsaju-legal-theme'); } catch (e) {}
+  var systemDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (saved === 'dark' || (!saved && systemDark)) { root.classList.add('dark'); }
+  else if (saved === 'light') { root.classList.add('light'); }
+})();
+</script>
+<style>
+:root {
+  --bg: #F3EEE4; --bg-glow: #ECE3D2; --card: #FAF7F2; --card-2: #F1EADD;
+  --ink: #16233A; --soft: #4E5A70; --line: #E2D8C6; --line-strong: #CDBFA6;
+  --navy: #0F1B2E; --navy-2: #1A2C48; --gold: #C8A96A; --gold-2: #A98A50;
+  --gold-ink: #74561F; --gold-soft: #E2C58A;
+  --link: #1B3558; --chip-bg: rgba(200,169,106,.15); --tint: rgba(200,169,106,.10);
+  --shadow: 0 1px 2px rgba(15,27,46,.05), 0 18px 44px -28px rgba(15,27,46,.42);
+  --serif: "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", "Batang", "바탕", "AppleMyungjo", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+:root.dark {
+  --bg: #0B1320; --bg-glow: #14233A; --card: #142238; --card-2: #182944;
+  --ink: #F3EEE3; --soft: #AEB9CB; --line: #243553; --line-strong: #34496C;
+  --navy: #0B1320; --navy-2: #142238; --gold: #D6B87A; --gold-2: #E2C58A;
+  --gold-ink: #D6B87A; --gold-soft: #EBD3A0;
+  --link: #E2C58A; --chip-bg: rgba(214,184,122,.15); --tint: rgba(214,184,122,.08);
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 20px 44px -26px rgba(0,0,0,.85);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: #0B1320; --bg-glow: #14233A; --card: #142238; --card-2: #182944;
+    --ink: #F3EEE3; --soft: #AEB9CB; --line: #243553; --line-strong: #34496C;
+    --navy: #0B1320; --navy-2: #142238; --gold: #D6B87A; --gold-2: #E2C58A;
+    --gold-ink: #D6B87A; --gold-soft: #EBD3A0;
+    --link: #E2C58A; --chip-bg: rgba(214,184,122,.15); --tint: rgba(214,184,122,.08);
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 20px 44px -26px rgba(0,0,0,.85);
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; min-height: 100vh;
+  background: radial-gradient(900px 420px at 50% -140px, var(--bg-glow), transparent 70%), var(--bg);
+  color: var(--ink); font-family: var(--sans);
+  font-size: clamp(16px, 4.25vw, 17.5px); line-height: 1.78;
+  word-break: keep-all; overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--link); text-decoration: underline; text-decoration-color: rgba(200,169,106,.75); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.skip { position: absolute; left: 8px; top: -80px; z-index: 60; padding: 8px 13px; border-radius: 9px; background: var(--gold); color: #0F1B2E; font-weight: 800; font-size: .86rem; text-decoration: none; }
+.skip:focus { top: 8px; }
+
+/* ── 브랜드 바 + 문서 탭 ── */
+.top { position: relative; z-index: 30; padding: calc(10px + env(safe-area-inset-top)) 16px 0; background: linear-gradient(180deg, #0E1A2C 0%, #0F1B2E 55%, #13233B 100%); border-bottom: 1px solid rgba(200,169,106,.38); box-shadow: 0 10px 30px -18px rgba(6,12,22,.8); }
+.top-inner { max-width: 760px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; }
+.brand-link { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+.emblem { width: 42px; height: 42px; flex: none; display: block; border-radius: 12px; object-fit: cover; border: 1px solid rgba(200,169,106,.55); box-shadow: 0 0 0 3px rgba(200,169,106,.10), 0 6px 16px -8px rgba(0,0,0,.7); }
+.brand-text { min-width: 0; display: flex; flex-direction: column; }
+.brand-name { font-family: var(--serif); font-weight: 700; font-size: 1.1rem; line-height: 1.25; letter-spacing: .04em; color: #FBF8F1; white-space: nowrap; }
+.brand-sub { font-size: 11.5px; line-height: 1.5; font-weight: 600; letter-spacing: .02em; color: var(--gold-soft); opacity: .95; }
+.theme-btn { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px; border: 1px solid rgba(200,169,106,.55); background: rgba(255,255,255,.04); color: #F3E6C8; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .02em; line-height: 1; cursor: pointer; white-space: nowrap; }
+.theme-btn:hover { background: rgba(200,169,106,.16); }
+.theme-icon { font-size: 13px; line-height: 1; }
+.doc-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin: 0 auto; }
+.doc-nav a { display: block; text-align: center; padding: 11px 3px 10px; font-size: clamp(11.5px, 3.05vw, 13px); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; color: #B9C2D2; text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+.doc-nav a:hover { color: #FFFFFF; }
+.doc-nav a[aria-current="page"] { color: #F7E8C8; border-bottom-color: var(--gold); }
+.doc-nav a:focus-visible { outline-color: var(--gold-soft); }
+@media (min-width: 720px) {
+  .top { position: sticky; top: 0; }
+  .brand-name { font-size: 1.2rem; }
+}
+
+/* ── 본문 ── */
+.wrap { max-width: 760px; margin: 0 auto; padding: 16px 14px 44px; }
+.doc { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 24px 18px 28px; }
+@media (min-width: 640px) {
+  .wrap { padding: 28px 20px 56px; }
+  .doc { padding: 40px 44px 44px; border-radius: 24px; }
+}
+@media (min-width: 720px) {
+  section { scroll-margin-top: 116px; }
+}
+.doc-head { margin-bottom: 6px; }
+.kicker { margin: 0 0 8px; font-size: .72rem; font-weight: 800; letter-spacing: .16em; color: var(--gold-ink); }
+h1 { margin: 0 0 10px; font-family: var(--serif); font-weight: 700; font-size: clamp(1.68rem, 6.1vw, 2.12rem); line-height: 1.3; letter-spacing: .01em; color: var(--ink); }
+.doc-lead { margin: 0 0 16px; color: var(--soft); font-size: .95rem; line-height: 1.68; }
+.meta { display: grid; gap: 1px; margin: 14px 0 0; padding: 0; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.meta > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 9px 13px; background: var(--card-2); }
+.meta dt { flex: 0 0 72px; color: var(--soft); font-size: .76rem; font-weight: 700; letter-spacing: .03em; }
+.meta dd { flex: 1 1 150px; margin: 0; font-size: .86rem; font-weight: 600; line-height: 1.55; }
+.meta dd a { font-weight: 700; }
+.code { font-family: var(--mono); font-size: .86em; background: var(--chip-bg); border: 1px solid rgba(200,169,106,.35); border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 16px 0 0; }
+.fact { padding: 11px 6px 10px; text-align: center; background: var(--tint); border: 1px solid var(--line); border-radius: 13px; }
+.fact strong { display: block; font-size: .82rem; font-weight: 800; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+.fact span { display: block; margin-top: 2px; font-size: .69rem; line-height: 1.45; color: var(--soft); word-break: keep-all; }
+
+.callout { position: relative; margin: 16px 0 4px; padding: 13px 15px 13px 17px; background: var(--tint); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; font-size: .93rem; line-height: 1.72; }
+.callout p { margin: 0; }
+.callout p + p { margin-top: 6px; }
+.callout strong { font-weight: 800; }
+.callout .callout-title { display: block; margin-bottom: 3px; font-size: .74rem; font-weight: 800; letter-spacing: .12em; color: var(--gold-ink); }
+
+.toc { margin: 16px 0 0; padding: 12px 14px 11px; background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; }
+.toc-title { margin: 0 0 5px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; color: var(--gold-ink); }
+.toc ol { counter-reset: toc; display: grid; grid-template-columns: 1fr 1fr; gap: 1px 16px; margin: 0; padding: 0; list-style: none; }
+.toc li { counter-increment: toc; margin: 0; font-size: .82rem; line-height: 1.6; }
+.toc a { display: flex; align-items: baseline; gap: 6px; padding: 1px 0; color: var(--ink); text-decoration: none; font-weight: 600; }
+.toc a::before { content: counter(toc, decimal-leading-zero); flex: none; font-size: .7rem; font-weight: 800; color: var(--gold-ink); }
+.toc a:hover { color: var(--gold-ink); text-decoration: underline; text-decoration-color: rgba(200,169,106,.7); }
+@media (max-width: 430px) { .toc ol { grid-template-columns: 1fr; } }
+
+section { margin-top: 28px; }
+section + section h2, .doc > section:not(:first-of-type) h2 { border-top: 1px solid var(--line); padding-top: 20px; }
+.doc-head + section { margin-top: 24px; }
+.doc-head + section h2 { border-top: 0; padding-top: 0; }
+h2 { display: flex; align-items: baseline; gap: 9px; margin: 0 0 9px; font-family: var(--serif); font-weight: 700; font-size: 1.2rem; line-height: 1.45; letter-spacing: .005em; color: var(--ink); }
+h2 .num { flex: none; transform: translateY(-2px); padding: 2px 7px; border-radius: 7px; background: var(--chip-bg); border: 1px solid rgba(200,169,106,.4); font-family: var(--sans); font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: var(--gold-ink); }
+h3 { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 6px; font-size: .99rem; font-weight: 800; line-height: 1.55; color: var(--ink); }
+h3::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); transform: translateY(-2px); }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 5px 0; }
+li::marker { color: var(--gold-2); font-weight: 700; }
+strong { font-weight: 800; }
+em { font-style: normal; font-weight: 700; color: var(--gold-ink); }
+.small { font-size: .84rem; color: var(--soft); line-height: 1.65; }
+.note { margin: 8px 0 0; font-size: .82rem; color: var(--soft); line-height: 1.65; }
+
+.steps { counter-reset: step; display: grid; gap: 8px; margin: 11px 0; padding: 0; list-style: none; }
+.steps li { counter-increment: step; position: relative; margin: 0; padding: 11px 13px 11px 43px; background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; font-size: .94rem; line-height: 1.7; }
+.steps li::before { content: counter(step); position: absolute; left: 12px; top: 11px; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--gold); color: #0F1B2E; font-size: .74rem; font-weight: 800; line-height: 1; }
+.steps li strong { display: block; margin-bottom: 1px; }
+
+.table-wrap { margin: 12px 0; border: 1px solid var(--line); border-radius: 13px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: .83rem; line-height: 1.6; }
+th, td { padding: 9px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); word-break: keep-all; overflow-wrap: anywhere; }
+th { background: var(--card-2); font-size: .76rem; font-weight: 800; letter-spacing: .02em; color: var(--soft); }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+td:first-child { font-weight: 700; }
+.col-item { width: 30%; }
+.col-where { width: 30%; }
+.col-what { width: 40%; }
+@media (max-width: 430px) {
+  table { font-size: .79rem; }
+  th, td { padding: 8px 8px; }
+  .col-item { width: 29%; }
+  .col-where { width: 28%; }
+  .col-what { width: 43%; }
+}
+
+.faq { display: grid; gap: 8px; margin: 12px 0; }
+details { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 0 13px; }
+summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; cursor: pointer; font-size: .94rem; font-weight: 800; line-height: 1.55; color: var(--ink); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--chip-bg); border: 1px solid rgba(200,169,106,.45); color: var(--gold-ink); font-size: 1rem; font-weight: 700; line-height: 1; }
+details[open] summary::after { content: "–"; }
+.faq-a { padding: 11px 0 13px; border-top: 1px dashed var(--line-strong); font-size: .92rem; line-height: 1.72; }
+.faq-a p { margin: 0 0 6px; }
+.faq-a p:last-child { margin-bottom: 0; }
+.faq-a a { font-weight: 700; }
+
+.contact { display: grid; gap: 6px; margin: 15px 0 2px; padding: 16px 17px; border-radius: 16px; background: linear-gradient(135deg, #0F1B2E 0%, #1A2C48 100%); border: 1px solid rgba(200,169,106,.5); box-shadow: var(--shadow); color: #FBF8F1; }
+:root.dark .contact { background: linear-gradient(135deg, #0D1728 0%, #16263F 100%); }
+@media (prefers-color-scheme: dark) { :root:not(.light) .contact { background: linear-gradient(135deg, #0D1728 0%, #16263F 100%); } }
+.contact .label { margin: 0; font-size: .69rem; font-weight: 800; letter-spacing: .16em; color: var(--gold-soft); }
+.contact .mail { display: inline-block; font-size: clamp(.98rem, 4.4vw, 1.14rem); font-weight: 800; line-height: 1.4; color: #FFF8E8; text-decoration: underline; text-decoration-color: rgba(200,169,106,.85); text-decoration-thickness: 1.5px; text-underline-offset: 4px; word-break: break-all; }
+.contact .mail:hover { text-decoration-color: #FFF8E8; }
+.contact p { margin: 0; font-size: .83rem; line-height: 1.6; color: #C9D2E1; }
+.contact p strong { color: #F3E6C8; }
+
+.doc-end { margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: .84rem; font-weight: 600; color: var(--soft); text-align: center; }
+
+.doc-links { display: grid; gap: 10px; margin: 18px 0 0; }
+.back-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 16px; border-radius: 14px; background: var(--navy); border: 1px solid rgba(200,169,106,.45); box-shadow: var(--shadow); color: #F7E8C8; font-size: .94rem; font-weight: 800; text-align: center; text-decoration: none; line-height: 1.45; }
+.back-btn:hover { background: var(--navy-2); }
+.quick-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: .87rem; font-weight: 700; }
+.quick-links a { color: var(--link); text-decoration: none; border-bottom: 1px solid rgba(200,169,106,.65); padding-bottom: 1px; }
+.quick-links a:hover { border-bottom-color: currentColor; }
+.site-foot { margin: 20px 0 0; text-align: center; font-size: .79rem; line-height: 1.7; color: var(--soft); }
+.site-foot p { margin: 2px 0; }
+.site-foot a { color: var(--link); font-weight: 700; }
+.site-foot .copy { margin-top: 6px; opacity: .85; }
+
+@media (max-width: 360px) {
+  .doc { padding: 22px 14px 24px; }
+  .brand-sub { font-size: 10.5px; }
+  .fact strong { font-size: .76rem; }
+  .fact span { font-size: .65rem; }
+}
+@media print {
+  .top, .doc-links, .skip, .toc, .theme-btn { display: none !important; }
+  body { background: #FFFFFF; color: #000000; font-size: 10.5pt; line-height: 1.65; }
+  .wrap { max-width: none; padding: 0; }
+  .doc { padding: 0; border: 0; border-radius: 0; box-shadow: none; background: #FFFFFF; }
+  .callout, .facts, .fact, .meta > div, .steps li, details, .toc { background: #FFFFFF; }
+  a { color: #000000; }
+  section { margin-top: 18px; }
+  section + section h2 { padding-top: 12px; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <a class="brand-link" href="./" aria-label="돈사주, 어?사주 데모 홈으로 이동">
+        <img class="emblem" src="assets/app-icon.jpg" alt="" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">돈사주, 어?사주</span>
+          <span class="brand-sub">제이와이파파랩 (JY Papa Lab) · 법적 안내</span>
+        </span>
+      </a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="어두운 화면으로 바꾸기" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">어둡게</span>
+      </button>
+    </div>
+  </div>
+  <nav class="doc-nav" aria-label="법적 안내 문서">
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="support.html" aria-current="page">고객지원</a>
+  </nav>
+</header>
+<main class="wrap" id="main">
+<article class="doc">
+  <header class="doc-head">
+    <p class="kicker">SUPPORT · DATA DELETION</p>
+    <h1>고객지원 · 데이터 삭제 안내</h1>
+    <p class="doc-lead"><strong>돈사주, 어?사주</strong> 이용 중 궁금한 점과 데이터 삭제 방법, 인앱 결제·환불 절차를 안내합니다. 문의는 아래 이메일로 받고 있습니다.</p>
+    <dl class="meta">
+      <div><dt>앱 이름</dt><dd>돈사주, 어?사주</dd></div>
+      <div><dt>패키지 ID</dt><dd><span class="code">com.jypapalab.saju</span></dd></div>
+      <div><dt>운영자</dt><dd>제이와이파파랩 (JY Papa Lab)</dd></div>
+      <div><dt>시행일</dt><dd>2026년 12월 28일</dd></div>
+    </dl>
+    <div class="contact">
+      <p class="label">CUSTOMER SUPPORT</p>
+      <a class="mail" href="mailto:ddubi3977@gmail.com">ddubi3977@gmail.com</a>
+      <p><strong>응답 기준</strong> · 영업일 2~3일 이내</p>
+      <p>문의 시 앱 이름, 사용 기기(Android/iOS), 스토어와 증상을 함께 적어 주시면 확인이 빠릅니다.</p>
+    </div>
+    <div class="facts" role="list" aria-label="핵심 요약">
+      <div class="fact" role="listitem"><strong>회원가입 없음</strong><span>계정·서버 저장 0</span></div>
+      <div class="fact" role="listitem"><strong>즉시 삭제</strong><span>앱 데이터·앱 삭제</span></div>
+      <div class="fact" role="listitem"><strong>영업일 2~3일</strong><span>문의 응답 기준</span></div>
+    </div>
+    <div class="callout">
+      <span class="callout-title">데이터 삭제 한눈에 보기</span>
+      <p>본 앱은 회원가입과 서버 저장 기능이 없습니다. <strong>앱 데이터 삭제 또는 앱 제거만으로</strong> 기기 안에 저장된 모든 입력값·설정 정보가 즉시 삭제됩니다.</p>
+    </div>
+    <nav class="toc" aria-label="목차">
+      <p class="toc-title">목차</p>
+      <ol>
+        <li><a href="#s1">데이터 삭제 요청 방법</a></li>
+        <li><a href="#s2">기기에 저장되는 정보</a></li>
+        <li><a href="#s3">인앱 결제 · 구매 복원</a></li>
+        <li><a href="#s4">환불 안내</a></li>
+        <li><a href="#s5">자주 묻는 질문</a></li>
+        <li><a href="#s6">문의처 및 관련 문서</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <section id="s1">
+    <h2><span class="num">01</span>데이터 삭제 요청 방법</h2>
+    <p>운영자는 서버에 이용자 개인정보를 보관하지 않으며, 앱에는 회원 계정이 없습니다. 아래 방법 중 하나만으로 기기 안의 모든 입력값과 설정이 <strong>즉시 영구 삭제</strong>됩니다. 별도의 삭제 요청 절차나 승인은 필요 없습니다.</p>
+    <ol class="steps">
+      <li><strong>앱 안에서 기록 지우기</strong>앱 &gt; 설정 &gt; ‘저장된 리포트 기록 지우기’를 누르면 저장된 입력값과 리포트가 즉시 삭제됩니다. 구매 권한은 유지됩니다.</li>
+      <li><strong>기기 설정에서 앱 데이터 삭제</strong>기기 설정 &gt; 애플리케이션(앱) &gt; 돈사주, 어?사주 &gt; 저장공간 &gt; ‘데이터 삭제’(또는 ‘저장공간 비우기’)를 선택하면 설정과 구매 권한 캐시를 포함한 모든 앱 데이터가 삭제됩니다.</li>
+      <li><strong>앱 삭제</strong>앱을 제거하면 기기에 저장된 모든 데이터가 즉시 삭제됩니다. 삭제된 데이터는 복구할 수 없습니다.</li>
+      <li><strong>구매 내역은 어떻게 되나요?</strong>인앱 결제 기록은 Google Play 또는 Apple 계정에 보관되며 앱 데이터 삭제로 지워지지 않습니다. 재설치 후 같은 스토어 계정으로 앱 &gt; 설정 &gt; ‘구매 복원’을 누르면 구매한 권한을 되살릴 수 있습니다. 스토어 계정과 구매 기록 관리는 각 스토어에서 진행해 주세요.</li>
+      <li><strong>운영자에게 삭제 요청하기</strong>서버에 보관된 정보가 없어 위 방법으로 즉시 삭제됩니다. 삭제 확인이 필요하거나 도움이 필요하면 <a href="mailto:ddubi3977@gmail.com">ddubi3977@gmail.com</a>으로 연락해 주시면 영업일 2~3일 이내에 회신합니다.</li>
+    </ol>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">02</span>기기에 저장되는 정보와 삭제 결과</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="col-item">항목</th><th class="col-where">저장 위치</th><th class="col-what">삭제 · 보관</th></tr></thead>
+        <tbody>
+          <tr><td>이름/별칭 · 생년월일 · 출생 시간</td><td>기기 내 앱 저장소</td><td>앱 데이터·앱 삭제 시 즉시 삭제</td></tr>
+          <tr><td>저장된 리포트 기록</td><td>기기 내 앱 저장소</td><td>즉시 삭제</td></tr>
+          <tr><td>설정(글자 크기, 화면 모드)</td><td>기기 내 앱 저장소</td><td>즉시 삭제</td></tr>
+          <tr><td>구매 권한 상태(기기 내 캐시)</td><td>기기 내 앱 저장소</td><td>삭제됨 · 스토어 계정으로 ‘구매 복원’ 가능</td></tr>
+          <tr><td>결제 영수증 · 구매 내역</td><td>Google Play / Apple 계정</td><td>삭제되지 않음 · 각 스토어에서 관리</td></tr>
+          <tr><td>사주 계산 입력값</td><td>외부 서버 없음</td><td>전송·저장 자체가 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">입력한 이름/별칭, 생년월일, 출생 시간은 사주 계산에만 쓰이며 외부 서버로 전송되지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">03</span>인앱 결제 · 구매 복원</h2>
+    <ul>
+      <li><strong>결제 위치</strong> — 유료 콘텐츠는 Google Play(Android) 또는 Apple App Store(iOS)의 인앱 결제로만 구매할 수 있습니다. 앱은 카드번호 등 결제 수단 정보를 받지 않습니다.</li>
+      <li><strong>상품 유형</strong> — 한 번 결제하면 계속 열람하는 비소모성 상품입니다. 앱 데이터를 지워도 구매 권한은 스토어 계정에 남습니다.</li>
+      <li><strong>구매 복원</strong> — 기기를 바꾸거나 앱을 재설치한 경우, 결제한 스토어와 같은 계정으로 로그인한 뒤 앱 &gt; 설정 &gt; ‘구매 복원’을 눌러 주세요.</li>
+      <li><strong>결제 후 콘텐츠가 열리지 않을 때</strong> — 앱을 완전히 종료한 뒤 다시 실행하고, 앱 &gt; 설정 &gt; ‘구매 복원’을 실행해 보세요. 그래도 열리지 않으면 주문 번호(영수증)와 함께 문의 이메일로 연락해 주세요.</li>
+      <li><strong>결제 내역 확인</strong> — Google Play는 Play 스토어 &gt; 결제 및 구독(또는 <a href="https://play.google.com/store/account/orderhistory" target="_blank" rel="noopener noreferrer">주문 내역</a>), Apple은 App Store 계정의 ‘구입 내역’에서 확인할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">04</span>환불 안내</h2>
+    <p>환불(청약철회 포함)은 <strong>결제가 이루어진 스토어의 환불 정책과 절차</strong>에 따라 진행됩니다. 운영자는 스토어 결제를 직접 취소하거나 환불할 권한이 없습니다.</p>
+    <h3>Google Play</h3>
+    <ul>
+      <li>Play 스토어 앱 &gt; 프로필 &gt; 결제 및 구독 &gt; 주문 내역에서 해당 주문을 선택해 ‘환불 요청’을 진행하세요.</li>
+      <li>자세한 기준은 <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Google Play 환불 정책 안내</a>에서 확인하실 수 있습니다.</li>
+    </ul>
+    <h3>Apple App Store</h3>
+    <ul>
+      <li><a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>에 Apple 계정으로 로그인 &gt; 최근 구매 내역에서 해당 구매 선택 &gt; ‘환불 요청’을 진행하세요.</li>
+    </ul>
+    <p>환불 처리 결과와 처리 기간은 각 스토어에서 확인할 수 있으며, 운영자에게 문의가 접수되더라도 최종 환불 여부는 스토어 정책에 따릅니다.</p>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">05</span>자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>결제한 콘텐츠가 사라졌어요. 다른 기기에서도 볼 수 있나요?</summary>
+        <div class="faq-a">
+          <p>결제한 스토어와 <strong>같은 Google Play 또는 Apple 계정</strong>으로 로그인한 뒤, 앱 &gt; 설정 &gt; ‘구매 복원’을 눌러 주세요.</p>
+          <p>구매는 한 번 결제하면 계속 유지되는 비소모성 상품이며, 같은 스토어 계정이라면 기기를 바꿔도 권한을 복원할 수 있습니다. 구매 내역은 스토어 계정에 보관됩니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>입력한 생년월일·출생 시간이 서버로 저장되나요?</summary>
+        <div class="faq-a">
+          <p>아니요. 이름/별칭, 생년월일, 출생 시간은 <strong>이용자 기기 안에서만 계산·저장</strong>되며 외부 서버로 전송되지 않습니다.</p>
+          <p>앱은 회원가입·로그인이 없고, 광고·추적 SDK도 사용하지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인하실 수 있습니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>환불은 어떻게 받나요?</summary>
+        <div class="faq-a">
+          <p>결제한 스토어에서 환불을 요청해 주세요. <strong>Google Play</strong>는 Play 스토어의 주문 내역 또는 Google Play 고객센터에서, <strong>Apple App Store</strong>는 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>에서 요청할 수 있습니다.</p>
+          <p>환불 여부와 처리 기간은 각 스토어의 정책에 따르며, 운영자는 결제를 직접 취소할 권한이 없습니다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">06</span>문의처 및 관련 문서</h2>
+    <ul>
+      <li><strong>운영자</strong> — 제이와이파파랩 (JY Papa Lab)</li>
+      <li><strong>이메일</strong> — <a href="mailto:ddubi3977@gmail.com">ddubi3977@gmail.com</a> (응답 기준: 영업일 2~3일 이내)</li>
+      <li><strong>문의 시 함께 적어 주실 내용</strong> — 앱 이름(돈사주, 어?사주), 사용 기기(Android/iOS), 이용 스토어, 주문 번호(결제 문의 시), 발생한 증상이나 질문 내용</li>
+      <li><strong>관련 문서</strong> — <a href="privacy.html">개인정보처리방침</a>, <a href="terms.html">이용약관</a></li>
+    </ul>
+  </section>
+
+  <p class="doc-end">본 안내는 2026년 12월 28일부터 적용됩니다.</p>
+</article>
+
+<nav class="doc-links" aria-label="관련 문서 및 이동">
+  <a class="back-btn" href="./">← 돈사주, 어?사주 데모로 돌아가기</a>
+  <div class="quick-links">
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="terms.html">이용약관</a>
+  </div>
+</nav>
+
+<footer class="site-foot">
+  <p>운영자: 제이와이파파랩 (JY Papa Lab)</p>
+  <p>문의: <a href="mailto:ddubi3977@gmail.com">ddubi3977@gmail.com</a></p>
+  <p class="copy">© 2026 JY Papa Lab. 돈사주, 어?사주</p>
+</footer>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) { return; }
+  var root = document.documentElement;
+  var icon = btn.querySelector('.theme-icon');
+  var label = btn.querySelector('.theme-label');
+  function sync() {
+    var dark = root.classList.contains('dark');
+    if (icon) { icon.textContent = dark ? '☀' : '☾'; }
+    if (label) { label.textContent = dark ? '밝게' : '어둡게'; }
+    btn.setAttribute('aria-label', dark ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+  sync();
+  btn.addEventListener('click', function () {
+    var dark = !root.classList.contains('dark');
+    root.classList.toggle('dark', dark);
+    root.classList.toggle('light', !dark);
+    try { localStorage.setItem('donsaju-legal-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    sync();
+  });
+})();
+</script>
+</body>
+</html>
