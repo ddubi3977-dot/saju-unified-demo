@@ -177,6 +177,12 @@ body.dark .buy-cta { border-color: rgba(214,184,122,.5); background: linear-grad
 .buy-link:focus-visible { outline: 2px solid #E2C58A; outline-offset: 2px; }
 @media (hover: hover) { .buy-link:hover { filter: brightness(1.05); } }
 .buy-hint { margin: 9px 0 0; font-size: .72em; line-height: 1.55; color: #C6D0DF; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.buy-all { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 8px 0 0; padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(200,169,106,.72); background: rgba(200,169,106,.12); color: #E9D3A0; font-family: var(--sans); font-size: .86em; font-weight: 800; letter-spacing: .01em; line-height: 1.4; text-align: center; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; transition: transform .12s ease, background .14s ease, border-color .14s ease; -webkit-tap-highlight-color: transparent; }
+body.dark .buy-all { border-color: rgba(214,184,122,.62); color: #EBD3A0; }
+.buy-all:active { transform: translateY(1px); opacity: .9; }
+.buy-all:focus-visible { outline: 2px solid #E2C58A; outline-offset: 2px; }
+@media (hover: hover) { .buy-all:hover { background: rgba(200,169,106,.22); border-color: #E4C88E; } }
+.buy-all-note { margin: 8px 0 0; font-size: .7em; line-height: 1.5; color: var(--gold-soft); text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
 .buy-soon { margin: 18px 0 0; padding: 4px 0; font-size: .8em; font-weight: 600; letter-spacing: .02em; color: var(--soft); text-align: center; word-break: keep-all; }
 
 /* ── 결과 화면 하단: 다른 사주도 무료로 바로 보기 칩 ── */
@@ -1382,6 +1388,7 @@ body.dark .next-chip { background: rgba(214,184,122,.12); border-color: rgba(214
     theme2: { href: 'https://www.groble.im/products/d38asY', label: '5060 큰 글씨 전체 리포트 (9,900원) →' },
     theme3: { href: 'https://www.groble.im/products/gDMPTv', label: '우리 궁합 전체 리포트 보러 가기 (7,900원) →' }
   };
+  var GROBLE_ALLINONE = { href: 'https://www.groble.im/products/FMwCYD', label: '올인원 3종 패스 한 번에 보기 (9,900원) →' };
   function grobleBuyCta(tid) {
     var g = GROBLE_LINK[tid];
     if (!g) { return el('p', 'buy-soon', '상세 리포트 곧 오픈 예정'); }
@@ -1392,6 +1399,12 @@ body.dark .next-chip { background: rgba(214,184,122,.12); border-color: rgba(214
     a.target = '_blank';
     a.rel = 'noopener';
     box.appendChild(a);
+    var all = el('a', 'buy-all', GROBLE_ALLINONE.label);
+    all.href = GROBLE_ALLINONE.href;
+    all.target = '_blank';
+    all.rel = 'noopener';
+    box.appendChild(all);
+    box.appendChild(el('p', 'buy-all-note', '3종 정가 22,700원 → 9,900원 (56% 할인)'));
     box.appendChild(el('p', 'buy-hint', '그로블에서 결제 후 생년월일을 접수해 맞춤 제작·전달합니다.'));
     return box;
   }
